@@ -178,7 +178,8 @@ function render(tree) {
   if(typeof tree==="number") return fmt(tree);
   const {kind,left,right}=tree;
   const a=render(left), b=right===undefined ? "" : render(right);
-  const wrapped=(node,str)=>typeof node==="number" && node<0 ? "("+str+")" : str;
+  // Un nombre negatiu o un canvi de signe darrere d'una operació va entre parèntesis: mai dos signes seguits.
+  const wrapped=(node,str)=>(typeof node==="number" && node<0) || node?.kind==="neg" ? "("+str+")" : str;
   switch(kind){
     case "()": return "("+a+")";
     case "[]": return "["+a+"]";
@@ -204,7 +205,7 @@ function latex(tree) {
   const {kind, left, right} = tree;
   const a = latex(left);
   const b = right === undefined ? "" : latex(right);
-  const wrap = (node, value) => typeof node === "number" && node < 0 ? "(" + value + ")" : value;
+  const wrap = (node, value) => (typeof node === "number" && node < 0) || node?.kind === "neg" ? "(" + value + ")" : value;
   switch (kind) {
     case "()": return latexGroup("(", a, ")", left);
     case "[]": return latexGroup("[", a, "]", left);
@@ -394,6 +395,17 @@ $("keypad").addEventListener("click", event => {
   updateKeypad();
 });
 
+// Operacions que encara queden per fer, comptant treure un parèntesi com una operació.
+// Un nombre negatiu, −7 o (−7), no compta: és només notació.
+const MAX_OPS_PER_STEP = 3;
+let notebookOps = Infinity;
+const isPlainNumber = tree => typeof tree === "number" || (tree.kind === "neg" && typeof tree.left === "number");
+function operationCount(tree) {
+  if (isPlainNumber(tree)) return 0;
+  // (−7) és notació necessària; en canvi, treure els parèntesis de (13) o de [−12] sí que és un pas.
+  if (tree.kind === "()" && typeof tree.left === "object" && isPlainNumber(tree.left)) return 0;
+  return 1 + operationCount(tree.left) + (tree.right === undefined ? 0 : operationCount(tree.right));
+}
 function checkNotebook() {
   const input = $("notebook-input");
   if (input.disabled) return;
@@ -408,10 +420,22 @@ function checkNotebook() {
     status.textContent = "Aquest pas canvia el valor de l’operació. Revisa’l i torna-ho a provar.";
     return;
   }
+  const remaining = operationCount(step.tree);
+  if (remaining >= notebookOps) {
+    status.textContent = "El valor és correcte, però aquest pas no simplifica res. Fes almenys una operació respecte del pas anterior.";
+    return;
+  }
+  if (notebookOps - remaining > MAX_OPS_PER_STEP) {
+    status.textContent = "El valor és correcte, però has fet massa operacions de cop. Escriu un pas intermedi (com a màxim " + MAX_OPS_PER_STEP + " operacions per pas).";
+    return;
+  }
+  notebookOps = remaining;
   const row = document.createElement("li");
   paintMath(row, "= " + latex(step.tree), "= " + input.value);
   $("notebook-lines").append(row);
-  status.textContent = "Pas correcte. L’expressió conserva el mateix valor.";
+  status.textContent = remaining === 0
+    ? "Has arribat al resultat. Escriu-lo a la casella de resposta."
+    : "Pas correcte. L’expressió conserva el mateix valor i és més senzilla.";
   input.value = "";
   input.focus();
   updateKeypad();
@@ -431,13 +455,13 @@ function advance(tree){
   return evaluate(kind,left,right);
 }
 function expression(tree,hint){
-  const formula=render(tree), tex=latex(tree), steps=[], texSteps=[];
+  const original=tree, formula=render(tree), tex=latex(tree), steps=[], texSteps=[];
   while(typeof tree!=="number"){
     tree=advance(tree);
     const step=render(tree);
     if(step!==formula && step!==steps.at(-1)){steps.push(step);texSteps.push(latex(tree));}
   }
-  return {prompt:"Calcula el resultat.",formula,tex,answer:tree,hint,steps,texSteps};
+  return {prompt:"Calcula el resultat.",formula,tex,answer:tree,hint,steps,texSteps,tree:original};
 }
 const hierarchy="Resol primer els grups i els valors absoluts. Fes els productes i les divisions abans de les sumes i les restes.";
 const fullOrder="Resol els grups de dins cap a fora. Dins cada grup, fes les potències i arrels abans dels productes i divisions.";
@@ -449,18 +473,24 @@ function question(block,variant){
     case 0: {
       const start=signed(1,14), delta=signed(2,12);
       const change=delta>0 ? "puja" : "baixa";
+      const floor=rnd(-4,9), move=signed(2,8);
+      const floorName=n=>n===0 ? "planta baixa" : "planta "+fmt(n);
+      const boxes=signed(2,9);
+      const handedOut=q+signed(1,6);
       const prompts=[
         "El termòmetre marca "+fmt(start)+" °C. La temperatura "+change+" "+Math.abs(delta)+" °C. Quina temperatura marca ara?",
-        "Un ascensor és a la planta "+fmt(start)+". En "+change+" "+Math.abs(delta)+". A quina planta arriba?",
-        "Durant el dia s’han perdut "+p+" caixes de l’inventari. Quin nombre enter representa aquest canvi?",
-        "Heu recollit "+q+" lots d’aliments i n’heu repartit "+(q+p)+". Quin enter representa el canvi total de l’estoc?"
+        "Un ascensor és a la "+floorName(floor)+". "+(move>0 ? "Puja " : "Baixa ")+Math.abs(move)+" plantes. A quina planta arriba? (La planta baixa és la 0.)",
+        "Durant el dia s’"+(boxes>0 ? "han afegit " : "han perdut ")+Math.abs(boxes)+" caixes a l’inventari. Quin nombre enter representa aquest canvi?",
+        "Heu recollit "+q+" lots d’aliments i n’heu repartit "+handedOut+". Quin enter representa el canvi total de l’estoc?"
       ];
-      const answers=[start+delta,start+delta,-p,-p];
-      const steps=[fmt(start)+" + ("+fmt(delta)+") = "+fmt(start+delta),fmt(start)+" + ("+fmt(delta)+") = "+fmt(start+delta),"Una pèrdua de "+p+" caixes es representa amb "+fmt(-p)+".",q+" − "+(q+p)+" = "+fmt(-p)];
+      const answers=[start+delta,floor+move,boxes,q-handedOut];
+      const steps=[fmt(start)+" + ("+fmt(delta)+") = "+fmt(start+delta),fmt(floor)+" + ("+fmt(move)+") = "+fmt(floor+move),
+        (boxes>0 ? "Un guany de " : "Una pèrdua de ")+Math.abs(boxes)+" caixes es representa amb "+(boxes>0 ? "+" : "")+fmt(boxes)+".",
+        q+" − "+handedOut+" = "+fmt(q-handedOut)];
       return {prompt:prompts[variant%4],answer:answers[variant%4],hint:"Les pujades i entrades són positives. Les baixades i sortides són negatives.",steps:[steps[variant%4]]};
     }
     case 1: {
-      const mark=rnd(-5,5), first=signed(1,12), second=variant%8===5 ? first : signed(1,12);
+      const mark=rnd(-5,5), first=signed(1,12), second=Math.random()<.12 ? first : signed(1,12);
       switch(variant%4){
         case 0:return {prompt:"Quin enter marca el punt de la recta?",line:mark,answer:mark,hint:"A l’esquerra del zero hi ha els negatius. Cada marca representa una unitat.",steps:["El punt correspon a "+fmt(mark)+"."]};
         case 1:return {prompt:"Tria el signe que completa la comparació.",formula:fmt(first)+"   □   "+fmt(second),choices:["<","=",">"],answer:first<second?"<":first>second?">":"=",hint:"A la recta numèrica, el nombre més a la dreta és el més gran.",steps:[fmt(first)+" "+(first<second?"<":first>second?">":"=")+" "+fmt(second)]};
@@ -493,7 +523,7 @@ function question(block,variant){
       sub(bracket(add(neg(pow(p,2)),mul(b,abs(add(c,root(q*q)))))),exact),
       add(sub(mul(a,group(sub(pow(-p,2),abs(add(b,c))))),root(q*q)),exact),
       sub(pow(-p,3),bracket(add(mul(exact,abs(sub(b,root(q*q)))),c))),
-      sub(add(mul(a,abs(sub(pow(-p,2),root(q*q)))),b),bracket(add(exact,neg(pow(p,2)))))
+      sub(add(mul(a,abs(sub(pow(-p,2),root(q*q)))),b),bracket(sub(exact,pow(p,2))))
     ][variant%5],fullOrder);
   }
 }
@@ -507,13 +537,24 @@ function shuffle(items){
 const SIZE=10;
 const MAX_LIVES=3;
 const BONUS_GOAL=5;
-const pointsFor = type => type === 7 ? 40 : type === 6 ? 30 : 10;
+// Una ronda perfecta val 100 punts a tots els blocs. Al repte mixt, les preguntes difícils valen més:
+// 6 bàsiques × 8 + 2 combinades × 12 + 2 completes × 14 = 100.
+const pointsFor = (type, block) => block === 8 ? (type === 7 ? 14 : type === 6 ? 12 : 8) : 10;
 let correctCount, answeredCount, roundMax;
+// El minijoc no dona punts: dona un multiplicador per a les preguntes següents, segons les monedes.
+const BOOST_QUESTIONS=2;
 const bonusGames=[
-  {title:"Els nou caus",file:"els-nou-caus.html",maxCoins:90},
-  {title:"Tir amb arc",file:"tir-amb-arc.html",maxCoins:28},
-  {title:"Pedres que reboten",file:"pedres-que-reboten.html",maxCoins:18}
+  {title:"Els nou caus",file:"els-nou-caus.html",maxCoins:90,good:12,great:20},
+  {title:"Tir amb arc",file:"tir-amb-arc.html",maxCoins:28,good:6,great:20},
+  {title:"Pedres que reboten",file:"pedres-que-reboten.html",maxCoins:18,good:6,great:12}
 ];
+function boostFor(game, coins){
+  if(coins>=game.great) return 3;
+  if(coins>=game.good) return 2;
+  return coins>0 ? 1.5 : 1;
+}
+const fmtFactor = factor => "×" + String(factor).replace(".", ",");
+let boost={factor:1,left:0};
 let active,round,index,score,streak,bestStreak,misses,locked,lives,bonusPoints,bonusStreak;
 let partida=null,bonusGame,bonusFrame,bonusReward,bonusNotice="";
 let bonusDeck=[];
@@ -555,11 +596,14 @@ function useBonus(reward){
   if(bonusStreak!==BONUS_GOAL) return;
   bonusStreak=0;
   if(reward){
-    const points=Math.floor(Math.max(0,reward.score)/2);
+    const coins=Math.max(0,reward.score);
+    const factor=boostFor(bonusGame,coins);
     const healed=reward.life===true && lives<MAX_LIVES;
-    bonusPoints+=points;
+    if(factor>1) boost={factor,left:BOOST_QUESTIONS};
     if(healed) lives++;
-    bonusNotice="Premi del minijoc: +"+points+(points===1?" punt.":" punts.")+(healed?" Has recuperat una vida.":"");
+    bonusNotice="Minijoc: "+coins+(coins===1?" moneda. ":" monedes. ")+
+      (factor>1 ? "Les "+BOOST_QUESTIONS+" preguntes següents valen "+fmtFactor(factor)+"." : "Aquesta vegada no hi ha multiplicador.")+
+      (healed?" Has recuperat una vida.":"");
   }
   trackRecord();
   nextQuestion();
@@ -579,8 +623,9 @@ function start(block){
       if(!seen.has(key)) break;
     }
     seen.add(key);
-    return {...item, points: pointsFor(type), notebook: type === 6 || type === 7};
+    return {...item, points: pointsFor(type, block), notebook: type === 6 || type === 7, hintUsed: false};
   });
+  boost={factor:1,left:0};
   correctCount = answeredCount = 0;
   roundMax = round.reduce((total, item) => total + item.points, 0);
   index=score=streak=bestStreak=bonusPoints=bonusStreak=0;
@@ -600,11 +645,25 @@ function stats(){
   $("lives").textContent="♥".repeat(lives)+"♡".repeat(MAX_LIVES-lives)+" · "+lives+(lives===1?" vida":" vides");
   $("progress").value=index+Number(locked);
 }
+// Punts de la pregunta: la meitat si s'ha fet servir la pista, multiplicats si hi ha multiplicador actiu.
+const basePoints = item => item.hintUsed ? Math.ceil(item.points/2) : item.points;
+const boostFactor = () => boost.left>0 ? boost.factor : 1;
+function pointsLabel(item){
+  const base=basePoints(item), factor=boostFactor();
+  return factor>1 ? Math.round(base*factor)+" punts · "+fmtFactor(factor) : base+" punts";
+}
+function paintPrompt(){
+  const item=round[index];
+  $("prompt").textContent=item.prompt+" ("+pointsLabel(item)+")";
+}
 function show(){
   locked=false;
   $("bonus-offer").hidden=true;
-  $("bonus-banner").textContent=bonusNotice;
-  $("bonus-banner").hidden=!bonusNotice;
+  const boostNote=boost.left>0 ? "✨ Multiplicador "+fmtFactor(boost.factor)+" actiu: "+
+    (boost.left===1 ? "queda 1 pregunta." : "queden "+boost.left+" preguntes.") : "";
+  const banner=bonusNotice || boostNote;
+  $("bonus-banner").textContent=banner;
+  $("bonus-banner").hidden=!banner;
   bonusNotice="";
   stats();
   const item=round[index];
@@ -618,7 +677,7 @@ function show(){
   $("notebook-status").textContent = "";
   paintMath($("notebook-preview"), null, "");
   paintMath($("formula"), item.tex || (item.choices ? item.formula.replace("□", "\\square") : null), item.formula ?? "");
-  $("prompt").textContent += " (" + item.points + " punts)";
+  paintPrompt();
   $("formula").hidden=!item.formula;
   $("numberLine").hidden=item.line===undefined;
   $("numberLine").replaceChildren();
@@ -645,6 +704,9 @@ function show(){
   for(const id of ["answer","check"]) $(id).disabled=false;
   $("feedback").textContent="";
   $("hint").hidden=false;
+  $("hint").disabled=false;
+  $("hint").textContent="Pista (−50 % punts)";
+  notebookOps = item.tree ? operationCount(item.tree) : Infinity;
   $("next").hidden=$("steps").hidden=true;
   $("prompt").focus();
 }
@@ -658,8 +720,12 @@ function grade(value){
   const item=round[index];
   answeredCount++;
   const correct=value===item.answer;
+  const base=basePoints(item), factor=boostFactor();
+  const earned=Math.round(base*factor);
+  if(boost.left>0) boost.left--;
   if(correct){
-    score+=item.points;
+    score+=base;
+    bonusPoints+=earned-base;
     correctCount++;
     bonusStreak++;
     bestStreak=Math.max(bestStreak,++streak);
@@ -670,7 +736,7 @@ function grade(value){
     misses.push({item,value});
   }
   stats();
-  feedback(correct?"Correcte! +"+item.points+" punts":"Has escrit "+fmt(value)+". La resposta correcta és "+fmt(item.answer)+". Perds una vida.",correct?"good":"bad");
+  feedback(correct?"Correcte! +"+earned+" punts"+(factor>1?" ("+base+" "+fmtFactor(factor)+")":""):"Has escrit "+fmt(value)+". La resposta correcta és "+fmt(item.answer)+". Perds una vida.",correct?"good":"bad");
   $("steps").replaceChildren(...item.steps.map((step, stepIndex)=>{
     const li=document.createElement("li");
     paintMath(li, item.texSteps ? "= " + item.texSteps[stepIndex] : null, item.texSteps ? "= " + step : step);
@@ -678,9 +744,13 @@ function grade(value){
   }));
   $("steps").hidden=false;
   $("hint").hidden=true;
+  // El multiplicador s'aplica a les preguntes següents: a l'última pregunta ja no té sentit oferir el minijoc.
+  if(bonusStreak===BONUS_GOAL && index+1===SIZE) bonusStreak=0;
   if(bonusStreak===BONUS_GOAL){
     bonusGame=chooseBonus();
-    $("bonus-teaser").textContent=bonusGame.title+". Pots guanyar punts extra. Quan et falta una vida, el premi també te’n pot tornar una.";
+    $("bonus-teaser").textContent=bonusGame.title+". Segons les monedes que aconsegueixis, les "+BOOST_QUESTIONS+
+      " preguntes següents valdran ×1,5 (alguna moneda), ×2 ("+bonusGame.good+" o més) o ×3 ("+bonusGame.great+
+      " o més). Quan et falta una vida, el minijoc també te’n pot tornar una.";
     $("bonus-offer").hidden=false;
     $("play-bonus").focus();
   }else{
@@ -701,7 +771,7 @@ function finish(){
   $("resultTitle").textContent=lives===0?"T’has quedat sense vides":"Resultat de la ronda";
   closeKeypad();
   $("summary").textContent=Puntuacions.jugador().nom+" · "+blocks[active][0]+
-    " · "+score+"/"+roundMax+" punts dels reptes i "+bonusPoints+" de premi. "+
+    " · "+score+"/"+roundMax+" punts dels reptes i "+bonusPoints+" extra pel multiplicador. "+
     correctCount+" encerts de "+answeredCount+" reptes jugats. Millor ratxa: "+bestStreak+".";
   $("end-bonus").textContent=bonusNotice;
   $("end-bonus").hidden=!bonusNotice;
@@ -726,6 +796,12 @@ function finish(){
   $("resultTitle").focus();
 }
 function home(){
+  // Si l'alumne surt a mitja ronda, la partida també queda registrada (encara que sigui amb 0 punts).
+  if(partida && !$("play").hidden){
+    trackRecord();
+    Puntuacions.desaAra();
+    partida=null;
+  }
   closeKeypad();
   $("play").hidden=$("end").hidden=true;
   $("home").hidden=false;
@@ -743,7 +819,17 @@ $("form").onsubmit=event=>{
   }
   grade(value);
 };
-$("hint").onclick=()=>feedback(round[index].hint);
+$("hint").onclick=()=>{
+  const item=round[index];
+  if(locked) return;
+  item.hintUsed=true;
+  $("hint").disabled=true;
+  $("hint").textContent="Pista utilitzada";
+  paintPrompt();
+  // Si la resolució té més d'un pas, la pista ensenya el primer (sense donar el resultat).
+  const firstStep=item.steps.length>1 && item.texSteps ? " Primer pas: = "+item.steps[0] : "";
+  feedback(item.hint+firstStep);
+};
 $("next").onclick=nextQuestion;
 $("play-bonus").onclick=openBonus;
 $("skip-bonus").onclick=()=>useBonus(null);
