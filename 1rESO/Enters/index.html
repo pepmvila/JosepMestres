@@ -187,7 +187,7 @@ function render(tree) {
     case "[]": return "["+a+"]";
     case "||": return "|"+a+"|";
     case "√": return "√"+(typeof left==="number" && left>=0 ? a : "("+a+")");
-    case "^": return wrapped(left,a)+["⁰","¹","²","³","⁴"][right];
+    case "^": return wrapped(left,a)+String(right).replace(/\d/g,digit=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[digit]);
     case "neg": return "−"+wrapped(left,a);
     default: return (kind==="·"||kind===":" ? wrapped(left,a) : a)+" "+kind+" "+wrapped(right,b);
   }
@@ -533,6 +533,102 @@ function question(block,variant){
     ][variant%5],fullOrder);
   }
 }
+// ---- Mode difícil: s'obre quan el bloc ja està dominat. Mateixa categoria, problemes més llargs o amb més passos. ----
+function hardQuestion(block,variant){
+  const a=signed(), b=signed(), c=signed(), d=signed(), e=signed();
+  const s=()=>signed(2,6), t=()=>signed(2,25);
+  const p=rnd(2,4), q=rnd(4,12), odd=2*rnd(2,4)+1;
+  const divisor=signed(2,9), quotient=signed(2,9), exact=div(divisor*quotient,divisor);
+  const turn=n=>(n>0 ? "ha pujat " : "ha baixat ")+Math.abs(n)+" °C";
+  const moves=n=>(n>0 ? "puja " : "baixa ")+Math.abs(n);
+  switch(block){
+    case 0: {
+      const t1=signed(1,12), d1=signed(3,10), d2=signed(3,10);
+      const cold=rnd(-15,-2), warm=rnd(3,25);
+      const floor=rnd(-3,8), m1=signed(2,7), m2=signed(2,7), m3=signed(2,7);
+      const balance=rnd(-60,80), income=rnd(20,90), bill=rnd(30,150);
+      const height=10*rnd(10,90), depth=5*rnd(2,40);
+      const items=[
+        {prompt:"A les 8 h el termòmetre marca "+fmt(t1)+" °C. Al migdia la temperatura "+turn(d1)+" i a la nit "+turn(d2)+". Quina temperatura marca a la nit?",
+         answer:t1+d1+d2, steps:[fmt(t1)+" + ("+fmt(d1)+") + ("+fmt(d2)+") = "+fmt(t1+d1+d2)]},
+        {prompt:"A la mateixa hora, a Moscou fa "+fmt(cold)+" °C i a Barcelona, "+warm+" °C. Quants graus més fa a Barcelona?",
+         answer:warm-cold, steps:[warm+" − ("+fmt(cold)+") = "+warm+" + "+(-cold)+" = "+(warm-cold)]},
+        {prompt:"Un ascensor és a la planta "+fmt(floor)+". Primer "+moves(m1)+" plantes, després "+moves(m2)+" i al final "+moves(m3)+". A quina planta arriba?",
+         answer:floor+m1+m2+m3, steps:[fmt(floor)+" + ("+fmt(m1)+") + ("+fmt(m2)+") + ("+fmt(m3)+") = "+fmt(floor+m1+m2+m3)]},
+        {prompt:(balance<0 ? "En Pau deu "+(-balance)+" € al banc" : "En Pau té "+balance+" € al banc")+". Ingressa "+income+" € i paga una factura de "+bill+" €. Quin saldo té ara? (Si deu diners, el saldo és negatiu.)",
+         answer:balance+income-bill, steps:[fmt(balance)+" + "+income+" − "+bill+" = "+fmt(balance+income-bill)]},
+        {prompt:"Un avió vola a "+height+" m d’altura i, just a sota, un submarí navega a "+depth+" m de profunditat. Quants metres els separen?",
+         answer:height+depth, steps:[height+" − ("+fmt(-depth)+") = "+height+" + "+depth+" = "+(height+depth)]}
+      ];
+      return {...items[variant%5], hint:"Escriu cada canvi amb el seu signe i suma’ls tots. La distància entre dos nombres és el gran menys el petit."};
+    }
+    case 1: {
+      const lo=rnd(-12,-1), hi=rnd(1,12), x=signed(1,15), y=signed(1,15), z=x===y ? -y : y;
+      const dist=rnd(2,9), from=signed(1,10), left=rnd(0,1);
+      const absX=Math.abs(x), opp=-y;
+      switch(variant%5){
+        case 0:return {prompt:"Quants nombres enters hi ha entre "+fmt(lo)+" i "+hi+", sense comptar aquests dos?",answer:hi-lo-1,
+          hint:"Compta les unitats que hi ha de l’un a l’altre a la recta i treu-ne un.",steps:[hi+" − ("+fmt(lo)+") = "+(hi-lo)+" unitats; sense els extrems, "+(hi-lo-1)+" enters."]};
+        case 1:return {prompt:"Tria el signe que completa la comparació.",formula:"|"+fmt(x)+"|   □   −("+fmt(y)+")",choices:["<","=",">"],
+          answer:absX<opp?"<":absX>opp?">":"=",hint:"Calcula primer cada costat: el valor absolut i l’oposat. Després compara.",
+          steps:["|"+fmt(x)+"| = "+absX+" i −("+fmt(y)+") = "+fmt(opp)+", per tant "+absX+" "+(absX<opp?"<":absX>opp?">":"=")+" "+fmt(opp)+"."]};
+        case 2:return {prompt:"Quina distància hi ha a la recta numèrica entre "+fmt(x)+" i "+fmt(z)+"?",answer:Math.abs(x-z),
+          hint:"La distància és el valor absolut de la diferència.",steps:["|"+fmt(x)+" − ("+fmt(z)+")| = "+Math.abs(x-z)]};
+        case 3:return {prompt:"Quin nombre és "+dist+" unitats a la "+(left?"esquerra":"dreta")+" de "+fmt(from)+"?",answer:left?from-dist:from+dist,
+          hint:"Cap a l’esquerra els nombres disminueixen; cap a la dreta, augmenten.",steps:[fmt(from)+(left?" − ":" + ")+dist+" = "+fmt(left?from-dist:from+dist)]};
+        default:return {prompt:"Quin és l’oposat de |"+fmt(x)+"|?",answer:-absX,
+          hint:"Calcula primer el valor absolut i després canvia-li el signe.",steps:["|"+fmt(x)+"| = "+absX+"; el seu oposat és "+fmt(-absX)+"."]};
+      }
+    }
+    case 2: {
+      let tree=t();
+      for(let k=0;k<3+variant%3;k++) tree=rnd(0,1) ? add(tree,t()) : sub(tree,t());
+      return expression(tree,"Pots sumar els positius per un costat i els negatius per l’altre. Restar un negatiu és sumar el seu oposat.");
+    }
+    case 3: return expression([
+      sub(a,bracket(sub(b,group(sub(c,d))))),
+      sub(neg(group(sub(a,b))),group(sub(add(c,d),e))),
+      sub(bracket(add(a,group(sub(b,c)))),bracket(sub(d,group(add(e,a))))),
+      add(sub(a,bracket(sub(b,group(sub(c,group(add(d,e))))))),e)
+    ][variant%4],"Treu els parèntesis de dins cap a fora. Un signe menys davant canvia el signe de tot el que hi ha a dins.");
+    case 4: {
+      const y=s(), z=s(), w=s();
+      return expression([
+        mul(mul(s(),s()),mul(s(),s())),
+        div(mul(divisor*quotient,s()),divisor),
+        mul(exact,div(y*z,y)),
+        div(div(y*z*w,y),z),
+        mul(exact,mul(s(),s()))
+      ][variant%5],"Compta els signes negatius: si n’hi ha un nombre parell, el resultat és positiu; si és senar, negatiu.");
+    }
+    case 5: return expression([
+      pow(-p,4),
+      neg(pow(-p,3)),
+      pow(-1,odd+variant%2),
+      sub(pow(-p,2),neg(pow(p,2))),
+      mul(root(q*q),pow(-1,odd)),
+      add(pow(-p,3),root(q*q)),
+      sub(neg(root(q*q)),pow(-p,2))
+    ][variant%7],"Base negativa amb exponent parell: positiu; amb exponent senar: negatiu. −a² vol dir −(a²).");
+    case 6: return expression([
+      sub(bracket(sub(mul(a,group(sub(b,c))),exact)),abs(mul(d,group(add(e,c))))),
+      add(mul(bracket(sub(a,group(add(b,c)))),signed(2,4)),div(mul(divisor*quotient,signed(2,3)),divisor)),
+      sub(abs(sub(mul(a,b),mul(c,d))),bracket(add(exact,mul(e,group(sub(a,b)))))),
+      mul(bracket(sub(abs(add(a,b)),group(sub(c,d)))),group(sub(e,exact))),
+      add(sub(a,bracket(sub(b,mul(c,group(sub(d,abs(add(e,a)))))))),exact)
+    ][variant%5],"Resol de dins cap a fora: parèntesis, claudàtors i valors absoluts. Dins de cada grup, productes i divisions abans que sumes i restes.");
+    case 7: {
+      const sq=q*q, part=rnd(1,sq-1), small=()=>signed(2,6);
+      return expression([
+        sub(add(mul(pow(-2,3),abs(sub(a,b))),root(sq)),bracket(sub(pow(-p,2),exact))),
+        mul(bracket(sub(root(sq),pow(-p,2))),group(add(a,neg(pow(p,2))))),
+        sub(pow(group(sub(small(),small())),2),mul(c,abs(sub(root(sq),d)))),
+        sub(bracket(add(mul(exact,pow(-1,odd)),root(sq))),mul(pow(-p,2),abs(sub(b,c)))),
+        sub(mul(a,root(add(part,sq-part))),bracket(sub(pow(-p,3),mul(b,c))))
+      ][variant%5],fullOrder);
+    }
+  }
+}
 function shuffle(items){
   for(let i=items.length-1;i>0;i--){
     const j=rnd(0,i);
@@ -562,7 +658,7 @@ const bonusGames=[
   {title:"Pedres que reboten",file:"pedres-que-reboten.html",maxCoins:18,good:6}
 ];
 let active,round,index,score,streak,bestStreak,misses,locked,lives,bonusStreak,shield,offsets,seen;
-let correctCount,answeredCount,roundMax,startMastery,roundOver;
+let correctCount,answeredCount,roundMax,startMastery,startExtra,roundOver,hard=false;
 let partida=null,bonusGame,bonusFrame,bonusReward,bonusNotice="";
 let bonusDeck=[];
 const isMix = () => active===MIX;
@@ -585,15 +681,20 @@ function setDebt(key,value){
 }
 const record = i => Puntuacions.record(keys[i]);
 const dominated = i => record(i) >= MASTERY;
-const mastery = i => dominated(i) ? MASTERY : Math.max(0, record(i) - getDebt(keys[i]));
+// Un bloc dominat ja no baixa de 100. Al mode difícil, els punts s'afegeixen per sobre de 100 a la mateixa categoria:
+// el full mostra la feina extra, i els avatars i els trofeus només en compten 100.
+const floorOf = i => dominated(i) ? MASTERY : 0;
+const total = i => Math.max(floorOf(i), record(i) - getDebt(keys[i]));
+const mastery = i => Math.min(MASTERY, total(i));
+const extra = i => Math.max(0, total(i) - MASTERY);
 function gainMastery(points){
   const key=keys[active], debt=getDebt(key), paid=Math.min(debt,points), fresh=points-paid;
   setDebt(key,debt-paid);
-  if(fresh>0) Puntuacions.desa(key, Math.min(MASTERY, record(active)+fresh), partida);
-  if(dominated(active)) setDebt(key,0);
+  if(fresh>0) Puntuacions.desa(key, hard ? record(active)+fresh : Math.min(MASTERY, record(active)+fresh), partida);
+  if(!hard && dominated(active)) setDebt(key,0);
 }
 function loseMastery(points){
-  const key=keys[active], lost=Math.min(points, mastery(active));
+  const key=keys[active], lost=Math.min(points, total(active)-floorOf(active));
   setDebt(key, getDebt(key)+lost);
   return lost;
 }
@@ -605,8 +706,8 @@ function paintRecords(){
       label.textContent="Rècord: "+best+" / 100"+(best>=MASTERY?" 🏆":"");
       return;
     }
-    const m=mastery(i);
-    label.textContent=m>=MASTERY ? "✅ Bloc dominat" : "Domini: "+m+" / 100 · "+BLOCK_POINTS[i]+" punts per encert";
+    const m=mastery(i), more=extra(i);
+    label.textContent=m>=MASTERY ? "✅ Dominat · 🔥 Mode difícil"+(more ? ": +"+more+" punts" : "") : "Domini: "+m+" / 100 · "+BLOCK_POINTS[i]+" punts per encert";
     $("bar-"+i).value=m;
     $("menu").children[i].classList.toggle("done",m>=MASTERY);
   });
@@ -614,7 +715,7 @@ function paintRecords(){
 function trackRecord(){
   // Al repte mixt es desa la puntuació de la ronda. Als blocs, el domini actual: així la sessió
   // queda registrada al full encara que no s'hi hagi guanyat cap punt.
-  if(partida) Puntuacions.desa(keys[active], isMix() ? score : Math.min(record(active),MASTERY), partida);
+  if(partida) Puntuacions.desa(keys[active], isMix() ? score : record(active), partida);
 }
 function chooseBonus(){
   if(!bonusDeck.length) bonusDeck=shuffle([...bonusGames]);
@@ -660,7 +761,7 @@ function makeItem(type){
   const variant=offsets[type]++;
   let item,key;
   for(let attempt=0;attempt<30;attempt++){
-    item=question(type,variant);
+    item=hard ? hardQuestion(type,variant) : question(type,variant);
     key=JSON.stringify([item.prompt,item.formula,item.line]);
     if(!seen.has(key)) break;
   }
@@ -670,12 +771,14 @@ function makeItem(type){
 }
 function start(block){
   active=block;
+  hard=!isMix() && dominated(block);
   partida = Puntuacions.novaPartida();
   offsets=blocks.map(()=>rnd(0,11));
   seen=new Set();
   round=isMix() ? shuffle([0,1,2,3,4,5,6,6,7,7]).map(makeItem) : [makeItem(block)];
   roundMax=isMix() ? round.reduce((total, item) => total + item.points, 0) : MASTERY;
   startMastery=isMix() ? 0 : mastery(block);
+  startExtra=isMix() ? 0 : extra(block);
   correctCount=answeredCount=index=score=streak=bestStreak=bonusStreak=0;
   lives=MAX_LIVES;
   shield=roundOver=false;
@@ -683,7 +786,7 @@ function start(block){
   misses=[];
   $("home").hidden=$("end").hidden=true;
   $("play").hidden=false;
-  $("blockTitle").textContent=blocks[block][0];
+  $("blockTitle").textContent=blocks[block][0]+(hard ? " · 🔥 Mode difícil" : "");
   $("finish-early").textContent=isMix() ? "Acaba i desa la ronda" : "Acaba la sessió";
   show();
 }
@@ -704,20 +807,18 @@ function stats(){
     $("progress").value=index+Number(locked);
   }else{
     const m=mastery(active);
-    $("counter").textContent="Exercici "+(index+1);
-    $("points-label").textContent="Domini del bloc";
-    $("points").textContent=m+" / "+MASTERY;
+    $("counter").textContent=(hard ? "🔥 " : "")+"Exercici "+(index+1);
+    $("points-label").textContent=hard ? "Punts extra (mode difícil)" : "Domini del bloc";
+    $("points").textContent=hard ? "+"+extra(active) : m+" / "+MASTERY;
     $("lives-label").textContent="Aquest exercici";
-    $("lives").textContent=startMastery>=MASTERY ? "Pràctica lliure" :
-      "+"+basePoints(item)+" / −"+(shield ? "0 🛡" : penaltyFor(item));
+    $("lives").textContent="+"+basePoints(item)+" / −"+(shield ? "0 🛡" : penaltyFor(item));
     $("progress").max=MASTERY;
-    $("progress").value=m;
+    $("progress").value=hard ? extra(active)%MASTERY : m;
   }
 }
 function paintPrompt(){
   const item=round[index];
-  const free=!isMix() && startMastery>=MASTERY;
-  $("prompt").textContent=item.prompt+(free ? "" : " ("+basePoints(item)+" punts)");
+  $("prompt").textContent=item.prompt+" ("+basePoints(item)+" punts)";
 }
 function show(){
   locked=false;
@@ -783,7 +884,6 @@ function grade(value){
   answeredCount++;
   const correct=value===item.answer;
   const earned=basePoints(item);
-  const wasDominated=!isMix() && dominated(active);
   let message;
   if(correct){
     correctCount++;
@@ -793,28 +893,26 @@ function grade(value){
       score+=earned;
       trackRecord();
       message="Correcte! +"+earned+" punts";
-    }else if(wasDominated){
-      message="Correcte!";
     }else{
       gainMastery(earned);
-      message="Correcte! +"+earned+" punts"+(dominated(active) ? ". 🏆 Has dominat el bloc!" : "");
+      message="Correcte! +"+earned+" punts"+(!hard && dominated(active) ? ". 🏆 Has dominat el bloc!" : "");
     }
   }else{
     streak=bonusStreak=0;
     misses.push({item,value});
     message="Has escrit "+fmt(value)+". La resposta correcta és "+fmt(item.answer)+".";
-    if(shield && (isMix() || !wasDominated)){
+    if(shield){
       shield=false;
       message+=" 🛡 L’escut t’ha protegit: "+(isMix() ? "no perds cap vida." : "no perds punts.");
     }else if(isMix()){
       lives--;
       message+=" Perds una vida.";
-    }else if(!wasDominated){
+    }else{
       const lost=loseMastery(penaltyFor(item));
       if(lost) message+=" −"+lost+" punts.";
     }
   }
-  roundOver=isMix() ? lives===0 || index+1===SIZE : !wasDominated && dominated(active);
+  roundOver=isMix() ? lives===0 || index+1===SIZE : !hard && dominated(active);
   stats();
   feedback(message,correct?"good":"bad");
   $("steps").replaceChildren(...item.steps.map((step, stepIndex)=>{
@@ -858,10 +956,22 @@ function finish(){
     $("retry").textContent="Torna a jugar";
   }else{
     const m=mastery(active);
-    $("resultTitle").textContent=m<MASTERY ? "Sessió acabada" : startMastery>=MASTERY ? "Sessió de pràctica acabada" : "🏆 Bloc dominat!";
-    $("summary").textContent=who+"Domini: "+startMastery+" → "+m+" / "+MASTERY+". "+played+
-      (m<MASTERY ? " Et falten "+(MASTERY-m)+" punts per dominar el bloc. El progrés queda desat." : "");
-    $("retry").textContent=m<MASTERY ? "Continua practicant" : "Practica més";
+    if(hard){
+      $("resultTitle").textContent="Sessió de mode difícil acabada";
+      $("summary").textContent=who+"Punts extra: +"+startExtra+" → +"+extra(active)+". "+played;
+      $("retry").textContent="🔥 Continua en mode difícil";
+    }else if(m>=MASTERY){
+      // En dominar un bloc, dues opcions: el mode difícil del mateix bloc o el bloc següent.
+      $("resultTitle").textContent="🏆 Bloc dominat!";
+      $("summary").textContent=who+"Domini: "+startMastery+" → "+m+" / "+MASTERY+". "+played+
+        " Ara pots passar al bloc següent o provar el mode difícil d’aquest bloc, amb problemes més llargs i complicats.";
+      $("retry").textContent="🔥 Mode difícil";
+    }else{
+      $("resultTitle").textContent="Sessió acabada";
+      $("summary").textContent=who+"Domini: "+startMastery+" → "+m+" / "+MASTERY+". "+played+
+        " Et falten "+(MASTERY-m)+" punts per dominar el bloc. El progrés queda desat.";
+      $("retry").textContent="Continua practicant";
+    }
     $("nextBlock").hidden=m<MASTERY;
     $("nextBlock").textContent=active+1===MIX ? "Repte mixt →" : "Bloc següent →";
   }
