@@ -131,16 +131,17 @@ window.MathJax = {chtml: {adaptiveCSS: false}, startup: {typeset: false, ready()
 </head>
 <body>
 <main>
-<header class="top"><div class="mark" aria-hidden="true">±</div><div><p class="eyebrow">LABORATORI DE MATEMÀTIQUES · 1r ESO</p><h1>Nombres enters</h1><p class="muted">Arriba a 100 punts a cada bloc per dominar-lo. Cada partida comença amb 3 vides; si canvies de bloc, la partida s’acaba. Tria el nivell: com més difícil, més punts per exercici. De 90 a 100 hi ha el tram final, que només s’omple amb exercicis perfectes en Mitjà o Difícil. Després, posa’t a prova amb el repte mixt.</p></div></header>
-<section id="home" aria-label="Tria un bloc"><div class="profile-bar"><div id="pt-jugador"></div><div class="nota" id="nota"></div></div><div class="nivells-menu"><div class="nivells" id="nivells-menu"></div><small id="nivell-desc"></small></div><div class="grid" id="menu"></div></section>
+<header class="top"><div class="mark" aria-hidden="true">±</div><div><p class="eyebrow">LABORATORI DE MATEMÀTIQUES · 1r ESO</p><h1>Nombres enters</h1><p class="muted">Arriba a 100 punts a cada bloc per dominar-lo. Cada partida comença amb 3 vides i el nivell que triïs: Fàcil (fins a 90 punts), Mitjà (fins a 100, amb llorers) o Difícil (sense límit, amb foc). El nivell no es pot canviar a mitja partida. Després, posa’t a prova amb el repte mixt.</p></div></header>
+<section id="home" aria-label="Tria un bloc"><div class="profile-bar"><div id="pt-jugador"></div><div class="nota" id="nota"></div></div><div class="nivells-menu"><div class="nivells" id="nivells-menu" hidden></div><small id="nivell-desc"></small></div><div class="grid" id="menu"></div></section>
 <section id="play" hidden aria-labelledby="blockTitle">
-<div class="game-hud" aria-label="Estat de la partida">
+<div id="pt-hud"></div>
+<div class="game-hud" aria-label="Estat de la partida" hidden>
 <div><small id="points-label">Punts</small><strong id="points"></strong></div>
 <div><small id="lives-label">Vides</small><strong id="lives"></strong></div>
 <div><small>Encerts seguits</small><strong id="streak"></strong></div>
 </div>
 <div class="panel">
-<div class="bar"><button id="back" type="button">← Blocs</button><button id="finish-early" type="button" hidden>Acaba i desa la ronda</button><div class="nivells" id="nivells-joc"></div><span id="counter"></span></div>
+<div class="bar"><button id="back" type="button">← Blocs</button><button id="finish-early" type="button" hidden>Acaba i desa la ronda</button><div class="nivells" id="nivells-joc" hidden></div><span id="counter"></span></div>
 <p id="avis-nivell" role="status" hidden></p>
 <progress id="progress" max="10" value="0" aria-label="Progrés"></progress>
 <h2 id="blockTitle"></h2><p id="bonus-banner" role="status" hidden></p>
@@ -189,7 +190,7 @@ const blocks = [
   ["Potències i arrels","Bases negatives, signe exterior i arrels quadrades exactes"],
   ["Combinades sense potències ni arrels","Parèntesis, claudàtors, productes, divisions i valors absoluts"],
   ["Combinades completes","Parèntesis, potències, arrels i valors absoluts en un mateix càlcul"],
-  ["Repte mixt","Prova final: 10 preguntes de tot el tema i 3 vides"]
+  ["Repte mixt","Prova final: preguntes de tot el tema i 3 vides"]
 ];
 const $ = id => document.getElementById(id);
 const rnd = (min,max) => min + Math.floor(Math.random()*(max-min+1));
@@ -696,6 +697,10 @@ const MASTERY=100;        // punts per dominar un bloc
 // Exercicis curts: 10 punts (10 encerts). Sumes i restes: 8 punts (13 encerts), perquè és la base de tota la resta.
 // Combinades: cada exercici és llarg, i per això valen 20 i 25 punts (5 i 4 encerts).
 const BLOCK_POINTS=[5,5,4,5,5,5,10,12];
+// Nivells comuns del connector: el nivell decideix els exercicis; els punts per encert són els mateixos a tots els nivells.
+const POINTS_PER=BLOCK_POINTS.map(p=>p*2);
+const NEXT_LEVEL={facil:'mitja',mitja:'dificil'};
+let ctrl=null,capped=false,retryLevel=null;
 // Nivells: com més difícil, més punts per exercici. El canvi de nivell s'aplica a l'exercici següent.
 const LEVELS={
   facil:{nom:"Fàcil",mult:1,gen:easyQuestion,desc:"Nombres petits i exercicis curts. Compte: en Fàcil cada bloc arriba com a màxim a 90 punts (nota màxima: 9)."},
@@ -758,42 +763,20 @@ const floorOf = i => dominated(i) ? MASTERY : 0;
 const total = i => Math.max(floorOf(i), record(i) - getDebt(keys[i]));
 const mastery = i => Math.min(MASTERY, total(i));
 const extra = i => Math.max(0, total(i) - MASTERY);
-function gainMastery(points,lvl){
-  const key=keys[active], debt=getDebt(key), paid=Math.min(debt,points), fresh=points-paid;
-  setDebt(key,debt-paid);
-  const cap = lvl==="facil" ? MAX_FACIL : MASTERY;
-  if(fresh>0 && (hard || record(active)<cap)) Puntuacions.desa(key, hard ? record(active)+fresh : Math.min(cap, record(active)+fresh), partida);
-  if(!hard && dominated(active)) setDebt(key,0);
-}
-function loseMastery(points){
-  const key=keys[active], lost=Math.min(points, total(active)-floorOf(active));
-  setDebt(key, getDebt(key)+lost);
-  return lost;
-}
+function gainMastery(){}
+function loseMastery(){return 0;}
 function paintRecords(){
   const n=nota();
-  $("nota").innerHTML="<strong>"+n.toLocaleString("ca",{maximumFractionDigits:1})+"</strong><small>Nota de la pràctica: és la mitjana dels "+keys.length+" apartats. Per tenir un 10, domina els "+(keys.length-1)+" blocs i fes 100 punts en una ronda del repte mixt. Si només jugues en Fàcil, la nota màxima és un 9.</small>";
+  $("nota").innerHTML="<strong>"+n.toLocaleString("ca",{maximumFractionDigits:1})+"</strong><small>Nota de la pràctica: és la mitjana dels "+keys.length+" apartats (cadascun compta fins a 100). Fàcil arriba com a màxim a 90, Mitjà a 100 i Difícil no té límit.</small>";
   paintLevels();
   keys.forEach((key,i)=>{
-    const label=$("record-"+i);
-    if(i===MIX){
-      const best=Math.min(record(i),MASTERY);
-      label.textContent="Rècord: "+best+" / 100"+(best>=MASTERY?" 🏆":"");
-      return;
-    }
-    const m=mastery(i), more=extra(i);
-    label.textContent=m>=MASTERY ? "✅ Dominat"+(more ? " · ⭐ +"+more+" punts extra" : "") :
-      m>=MAX_FACIL ? "Domini: "+m+" / 100 · tram final: encerts perfectes en Mitjà (+"+TRAM_POINTS.mitja+") o Difícil (+"+TRAM_POINTS.dificil+")" :
-      "Domini: "+m+" / 100 · "+Math.round(BLOCK_POINTS[i]*LEVELS[level].mult)+" punts per encert";
-    $("bar-"+i).value=m;
-    $("menu").children[i].classList.toggle("done",m>=MASTERY);
+    const r=record(i),label=$("record-"+i);
+    label.textContent=r>=MASTERY?"🏆 Rècord: "+r+(r>MASTERY?" 🔥":""):"Rècord: "+r+" / 100";
+    if($("bar-"+i)) $("bar-"+i).value=Math.min(r,MASTERY);
+    $("menu").children[i].classList.toggle("done",r>=MASTERY);
   });
 }
-function trackRecord(){
-  // Al repte mixt es desa la puntuació de la ronda. Als blocs, el domini actual: així la sessió
-  // queda registrada al full encara que no s'hi hagi guanyat cap punt.
-  if(partida) Puntuacions.desa(keys[active], isMix() ? score : record(active), partida);
-}
+function trackRecord(){}
 function chooseBonus(){
   if(!bonusDeck.length) bonusDeck=shuffle([...bonusGames]);
   const needLife=lives<MAX_LIVES;
@@ -813,31 +796,12 @@ function openBonus(){
   $("bonus-dialog").showModal();
   $("quit-bonus").focus();
 }
-function applyLevel(){
-  if(nextLevel){ level=nextLevel; nextLevel=null; try { localStorage.setItem(LEVEL_KEY,level); } catch {} }
-  $("avis-nivell").hidden=true;
-  paintLevels();
-}
+function applyLevel(){ paintLevels(); }
 function paintLevels(){
-  const html=Object.entries(LEVELS).map(([id,l])=>'<button type="button" data-level="'+id+'" aria-pressed="'+(level===id)+'" class="'+(nextLevel===id?"pendent":"")+'" title="'+l.desc+'">'+l.nom+" ×"+String(l.mult).replace(".",",")+"</button>").join("");
-  $("nivells-menu").innerHTML=html; $("nivells-joc").innerHTML=html;
-  $("nivell-desc").textContent=LEVELS[level].desc;
+  $("nivells-menu").innerHTML=""; $("nivells-joc").innerHTML="";
+  $("nivell-desc").textContent="En començar cada bloc tries el nivell: Fàcil (fins a 90 punts), Mitjà (fins a 100, amb llorers) o Difícil (sense límit, amb foc). No es pot canviar a mitja partida.";
 }
-function chooseLevel(id){
-  if(!LEVELS[id]) return;
-  const playing=!$("play").hidden && round && !locked;
-  if(playing){
-    nextLevel = id===level ? null : id;
-    $("avis-nivell").hidden=!nextLevel;
-    $("avis-nivell").textContent=nextLevel ? "El nivell "+LEVELS[id].nom+" s’aplicarà a l’exercici següent. Aquest l’acabes amb el nivell "+LEVELS[round[index].level].nom+"." : "";
-  }else{
-    level=id; nextLevel=null; $("avis-nivell").hidden=true;
-    try { localStorage.setItem(LEVEL_KEY,level); } catch {}
-    if(!$("play").hidden && locked) nextLevel=null;
-    paintRecords();
-  }
-  paintLevels();
-}
+function chooseLevel(){}
 document.addEventListener("click",event=>{
   const b=event.target.closest("[data-level]");
   if(b) chooseLevel(b.dataset.level);
@@ -856,13 +820,13 @@ function nextQuestion(){
 function useBonus(reward){
   if(bonusStreak!==BONUS_GOAL) return;
   bonusStreak=0;
-  if(reward){
+  if(reward&&ctrl){
     const coins=Math.max(0,reward.score), gained=shieldFor(coins);
-    const healed=reward.life===true && lives<MAX_LIVES;
-    shield=Math.min(2,shield+gained);
-    if(healed) lives++;
+    const healed=reward.life===true && ctrl.vides<MAX_LIVES;
+    if(gained) ctrl.afegeixEscuts(gained);
+    if(healed) ctrl.afegeixVida();
     bonusNotice="Minijoc: "+coins+(coins===1?" moneda. ":" monedes. ")+
-      (gained ? "🛡 Tens un "+SHIELD_NAME[shield]+": "+SHIELD_DESC[shield]+"." : "Aquesta vegada no hi ha escut (en calien "+SHIELD_SIMPLE+").")+
+      (gained ? "🛡 Tens "+(ctrl.escuts===2?"dos escuts":"un escut")+": "+(ctrl.escuts===2?"els dos pròxims errors no et trauran":"el pròxim error no et traurà")+" cap vida." : "Aquesta vegada no hi ha escut (en calien "+SHIELD_SIMPLE+").")+
       (healed?" ❤ Has recuperat una vida.":"");
   }
   nextQuestion();
@@ -877,20 +841,19 @@ function makeItem(type){
   }
   seen.add(key);
   if(seen.size>60) seen.delete(seen.values().next().value);
-  return {...item, level, points: isMix() ? pointsFor(type,level) : Math.round(BLOCK_POINTS[type]*LEVELS[level].mult), notebook: type === 6 || type === 7, hintUsed: false};
+  return {...item, level, points: POINTS_PER[type], notebook: type === 6 || type === 7, hintUsed: false};
 }
-function start(block){
-  active=block;
-  hard=!isMix() && dominated(block);
-  applyLevel();
+async function start(block,forced){
+  let nivell=forced;
+  if(!nivell){ nivell=await Puntuacions.triaNivell({categoria:keys[block]}); if(!nivell) return; }
+  level=nivell; active=block; capped=false; retryLevel=null;
+  hard=false;
   partida = Puntuacions.novaPartida();
+  ctrl = Puntuacions.partida({categoria:keys[block], nivell, hud:"#pt-hud", alCanviar:e=>{score=e.punts; lives=e.vides; shield=e.escuts;}});
   offsets=blocks.map(()=>rnd(0,11));
   seen=new Set();
   mixTypes=isMix() ? shuffle([0,1,2,3,4,5,6,6,7,7]) : [];
   round=[makeItem(isMix() ? mixTypes[0] : block)];
-  roundMax=MASTERY;
-  startMastery=isMix() ? 0 : mastery(block);
-  startExtra=isMix() ? 0 : extra(block);
   correctCount=answeredCount=index=score=streak=bestStreak=bonusStreak=0;
   lives=MAX_LIVES;
   shield=0; roundOver=false;
@@ -898,52 +861,35 @@ function start(block){
   misses=[];
   $("home").hidden=$("end").hidden=true;
   $("play").hidden=false;
-  $("blockTitle").textContent=blocks[block][0]+(hard ? " · ⭐ Punts extra" : "");
-  $("finish-early").textContent=isMix() ? "Acaba i desa la ronda" : "Acaba la partida";
+  $("blockTitle").textContent=blocks[block][0]+" · "+LEVELS[level].nom;
+  $("finish-early").textContent="Acaba la partida";
   show();
 }
-// Punts de la pregunta: la meitat si s'ha fet servir la pista.
-const inTram = () => !isMix() && !hard && mastery(active)>=MAX_FACIL;
-const basePoints = item => {
-  if(inTram()) return item.hintUsed ? 0 : TRAM_POINTS[item.level];
-  const p = item.hintUsed ? Math.ceil(item.points/2) : item.points;
-  return isMix() ? p : Math.min(p, hard ? p : Math.max(0, MAX_FACIL - mastery(active)) || p);
-};
+const inTram = () => false;
+const basePoints = item => item.hintUsed ? Math.ceil(item.points/2) : item.points;
 function stats(){
-  const item=round[index];
+  const max=ctrl?ctrl.maxim:MASTERY;
   $("streak").textContent=streak;
   $("finish-early").hidden = !answeredCount;
-    if(isMix()){
-    $("counter").textContent="Repte "+(index+1)+" / "+SIZE+" · "+LEVELS[round[index].level].nom;
-    $("points-label").textContent="Punts";
-    $("points").textContent=score+" punts";
-    $("progress").max=SIZE;
-    $("progress").value=index+Number(locked);
-  }else{
-    const m=mastery(active);
-    $("counter").textContent=(hard ? "⭐ " : "")+"Exercici "+(index+1)+" · "+LEVELS[round[index].level].nom;
-    $("points-label").textContent=hard ? "Punts extra" : "Domini del bloc";
-    $("points").textContent=hard ? "+"+extra(active) : m+" / "+MASTERY;
-    $("progress").max=MASTERY;
-    $("progress").value=hard ? extra(active)%MASTERY : m;
-  }
+  $("counter").textContent=(isMix()?"Repte mixt":"Exercici")+" "+(index+1)+" · "+LEVELS[level].nom;
+  $("points-label").textContent="Punts";
+  $("points").textContent=score+(Number.isFinite(max)?" / "+max:"");
+  $("progress").max=Number.isFinite(max)?max:MASTERY;
+  $("progress").value=Math.min(score,$("progress").max);
   paintLives();
 }
 function paintLives(){
   $("lives-label").textContent="Vides";
-  $("lives").innerHTML="♥".repeat(lives)+"♡".repeat(MAX_LIVES-lives)+(shield ? '<span class="escut-hud n'+shield+'" title="'+SHIELD_NAME[shield]+": "+SHIELD_DESC[shield]+'"><span>🛡</span>'+(shield===2?"<span>🛡</span>":"")+"</span>" : "");
+  $("lives").innerHTML="♥".repeat(Math.max(0,lives))+"♡".repeat(Math.max(0,MAX_LIVES-lives))+(shield?" "+"🛡".repeat(shield):"");
 }
 function paintPrompt(){
   const item=round[index];
-  // Als blocs, també es mostra quants punts resta un error (si no hi ha escut).
-  const risk=!isMix() && !shield ? " · error: −"+penaltyFor(item) : "";
-  const tram=inTram() ? (item.level==="facil" ? " · tram final: en Fàcil ja no sumes" : " · tram final, sense pista") : "";
-  $("prompt").textContent=item.prompt+" (+"+basePoints(item)+" punts"+tram+risk+")";
+  $("prompt").textContent=item.prompt+" (+"+basePoints(item)+" punts"+(item.hintUsed?", amb pista":"")+")";
 }
 function show(){
   locked=false;
   $("bonus-offer").hidden=true;
-  const banner=bonusNotice || (shield ? "🛡 Tens un "+SHIELD_NAME[shield]+": "+SHIELD_DESC[shield]+"." : "");
+  const banner=bonusNotice || (shield ? "🛡 Tens "+(shield===2?"dos escuts: els dos pròxims errors no et trauran":"un escut: el pròxim error no et traurà")+" cap vida." : "");
   $("bonus-banner").textContent=banner;
   $("bonus-banner").hidden=!banner;
   bonusNotice="";
@@ -1009,40 +955,21 @@ function grade(value){
     correctCount++;
     bonusStreak++;
     bestStreak=Math.max(bestStreak,++streak);
-    if(isMix()){
-      score+=earned;
-      trackRecord();
-      message="Correcte! +"+earned+" punts";
-    }else{
-      const wasTram=inTram();
-      gainMastery(earned,item.level);
-      message="Correcte! +"+earned+" punts"+(!hard && dominated(active) ? ". 🏆 Has dominat el bloc!" : "");
-      if(wasTram && !earned) message+=item.level==="facil" ? ". Al tram final (de 90 a 100), en Fàcil ja no sumes punts: passa a Mitjà o Difícil." : ". Al tram final només sumen els encerts sense pista.";
-      else if(!hard && !wasTram && mastery(active)>=MAX_FACIL && !dominated(active)) message+=". Has arribat a 90: ara comença el tram final. Per arribar a 100, encerta exercicis sense pista en Mitjà (+"+TRAM_POINTS.mitja+") o Difícil (+"+TRAM_POINTS.dificil+").";
-    }
+    const r=ctrl.encert(earned);
+    score=r.punts;
+    if(r.maxim) capped=true;
+    message="Correcte! +"+r.guanyats+" punts";
+    if(r.maxim) message+=level==="facil" ? ". 🎯 Has arribat a 90, el màxim de Fàcil: per arribar a 100, juga a Mitjà." : ". 🌿 Has arribat a 100: per continuar sumant, juga a Difícil.";
   }else{
     streak=bonusStreak=0;
     misses.push({item,value});
     message="Has escrit "+fmt(value)+". La resposta correcta és "+fmt(item.answer)+".";
-    if(shield===2){
-      shield=0;
-      message+=" 🛡 L’escut complet t’ha protegit: no perds ni vida ni punts.";
-    }else{
-      lives--;
-      if(shield===1){
-        shield=0;
-        message+=" 🛡 L’escut simple t’ha protegit els punts, però perds una vida.";
-      }else{
-        message+=" Perds una vida.";
-        if(!isMix()){
-          const lost=loseMastery(penaltyFor(item));
-          if(lost) message+=" −"+lost+" punts.";
-        }
-      }
-      if(lives===0) message+=" T’has quedat sense vides: la partida s’acaba.";
-    }
+    const r=ctrl.error();
+    lives=r.vides; shield=ctrl.escuts;
+    message+=r.escut ? " 🛡 L’escut t’ha protegit: no perds cap vida." : " Perds una vida.";
+    if(lives===0) message+=" T’has quedat sense vides: la partida s’acaba.";
   }
-  roundOver=lives===0 || (isMix() ? index+1===SIZE : !hard && dominated(active));
+  roundOver=ctrl.acabada;
   stats();
   feedback(message,correct?"good":"bad");
   $("steps").replaceChildren(...item.steps.map((step, stepIndex)=>{
@@ -1056,9 +983,9 @@ function grade(value){
   if(bonusStreak===BONUS_GOAL && roundOver) bonusStreak=0;
   if(bonusStreak===BONUS_GOAL){
     bonusGame=chooseBonus();
-    $("bonus-teaser").textContent=bonusGame.title+". Amb "+SHIELD_SIMPLE+" monedes o més guanyes un escut simple 🛡 (el pròxim error no et treu punts); amb "+
-      SHIELD_FULL+" o més, un escut complet 🛡🛡 (no et treu ni punts ni vida). Dos escuts simples fan un escut complet."+
-      (shield===2 ? " (Ja tens un escut complet, que és el màxim.)" : "")+
+    $("bonus-teaser").textContent=bonusGame.title+". Amb "+SHIELD_SIMPLE+" monedes o més guanyes un escut 🛡 (el pròxim error no et treu cap vida); amb "+
+      SHIELD_FULL+" o més, dos escuts 🛡🛡."+
+      (shield===2 ? " (Ja tens dos escuts, que és el màxim.)" : "")+
       (lives<MAX_LIVES ? " Com que et falta una vida, el minijoc també te’n pot tornar una." : "");
     $("bonus-offer").hidden=false;
     $("play-bonus").focus();
@@ -1072,41 +999,20 @@ function grade(value){
   for(const button of $("options").children) button.disabled=true;
 }
 function finish(){
-  trackRecord();
-  Puntuacions.desaAra();
+  if(ctrl) ctrl.acaba();
   partida=null;
   $("play").hidden=true;
   $("end").hidden=false;
   closeKeypad();
-  const who=Puntuacions.jugador().nom+" · "+blocks[active][0]+" · ";
+  const who=Puntuacions.jugador().nom+" · "+blocks[active][0]+" · "+LEVELS[level].nom+" · ";
   const played=correctCount+" encerts de "+answeredCount+(answeredCount===1?" exercici":" exercicis")+". Millor ratxa: "+bestStreak+".";
-  $("nextBlock").hidden=true;
-  if(isMix()){
-    $("resultTitle").textContent=lives===0?"T’has quedat sense vides":"Resultat del repte mixt";
-    $("summary").textContent=who+score+"/"+roundMax+" punts. "+played;
-    $("retry").textContent="Torna a jugar";
-  }else{
-    const m=mastery(active);
-    const out=lives===0;
-    if(hard){
-      $("resultTitle").textContent=out ? "T’has quedat sense vides" : "Partida de punts extra acabada";
-      $("summary").textContent=who+"Punts extra: +"+startExtra+" → +"+extra(active)+". "+played;
-      $("retry").textContent=out ? "⭐ Nova partida (punts extra)" : "⭐ Continua sumant punts extra";
-    }else if(m>=MASTERY){
-      // En dominar un bloc, dues opcions: el mode difícil del mateix bloc o el bloc següent.
-      $("resultTitle").textContent="🏆 Bloc dominat!";
-      $("summary").textContent=who+"Domini: "+startMastery+" → "+m+" / "+MASTERY+". "+played+
-        " Ara pots passar al bloc següent o continuar practicant aquest bloc per sumar punts extra.";
-      $("retry").textContent="⭐ Continua (punts extra)";
-    }else{
-      $("resultTitle").textContent=out ? "T’has quedat sense vides" : "Partida acabada";
-      $("summary").textContent=who+"Domini: "+startMastery+" → "+m+" / "+MASTERY+". "+played+
-        " Et falten "+(MASTERY-m)+" punts per dominar el bloc. El progrés queda desat.";
-      $("retry").textContent=out ? "Nova partida (3 vides)" : "Continua practicant";
-    }
-    $("nextBlock").hidden=m<MASTERY;
-    $("nextBlock").textContent=active+1===MIX ? "Repte mixt →" : "Bloc següent →";
-  }
+  const seg=NEXT_LEVEL[level];
+  retryLevel=capped&&seg?seg:null;
+  $("resultTitle").textContent=capped ? (level==="facil"?"🎯 Màxim de Fàcil!":"🌿 Has guanyat els llorers!") : lives===0 ? "T’has quedat sense vides" : "Partida acabada";
+  $("summary").textContent=who+score+" punts. "+played+(capped ? (level==="facil"?" Per arribar a 100, juga a Mitjà.":" Per continuar sumant punts, juga a Difícil.") : "");
+  $("retry").textContent=retryLevel ? "Juga a "+LEVELS[retryLevel].nom : "Torna a jugar";
+  $("nextBlock").hidden=!(record(active)>=MASTERY && active<MIX);
+  $("nextBlock").textContent=active+1===MIX ? "Repte mixt →" : "Bloc següent →";
   $("end-bonus").textContent=bonusNotice;
   $("end-bonus").hidden=!bonusNotice;
   bonusNotice="";
@@ -1134,8 +1040,7 @@ function finish(){
 function home(){
   // Si l'alumne surt a mitja ronda, la partida també queda registrada (encara que sigui amb 0 punts).
   if(partida && !$("play").hidden){
-    trackRecord();
-    Puntuacions.desaAra();
+    if(ctrl) ctrl.acaba();
     partida=null;
   }
   closeKeypad();
@@ -1197,11 +1102,10 @@ function bonusEnding(r){
   }).join("");
   const time=still ? 0 : 250+n*70+700;
   let verdict;
-  if(!gained) verdict="😕 <b>No n’hi ha prou per a cap escut.</b> T’han faltat "+(SHIELD_SIMPLE-coins)+(SHIELD_SIMPLE-coins===1?" moneda":" monedes")+" per a l’escut simple.";
-  else if(before===1 && gained===1) verdict="🛡 + 🛡 <b>Dos escuts simples s’han ajuntat en un escut complet!</b> El pròxim error no et traurà ni punts ni vida.";
-  else if(before===2) verdict="🛡🛡 <b>Ja tenies un escut complet</b>, que és el màxim. El conserves.";
-  else if(after===2) verdict="🛡🛡 <b>Les monedes s’han convertit en un escut complet!</b> El pròxim error no et traurà ni punts ni vida.";
-  else verdict="🛡 <b>Les monedes s’han convertit en un escut simple!</b> El pròxim error no et traurà punts. Amb "+SHIELD_FULL+" monedes hauria estat complet.";
+  if(!gained) verdict="😕 <b>No n’hi ha prou per a cap escut.</b> T’han faltat "+(SHIELD_SIMPLE-coins)+(SHIELD_SIMPLE-coins===1?" moneda":" monedes")+".";
+  else if(before===2) verdict="🛡🛡 <b>Ja tenies dos escuts</b>, que és el màxim. Els conserves.";
+  else if(after===2) verdict="🛡🛡 <b>Tens dos escuts!</b> Els dos pròxims errors no et trauran cap vida.";
+  else verdict="🛡 <b>Les monedes s’han convertit en un escut!</b> El pròxim error no et traurà cap vida. Amb "+SHIELD_FULL+" monedes n’haurien estat dos.";
   $("quit-bonus").hidden=true;
   $("bonus-frame").innerHTML='<div class="fi-minijoc '+(still?"quiet":"")+'"><div class="escena">'+flying+
     '<span class="escuts-grans n'+(gained?after:0)+'" aria-hidden="true">'+(before===1&&gained?'<span class="escut-gran vell">🛡</span>':"")+'<span class="escut-gran">🛡</span><span class="escut-gran segon">🛡</span></span>'+
@@ -1232,8 +1136,8 @@ $("back").onclick=()=>{
 };
 $("finish-early").onclick=()=>{ if (answeredCount && !$("play").hidden) finish(); };
 $("homeEnd").onclick=home;
-$("retry").onclick=()=>start(active);
-$("nextBlock").onclick=()=>start(active+1);
+$("retry").onclick=()=>start(active,retryLevel||level);
+$("nextBlock").onclick=()=>start(active+1,level);
 blocks.forEach(([title,subtitle],i)=>{
   const button=document.createElement("button");
   button.className="tile"+(i===MIX?" mix":i>=6?" challenge":"");
