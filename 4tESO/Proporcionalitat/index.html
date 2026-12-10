@@ -202,7 +202,7 @@ details.resolucio{margin-top:10px}details.resolucio summary{cursor:pointer;color
       <li><b>Resultat.</b> Calcula la <i>x</i> amb la calculadora i respon el que et pregunten (compte amb els «quants més»!).</li>
     </ol>
     <p>Hi ha tres nivells. Com més difícil, més trampes hi ha (unitats diferents, «quants més», ordre canviat…), però cada problema val més punts: ×1 a Fàcil, ×1,5 a Mitjà i ×2 a Difícil. Pots canviar de nivell quan vulguis: el canvi s’aplica a l’exercici següent. Si només jugues en Fàcil, cada apartat arriba com a màxim a 90 punts, i la nota màxima és un 9.</p>
-    <p>Cada partida té 3 vides i es juga dins d’un bloc: si canvies de bloc, la partida s’acaba i en comences una de nova. Perds una vida si t’equivoques de tipus o si toques «No sé fer-ho» (que et mostra com es resol pas a pas). Als blocs, a més, perds punts de domini.</p>
+    <p>Cada partida té 3 vides i es juga dins d’un bloc: si canvies de bloc, la partida s’acaba i en comences una de nova. Perds una vida cada vegada que comproves un pas i hi ha alguna cosa malament (el tipus, la taula, l’equació, el resultat…) i quan toques «No sé fer-ho», que et mostra com es resol pas a pas. Als blocs, si t’equivoques de tipus o toques «No sé fer-ho», també perds punts de domini.</p>
     <p>Si resols 3 problemes seguits sense cap error, desbloqueges un minijoc: si hi fas prou monedes, guanyes un escut 🛡 que et protegeix del pròxim error, i si et falta una vida, també la pots recuperar.</p>
     <p>Als blocs, els punts s’acumulen d’una partida a l’altra fins a 100. Si t’equivoques de tipus, en perds. Al repte final tens 10 problemes de tot el tema (almenys una directa, una inversa, una composta, una no proporcional, una taula i un repartiment) i 3 vides, i compta la teva millor ronda.</p>
   </details>
@@ -724,7 +724,7 @@ function usaMinijoc(premi) {
     if (escut) S.escut = true;
     if (cura) S.vides++;
     S.avisBonus = `Minijoc: ${monedes} ${monedes === 1 ? 'moneda' : 'monedes'}. ` +
-      (escut ? '🛡 Tens un escut: el pròxim error no et traurà cap vida ni cap punt.' : `Aquesta vegada no hi ha escut (en calien ${joc.good}).`) +
+      (escut ? '🛡 Tens un escut: el pròxim error no et traurà cap vida.' : `Aquesta vegada no hi ha escut (en calien ${joc.good}).`) +
       (cura ? ' ❤ Has recuperat una vida.' : '');
   }
   seguent();
@@ -741,7 +741,7 @@ window.addEventListener('message', e => {
 
 // Perdre una vida (i, als blocs, punts de domini). L'escut ho evita una vegada.
 function perdVida(punts) {
-  if (S.escut) { S.escut = false; return '🛡 L’escut t’ha protegit: no perds cap vida' + (S.bloc.repte ? '' : ' ni cap punt') + '.'; }
+  if (S.escut) { S.escut = false; return '🛡 L’escut t’ha protegit: no perds cap vida' + (S.bloc.repte || !punts ? '' : ' ni cap punt de domini') + '.'; }
   S.vides--;
   let t = 'Perds una vida';
   if (S.bloc.repte) Puntuacions.desa('repte', S.punts, S.partida);
@@ -1099,7 +1099,8 @@ function comprovaK() {
     S.msg = {bloc: 'k', tipus: 'ok', text: `Correcte! k = ${f(p.k)}.`};
     pinta(); $('#blocs .bloc:nth-child(3)')?.scrollIntoView({behavior: 'smooth', block: 'start'}); return;
   }
-  penalitza(); S.intentsK++;
+  if (penalitza()) return pinta();
+  S.intentsK++;
   if (S.intentsK >= 3) {
     S.kval = f(p.k); S.pas = 'test'; S.target = null; S.test = opcionsTest(p);
     S.msg = {bloc: 'k', tipus: 'ko', text: `La constant era ${f(p.k)}: ${p.tipus === 'D' ? `${f(p.bs[p.plens[0]])} ÷ ${f(p.as[p.plens[0]])}` : `${f(p.as[p.plens[0]])} · ${f(p.bs[p.plens[0]])}`}.`};
@@ -1114,7 +1115,8 @@ function triaOpcio(i) {
     const m = S.prob.amagat[0]; S.target = {t: 'tc', key: m.r + ',' + m.c};
     pinta(); $('#blocs .bloc:nth-child(4)')?.scrollIntoView({behavior: 'smooth', block: 'start'}); return;
   }
-  penalitza(); S.opcioMal.push(i);
+  if (penalitza()) return pinta();
+  S.opcioMal.push(i);
   S.msg = {bloc: 'test', tipus: 'ko', text: 'No és aquesta. Prova-ho amb una columna completa: et dona el valor que hi ha a la taula?'};
   pinta();
 }
@@ -1124,7 +1126,7 @@ function comprovaOmple() {
   S.errT = p.amagat.filter(m => !igual(llegeixNum(S.tcel[m.r + ',' + m.c]), m.r === 0 ? p.as[m.c] : p.bs[m.c])).map(m => m.r + ',' + m.c);
   if (!S.errT.length) { acabaProblema(); return; }
   const buides = p.amagat.some(m => !S.tcel[m.r + ',' + m.c]);
-  if (!buides) penalitza();
+  if (!buides && penalitza()) return pinta();
   S.msg = {bloc: 'omple', tipus: 'ko', text: buides ? 'Encara hi ha caselles buides.' : 'Hi ha caselles que no són correctes (en vermell).'};
   pinta();
 }
@@ -1139,7 +1141,7 @@ function comprovaReq() {
     const malTipus = S.req.terms.some(id => !p.bones.includes(id));
     text = malTipus ? `Revisa els termes: és un repartiment <b>${p.tipus === 'D' ? 'directament' : 'inversament'}</b> proporcional?` : 'Hi ha d’haver un terme per a cada persona.';
   } else if (!igual(S.req.total, p.total)) text = p.reserva ? 'Revisa el total: abans de repartir n’han guardat una part.' : 'Revisa el total: què és el que es reparteix?';
-  if (text) { if (S.req.terms.length && S.req.total !== null) penalitza(); S.msg = {bloc: 'equacio', tipus: 'ko', text}; pinta(); return; }
+  if (text) { if (S.req.terms.length && S.req.total !== null && penalitza()) return pinta(); S.msg = {bloc: 'equacio', tipus: 'ko', text}; pinta(); return; }
   S.pas = 'x'; S.target = {t: 'rx'};
   S.msg = {bloc: 'equacio', tipus: 'ok', text: 'Equació correcta!'};
   pinta(); $('#blocs .bloc:nth-child(2)')?.scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -1153,7 +1155,8 @@ function comprovaRx() {
     S.msg = {bloc: 'x', tipus: 'ok', text: 'Correcte!'};
     pinta(); $('#blocs .bloc:nth-child(3)')?.scrollIntoView({behavior: 'smooth', block: 'start'}); return;
   }
-  penalitza(); S.intentsX++;
+  if (penalitza()) return pinta();
+  S.intentsX++;
   if (S.intentsX >= 3) { S.rx = f(p.x); S.pas = 'parts'; S.target = {t: 'rp', i: 0}; S.msg = {bloc: 'x', tipus: 'ko', text: `La x valia ${f(p.x)}.`}; }
   else S.msg = {bloc: 'x', tipus: 'ko', text: p.tipus === 'D' ? 'No és correcte. Suma els coeficients de la x i divideix el total entre aquesta suma.' : 'No és correcte. Suma les fraccions (1/a + 1/b + …) i divideix el total entre aquesta suma.'};
   pinta();
@@ -1164,7 +1167,7 @@ function comprovaParts() {
   S.errP = p.parts.map((v, i) => igual(llegeixNum(S.rpart[i]), v) || Math.abs(llegeixNum(S.rpart[i]) - v) <= 0.011 ? -1 : i).filter(i => i >= 0);
   if (!S.errP.length) { acabaProblema(); return; }
   const buides = p.parts.some((_, i) => !S.rpart[i]);
-  if (!buides) penalitza();
+  if (!buides && penalitza()) return pinta();
   S.msg = {bloc: 'parts', tipus: 'ko', text: buides ? 'Encara hi ha caselles buides.' : 'Hi ha parts que no són correctes (en vermell).'};
   pinta();
 }
@@ -1281,7 +1284,7 @@ function seguent() {
   if (S.bloc.repte && (S.num >= PROBLEMES_REPTE || S.vides <= 0)) { acabaRonda(); return; }
   if (S.vides <= 0) { acabaPartida(); return; }
   $('#avis-bonus').hidden = !(S.avisBonus || S.escut);
-  $('#avis-bonus').textContent = S.avisBonus || (S.escut ? '🛡 Tens un escut: el pròxim error no et traurà cap vida ni cap punt.' : '');
+  $('#avis-bonus').textContent = S.avisBonus || (S.escut ? '🛡 Tens un escut: el pròxim error no et traurà cap vida.' : '');
   S.avisBonus = '';
   if (S.nivellSeguent) { S.nivell = S.nivellSeguent; S.nivellSeguent = null; desaNivell(); }
   S.nivellProb = S.nivell;
@@ -1367,6 +1370,7 @@ const puntsPossibles = () => {
 };
 
 function pinta() {
+  if (S.perduaPas && S.msg && S.msg.tipus === 'ko') { S.msg.text += ' ' + S.perduaPas; S.perduaPas = null; }
   pintaHud();
   desaPendent();
   if (S.prob.kind) { pintaEspecial(); pintaTeclat(); return; }
@@ -1396,7 +1400,7 @@ function blocTipus() {
   if (S.rendit) return '';
   if (S.pas === 'tipus') {
     return `<div class="bloc"><h3>1. Quin tipus de problema és?</h3>
-      <p class="ajuda">${S.bloc.repte ? 'Si t’equivoques, perds una vida.' : 'Si t’equivoques, perds una vida i punts de domini.'}</p>
+      <p class="ajuda">${S.bloc.repte ? 'Si t’equivoques, perds una vida.' : 'Si t’equivoques de tipus, perds una vida i punts de domini.'}</p>
       <div class="opcions">${['N', 'D', 'I', 'C'].map(t => `<button class="opcio" data-tipus="${t}">${NOMS_TIPUS[t]}</button>`).join('')}</div></div>`;
   }
   const ok = !S.tipusMal;
@@ -1505,7 +1509,7 @@ function blocFet() {
   if (!final && S.bonusRatxa >= BONUS_GOAL) {
     if (!S.minijoc) S.minijoc = triaMinijoc();
     h += `<div class="oferta"><h4>🎁 Minijoc desbloquejat: ${S.minijoc.title}</h4>
-      <p>Has resolt ${BONUS_GOAL} problemes seguits sense cap error. Si hi aconsegueixes ${S.minijoc.good} monedes o més, guanyes un escut 🛡: el pròxim error no et traurà cap vida ni cap punt.${S.vides < VIDES ? ' Com que et falta una vida, el minijoc també te’n pot tornar una.' : ''}</p>
+      <p>Has resolt ${BONUS_GOAL} problemes seguits sense cap error. Si hi aconsegueixes ${S.minijoc.good} monedes o més, guanyes un escut 🛡: el pròxim error no et traurà cap vida.${S.vides < VIDES ? ' Com que et falta una vida, el minijoc també te’n pot tornar una.' : ''}</p>
       <div class="seguent"><button class="primary" id="btn-minijoc">Juga al minijoc</button><button id="btn-salta-minijoc">Salta el minijoc</button></div></div>`;
     return h + '</div>';
   }
@@ -1543,7 +1547,16 @@ function triaTipus(t) {
   if (S.pas === 'taula') $('#blocs .bloc:nth-child(2)')?.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 
-const penalitza = () => { S.errors++; };
+// Cada error en comprovar un pas treu una vida (l'escut ho evita). Si s'acaben les vides, la partida s'acaba
+// i es mostra com es resol el problema. Retorna true si el jugador s'ha quedat sense vides.
+function penalitza() {
+  S.errors++; S.bonusRatxa = 0; S.ratxa = 0;
+  S.perduaPas = perdVida(0);
+  if (S.vides > 0) return false;
+  S.perdua = S.perduaPas; S.perduaPas = null;
+  S.rendit = true; S.pas = 'fet'; S.target = null; S.guanyats = 0; S.msg = null;
+  return true;
+}
 
 // «No sé fer-ho»: perd una vida (repte) o punts de domini (blocs) i mostra la resolució pas a pas
 const clauPendent = id => JOC + ':pendent:' + (Puntuacions.jugador()?.correu || 'convidat') + ':' + id;
@@ -1640,7 +1653,7 @@ function comprovaTaula() {
     return;
   }
   S.errTaula = err;
-  if (!buides) penalitza();
+  if (!buides && penalitza()) return pinta();
   let text = buides ? 'Encara hi ha caselles buides.' : 'Hi ha caselles que no són correctes (en vermell).';
   if (barreja) text += ' Compte amb les unitats: les dues files d’una mateixa columna han d’anar en la mateixa unitat.';
   else if (xBaix) text += ' Recorda: la x va a la fila de dalt.';
@@ -1688,7 +1701,8 @@ function comprovaEq() {
       text = `Revisa ${dolentes.map(r => '«' + curt(p.cols[S.capçal[r.p]].nom) + '»').join(' i ')}: és directa o inversa respecte de «${curt(p.cols[S.capçal[xPos]].nom)}»?`;
     }
   }
-  if (text) { penalitza(); S.msg = {bloc: 'equacio', tipus: 'ko', text}; pinta(); $('#blocs .equacio')?.classList.add('sacseja'); return; }
+  const incomplet = S.eq.L === null || S.eq.R.length < n - 1;
+  if (text) { if (!incomplet && penalitza()) return pinta(); S.msg = {bloc: 'equacio', tipus: 'ko', text}; pinta(); $('#blocs .equacio')?.classList.add('sacseja'); return; }
   S.pas = 'calcula'; S.target = {t: 'resp'};
   const iguals = p.cols.filter(c => c.rel !== 'X' && c.v1 === c.v2);
   S.msg = {bloc: 'equacio', tipus: 'ok', text: 'Equació correcta!' + (iguals.length ? ` La fracció de «${iguals[0].nom}» val 1, perquè no canvia.` : '')};
@@ -1709,7 +1723,7 @@ function comprovaResp(quina) {
     return;
   }
   if (esFinal) S.intentsResp2++; else S.intentsResp++;
-  penalitza();
+  if (penalitza()) return pinta();
   if ((esFinal ? S.intentsResp2 : S.intentsResp) >= 3) {
     if (esFinal) S.resp2 = f(bona); else S.resp = f(bona);
     S.errors = Math.max(S.errors, 99);
