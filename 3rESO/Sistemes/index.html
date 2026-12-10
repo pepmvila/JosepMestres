@@ -156,7 +156,7 @@ body.keypad-open main{padding-bottom:min(440px,74dvh)}
   <div id="categories" class="grid"></div>
   <details class="help"><summary>Com es juga?</summary>
    <p><strong>Mode pràctica.</strong> Tries el nivell. Cada pas té una pista pensada per a aquell sistema. Si t’equivoques, et diem quin error has fet i ho pots tornar a provar; al segon error et mostrem com es fa. Els valors finals s’escriuen (enters, fraccions o decimals). No hi ha vides ni punts, però queda registrat que has practicat.</p>
-   <p><strong>Mode punts.</strong> Tens 3 vides. Substitució i igualació donen 5 punts per pas (20 per sistema); reducció, 20 repartits en sis passos; «Prepara el sistema», 4 per pas; «Prepara i resol», 10 + 10; Comprova i Gràfic, 10 per pregunta. Les tries (què aïllar, quina equació…) no donen punts ni treuen vides. </p>
+   <p><strong>Mode punts.</strong> Tens 3 vides. Els mètodes guiats donen punts a cada pas (uns 20 per sistema); les preguntes soltes (gràfic, comprovació, problemes), 10 cadascuna. Les tries (què aïllar, quina equació…) no donen punts ni treuen vides.</p>
    <p><strong>Nivells del mode punts.</strong> En començar tries <em>Fàcil</em> (exercicis senzills, fins a 90 punts), <em>Mitjà</em> (fins a 100, amb llorers; per continuar, cal passar a Difícil) o <em>Difícil</em> (sense límit, amb foc a partir de 100; per a la mitjana compta com a 100). El nivell no es pot canviar a mitja partida.</p>
    <p><strong>Minijocs.</strong> Cada 5 passos seguits encertats a la primera, pots jugar un minijoc. Al mode punts, amb 7 monedes guanyes un escut 🛡 (el pròxim error no et treu cap vida) i amb 15, dos. Al mode pràctica és només per divertir-te.</p>
    <p><strong>Paper.</strong> Resols el sistema al teu aire. A cada pas afegeixes a la llibreta un <em>sistema equivalent</em> (canvies una equació i conserves l’altra) o una <em>equació equivalent</em> (per exemple, una lletra aïllada o l’equació que queda en substituir). El joc comprova que cada pas és equivalent a l’anterior; si no ho és, no s’hi afegeix. Quan saps x i y, el sistema s’acaba sol. Si arribes a una igualtat impossible (0 = 5) o a 0 = 0, fes servir els botons de conclusió. En el mode punts, cada pas que no és equivalent treu una vida i cada sistema acabat dona 10 punts: els cinc primers sistemes són preparats, els quatre següents tenen parèntesis i el desè, fraccions. A la pràctica pots triar el tipus.</p>
@@ -190,6 +190,7 @@ body.keypad-open main{padding-bottom:min(440px,74dvh)}
 <script src="https://pepmvila.github.io/jocs-comu/puntuacions.js"></script>
 <script>
 'use strict';
+const GAME={"id": "sistemes-3r-eso", "nom": "Sistemes pas a pas · 3r ESO", "curs": "3r d’ESO", "storage": "sistemes3", "cats": [{"id": "check", "name": "Comprova solucions", "group": "Escalfament", "description": "Substitueix la parella a les dues equacions i decideix.", "sample": "x = 2; y = −1 · És solució?"}, {"id": "graph", "name": "Mètode gràfic", "group": "Mètode gràfic", "description": "Llegeix punts i rectes i troba la solució a la gràfica.", "sample": "Dues rectes · un punt"}, {"id": "sub", "name": "Substitució", "group": "Mètode · 1", "description": "Aïlla una lletra, substitueix-la a l’altra equació i acaba.", "sample": "x = … ⇒ substitueix x"}, {"id": "equal", "name": "Igualació", "group": "Mètode · 2", "description": "Aïlla la mateixa lletra a les dues equacions i iguala.", "sample": "x = … · x = …"}, {"id": "reduce", "name": "Reducció", "group": "Mètode · 3", "description": "Multiplica, suma o resta per eliminar una lletra i acaba.", "sample": "Coeficients oposats ⇒ suma"}, {"id": "prepare", "name": "Prepara el sistema", "group": "Opera primer", "description": "Treu parèntesis i denominadors i ordena cada equació.", "sample": "3(x − 2) + y/2 = 4"}, {"id": "prepsolve", "name": "Prepara i resol", "group": "Tot junt", "description": "Prepara el sistema, escull el mètode i troba la solució.", "sample": "2(x + 1) − y = 7"}, {"id": "paper", "name": "Paper", "group": "Lliure", "description": "Resol-lo al teu aire: escriu sistemes o equacions equivalents i el joc els comprova.", "sample": "⇔ · ⇔ · ⇔"}]};
 const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const pick=a=>a[rand(0,a.length-1)];
 const shuffle=a=>{const v=[...a];for(let i=v.length-1;i>0;i--){const j=rand(0,i);[v[i],v[j]]=[v[j],v[i]];}return v;};
@@ -423,16 +424,7 @@ const M_=h=>`<span class="math">${h}</span>`;
 const equationTermR=(l,r)=>T(`${expressionHTML(l)} = ${expressionHTML(r)}`,'EQR:'+rawRowKey(equationExpressions(l,r)));
 const otherTermHTML=(r,v)=>v===0?linear(0,r.b):linear(r.a,0);
 const STAGES=['Inicial','Intermedi','Difícil'];
-const CATS=[
- {id:'check',name:'Comprova solucions',group:'Escalfament',description:'Substitueix la parella a les dues equacions i decideix.',sample:'x = 2; y = −1 · És solució?'},
- {id:'graph',name:'Mètode gràfic',group:'Mètode gràfic',description:'Llegeix punts i rectes i troba la solució a la gràfica.',sample:'Dues rectes · un punt'},
- {id:'sub',name:'Substitució',group:'Mètode · 1',description:'Aïlla una lletra, substitueix-la a l’altra equació i acaba.',sample:'x = … ⇒ substitueix x'},
- {id:'equal',name:'Igualació',group:'Mètode · 2',description:'Aïlla la mateixa lletra a les dues equacions i iguala.',sample:'x = … · x = …'},
- {id:'reduce',name:'Reducció',group:'Mètode · 3',description:'Multiplica, suma o resta per eliminar una lletra i acaba.',sample:'Coeficients oposats ⇒ suma'},
- {id:'prepare',name:'Prepara el sistema',group:'Opera primer',description:'Treu parèntesis i denominadors i ordena cada equació.',sample:'3(x − 2) + y/2 = 4'},
- {id:'prepsolve',name:'Prepara i resol',group:'Tot junt',description:'Prepara el sistema, escull el mètode i troba la solució.',sample:'2(x + 1) − y = 7'},
- {id:'paper',name:'Paper',group:'Lliure',description:'Resol-lo al teu aire: escriu sistemes o equacions equivalents i el joc els comprova.',sample:'⇔ · ⇔ · ⇔'}
-];
+const CATS=GAME.cats;
 const GUIDED3=new Set(['sub','equal','reduce','prepare','prepsolve']);
 
 // ---------- Generació de sistemes ----------
@@ -966,9 +958,9 @@ function bonusEnding(r){
 // =====================================================================
 // Joc: estat, pantalles i connector de puntuacions
 // =====================================================================
-const GAME_ID='sistemes-3r-eso';
+const GAME_ID=GAME.id;
 let state=null,mode='practice',practiceStage=0,practicePaperType='prep';
-try{mode=localStorage.getItem('sistemes3-mode')==='points'?'points':'practice';practiceStage=Math.min(2,Math.max(0,+localStorage.getItem('sistemes3-nivell')||0));practicePaperType=['prep','paren','frac'].includes(localStorage.getItem('sistemes3-paper'))?localStorage.getItem('sistemes3-paper'):'prep';}catch{}
+try{mode=localStorage.getItem(GAME.storage+'-mode')==='points'?'points':'practice';practiceStage=Math.min(2,Math.max(0,+localStorage.getItem(GAME.storage+'-nivell')||0));practicePaperType=['prep','paren','frac'].includes(localStorage.getItem(GAME.storage+'-paper'))?localStorage.getItem(GAME.storage+'-paper'):'prep';}catch{}
 const hasConnector=()=>typeof window.Puntuacions!=='undefined';
 const rec=id=>hasConnector()?Puntuacions.record(id):0;
 function save(points){if(!state||!hasConnector())return;try{Puntuacions.desa(state.id,points,state.partida);}catch(e){console.warn(e);}}
@@ -1008,7 +1000,7 @@ async function start(id,forced){
   else if(hasConnector()&&typeof Puntuacions.triaNivell==='function'){nivell=await Puntuacions.triaNivell({categoria:id});if(!nivell)return;}
   else nivell='mitja';
  }
- state={id,mode,nivell,stageFixed:mode==='points'?NIV_STAGE[nivell]:practiceStage,score:0,lives:MAX_LIVES,shield:0,streak:0,best:0,right:0,firstTry:0,answered:0,systems:0,number:0,flow:null,q:null,locked:false,attempts:0,ended:false,capped:false,bonusStreak:0,partida:hasConnector()?Puntuacions.novaPartida():null,paper:null,paperSolved:0,paperType:practicePaperType,registered:false,recent:[],notice:'',ctrl:null};
+ state={id,eng:cat.engine||id,mode,nivell,stageFixed:mode==='points'?NIV_STAGE[nivell]:practiceStage,score:0,lives:MAX_LIVES,shield:0,streak:0,best:0,right:0,firstTry:0,answered:0,systems:0,number:0,flow:null,q:null,locked:false,attempts:0,ended:false,capped:false,bonusStreak:0,partida:hasConnector()?Puntuacions.novaPartida():null,paper:null,paperSolved:0,paperType:practicePaperType,registered:false,recent:[],notice:'',ctrl:null};
  if(mode==='points')state.ctrl=makeCtrl(id,nivell);
  $('game-title').textContent=cat.name;$('category-label').textContent=(mode==='practice'?'Mode pràctica · ':`Mode punts · ${NIV_NOM[nivell]} · `)+`Categoria ${CATS.indexOf(cat)+1} de ${CATS.length}`;
  $('bonus-banner').hidden=true;closeBonusOffer();show('game');nextQuestion();
@@ -1030,17 +1022,17 @@ function nextQuestion(){
  if(!state||state.ended||$('bonus-dialog').open)return;
  if(state.mode==='points'&&(state.lives<=0||state.capped)){end();return;}
  closeBonusOffer();
- if(state.id==='paper'){state.systems++;startPaper();return;}
+ if(state.eng==='paper'){state.systems++;startPaper();return;}
  if(state.flow&&state.flow.phase==='done')state.flow=null;
  let q;
- if(GUIDED3.has(state.id)){if(!state.flow){state.systems++;state.flow=createFlow3(state.id,curStage());}q=guidedQuestion3(state.flow);}
- else{for(let i=0;i<40;i++){q=state.id==='graph'?graphQ(curStage(),state.number+1):checkQuestion3(curStage());const sig=q.prompt+'|'+q.expr+(q.graph?'|'+systemKey(q.graph.rows):'');if(!state.recent.includes(sig)){state.recent.push(sig);break;}}if(state.recent.length>12)state.recent.shift();q.points=10;q.stepText='';}
+ if(GUIDED3.has(state.eng)){if(!state.flow){state.systems++;state.flow=createFlow3(state.eng,curStage());}q=guidedQuestion3(state.flow);}
+ else{for(let i=0;i<40;i++){q=state.eng==='graph'?graphQ(curStage(),state.number+1):state.eng==='problems'?problemQ(curStage()):checkQuestion3(curStage());const sig=q.prompt+'|'+q.expr+(q.graph?'|'+systemKey(q.graph.rows):'');if(!state.recent.includes(sig)){state.recent.push(sig);break;}}if(state.recent.length>12)state.recent.shift();q.points=10;q.stepText='';}
  state.q=q;state.locked=false;state.attempts=0;state.number++;
- const pts=state.mode==='points',guided=GUIDED3.has(state.id);
+ const pts=state.mode==='points',guided=GUIDED3.has(state.eng);
  $('question-number').textContent=(guided?`Sistema ${state.systems} · ${q.stepText}`:`Pregunta ${state.number}`)+(pts&&!q.choice?` · +${q.points} punts`:q.choice?' · sense punts':'');
  $('question-category').textContent=pts?NIV_NOM[state.nivell]:STAGES[guided?state.flow.stage:curStage()];
  $('chart').hidden=!q.graph;$('chart').innerHTML=q.graph?renderGraph(q.graph):'';
- $('prompt').innerHTML=q.prompt;$('expression').hidden=!q.expr;$('expression').innerHTML=q.expr||'';$('expression').className='expression math';
+ $('prompt').innerHTML=q.prompt;$('expression').hidden=!q.expr;$('expression').innerHTML=q.expr||'';$('expression').className='expression'+(q.wordExpression?' word-expression':' math');
  const showHint=state.mode==='practice'&&q.hint;$('hint').hidden=!showHint;$('hint').innerHTML=showHint?`<span class="hint-title">💡 Pista</span>${q.hint}`:'';
  $('answers').classList.toggle('graph-answers',!!q.graphOptions);
  if(state.mode==='practice'&&q.input){
@@ -1061,7 +1053,7 @@ function markButtons(chosenIndex,finalised){
   b.disabled=true;if(o.correct){b.classList.add('correct');b.classList.remove('faded');b.querySelector('.letter').textContent='✓';}else if(i===chosenIndex||b.classList.contains('wrong')){b.classList.add('wrong');b.querySelector('.letter').textContent='✕';}else b.classList.add('faded');});
 }
 function answer(index){
- if(!state||state.id==='paper'||state.locked||state.ended||$('bonus-dialog').open)return;
+ if(!state||state.eng==='paper'||state.locked||state.ended||$('bonus-dialog').open)return;
  const q=state.q,chosen=q.options[index];if(!chosen||q.input&&state.mode==='practice')return;
  if(q.choice){
   state.locked=true;[...$('answers').children].forEach((b,i)=>{b.disabled=true;b.classList.add(i===index?'selected':'faded');});
@@ -1115,7 +1107,7 @@ function showFeedback(kind,title,body,keepOpen){
  $('feedback').className='feedback'+(kind?' '+kind:'');$('feedback').innerHTML=`<p class="feedback-title">${title}</p>${body}`;$('feedback').hidden=false;italicVars($('feedback'));
  if(keepOpen){$('next').hidden=true;return;}
  const inSystem=state.flow&&state.flow.phase!=='done';
- $('next').textContent=state.mode==='points'&&(state.lives===0||state.capped)?'Veure el resultat':inSystem?'Continua amb el pas següent':state.flow||state.id==='paper'?'Següent sistema':'Següent pregunta';
+ $('next').textContent=state.mode==='points'&&(state.lives===0||state.capped)?'Veure el resultat':inSystem?'Continua amb el pas següent':state.flow||state.eng==='paper'?'Següent sistema':'Següent pregunta';
  $('next').hidden=false;if(!bonusPending)$('next').focus({preventScroll:true});else $('play-bonus').focus({preventScroll:true});
 }
 function end(){
@@ -1145,10 +1137,10 @@ $('replay').addEventListener('click',()=>start(state.id));
 $('next-level').addEventListener('click',()=>{const s=NIV_SEG[state.nivell];if(s)start(state.id,s);});
 $('choose').addEventListener('click',()=>show('home'));
 $('categories').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)start(b.dataset.category);});
-$('mode-practice').addEventListener('click',()=>{mode='practice';try{localStorage.setItem('sistemes3-mode',mode);}catch{}paintHome();});
-$('mode-points').addEventListener('click',()=>{mode='points';try{localStorage.setItem('sistemes3-mode',mode);}catch{}paintHome();});
-$('paper-row').addEventListener('click',e=>{const b=e.target.closest('[data-ptype]');if(!b)return;practicePaperType=b.dataset.ptype;try{localStorage.setItem('sistemes3-paper',practicePaperType);}catch{}paintHome();});
-$('level-row').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(!b)return;practiceStage=+b.dataset.stage;try{localStorage.setItem('sistemes3-nivell',practiceStage);}catch{}paintHome();});
+$('mode-practice').addEventListener('click',()=>{mode='practice';try{localStorage.setItem(GAME.storage+'-mode',mode);}catch{}paintHome();});
+$('mode-points').addEventListener('click',()=>{mode='points';try{localStorage.setItem(GAME.storage+'-mode',mode);}catch{}paintHome();});
+$('paper-row').addEventListener('click',e=>{const b=e.target.closest('[data-ptype]');if(!b)return;practicePaperType=b.dataset.ptype;try{localStorage.setItem(GAME.storage+'-paper',practicePaperType);}catch{}paintHome();});
+$('level-row').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(!b)return;practiceStage=+b.dataset.stage;try{localStorage.setItem(GAME.storage+'-nivell',practiceStage);}catch{}paintHome();});
 $('play-bonus').addEventListener('click',openBonus);
 $('skip-bonus').addEventListener('click',()=>{useBonus(null);});
 $('quit-bonus').addEventListener('click',()=>$('bonus-dialog').close());
@@ -1162,7 +1154,7 @@ window.addEventListener('message',e=>{
 document.addEventListener('keydown',e=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('game').hidden||$('bonus-dialog').open||!state)return;
  if(e.target.tagName==='INPUT')return;
- if(state.id==='paper'){if(e.key==='Enter'&&state.locked&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();nextQuestion();}return;}
+ if(state.eng==='paper'){if(e.key==='Enter'&&state.locked&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();nextQuestion();}return;}
  if(/^[1-4]$/.test(e.key)&&!(state.q&&state.q.input&&state.mode==='practice')){e.preventDefault();answer(Number(e.key)-1);}
  else if(e.key==='Enter'&&state.locked&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();nextQuestion();}
 });
@@ -1170,7 +1162,7 @@ document.addEventListener('keydown',e=>{
 // ---------- Connector comú ----------
 if(hasConnector()){
  Puntuacions.inicia({
-  joc:GAME_ID,nomJoc:'Sistemes pas a pas · 3r ESO',
+  joc:GAME_ID,nomJoc:GAME.nom,
   categories:CATS.map(c=>({id:c.id,nom:c.name})),
   lloc:'#pt-jugador',trofeus:true,
   alEntrar(){state=null;if($('bonus-dialog').open)$('bonus-dialog').close();show('home');},
@@ -1625,6 +1617,29 @@ $('keypad').addEventListener('pointerdown',e=>{if(e.target.closest('[data-key]')
 $('keypad').addEventListener('click',e=>{const k=e.target.closest('[data-key]')?.dataset.key;if(k)kpKey(k);});
 $('keypad-close').addEventListener('click',kpClose);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&kpTarget)kpClose();});
+
+// =====================================================================
+// Problemes amb sistemes (joc de 4t)
+// =====================================================================
+const money=v=>number(v).toFixed(2).replace('.',',')+' €';
+function storyData(advanced,kind=pick(['farm','numbers','ages','tickets','coins','rectangle','shopping'])){let x,y,rows,text,labels,params,formatter=fmt;
+ if(kind==='farm'){x=R(rand(5,advanced?48:24));y=R(rand(6,advanced?55:30));const leftR=advanced?rand(1,4):0,leftC=advanced?rand(1,5):0,heads=sub(add(x,y),leftR+leftC),legs=sub(add(mul(4,x),mul(2,y)),4*leftR+2*leftC);text=advanced?`En una granja hi havia conills i gallines. Se n’han venut ${leftR} conills i ${leftC} gallines. Ara hi ha ${fmt(heads)} caps i ${fmt(legs)} potes. Quants conills i quantes gallines hi havia <strong>abans de vendre’n</strong>?`:`En una granja hi ha conills i gallines: en total, ${fmt(heads)} caps i ${fmt(legs)} potes. Quants conills i quantes gallines hi ha?`;rows=[row(1,1,add(heads,leftR+leftC)),row(4,2,add(legs,4*leftR+2*leftC))];labels=['conills','gallines'];params={leftR,leftC,heads,legs};}
+ else if(kind==='numbers'){x=advanced?R(rand(15,55),pick([2,4])):R(rand(12,38));y=advanced?R(rand(5,25),4):R(rand(2,10));if(number(x)<number(y))[x,y]=[y,x];const total=add(x,y),k=advanced?rand(2,4):1,difference=sub(x,mul(k,y));text=`La suma de dos nombres és ${fmt(total)}. ${advanced?`Si al primer li restem ${k} vegades el segon`:'La diferència entre el primer i el segon'}, ${advanced?'obtenim':'és'} ${fmt(difference)}. Quins són els dos nombres?`;rows=[row(1,1,total),row(1,-k,difference)];labels=['primer nombre','segon nombre'];params={total,k,difference};}
+ else if(kind==='ages'){const years=rand(2,advanced?9:5),ratio=rand(2,advanced?4:3);y=R(rand(8,16));x=sub(mul(ratio,add(y,years)),years);const total=add(x,y);text=`Les edats actuals de la Marta i d’en Pau sumen ${fmt(total)} anys. D’aquí a ${years} anys, la Marta tindrà ${ratio} vegades l’edat que tindrà en Pau. Quines edats tenen ara?`;rows=[row(1,1,total),row(1,-ratio,(ratio-1)*years)];labels=['anys · Marta','anys · Pau'];params={years,ratio,total};}
+ else if(kind==='tickets'){x=R(rand(7,advanced?60:28));y=R(rand(5,advanced?45:24));const adult=advanced?R(rand(21,33),2):R(rand(8,12)),child=advanced?R(rand(7,15),2):R(rand(3,6)),count=add(x,y),discount=advanced?R(rand(1,3),2):R(0),collected=sub(add(mul(adult,x),mul(child,y)),mul(discount,count));text=`S’han venut ${fmt(count)} entrades: les d’adult costen ${money(adult)} i les infantils ${money(child)}.${advanced?` A cada entrada s’hi ha aplicat un descompte de ${money(discount)}.`:''} S’han recaptat ${money(collected)}. Quantes entrades de cada tipus s’han venut?`;rows=[row(1,1,count),row(sub(adult,discount),sub(child,discount),collected)];labels=['entrades d’adult','entrades infantils'];params={adult,child,count,discount,collected};}
+ else if(kind==='coins'){x=R(rand(6,advanced?55:24));y=R(rand(4,advanced?40:20));const a=advanced?R(1,5):R(1),b=advanced?R(1,2):R(2),count=add(x,y),amount=add(mul(a,x),mul(b,y));text=`En una guardiola hi ha ${fmt(count)} monedes, totes de ${money(a)} o de ${money(b)}. El valor total és ${money(amount)}. Quantes monedes hi ha de cada tipus?`;rows=[row(1,1,count),row(a,b,amount)];labels=[`monedes de ${money(a)}`,`monedes de ${money(b)}`];params={a,b,count,amount};}
+ else if(kind==='rectangle'){y=advanced?R(rand(7,23),2):R(rand(3,11));const ratio=advanced?rand(2,4):1,difference=advanced?R(rand(1,9),2):R(rand(2,7));x=add(mul(ratio,y),difference);const perimeter=mul(2,add(x,y));text=`Un rectangle té un perímetre de ${fmt(perimeter)} m. La llargària ${advanced?`és ${ratio} vegades l’amplària més ${fmt(difference)} m`:`supera l’amplària en ${fmt(difference)} m`}. Quines són les seves dimensions?`;rows=[row(2,2,perimeter),row(1,-ratio,difference)];labels=['m de llargària','m d’amplària'];params={perimeter,ratio,difference};}
+ else{const d=advanced?4:1;x=R(rand(advanced?9:3,advanced?23:7),d);y=R(rand(advanced?3:1,advanced?7:2),d);const a=rand(2,5),b=rand(1,4),c=rand(1,4);let e;do{e=rand(2,6);}while(a*e===b*c);const total1=add(mul(a,x),mul(b,y)),total2=add(mul(c,x),mul(e,y));text=`A la papereria, ${a} quaderns i ${b} bolígrafs costen ${money(total1)}. ${c} quaderns i ${e} bolígrafs costen ${money(total2)}. Tots els quaderns tenen el mateix preu, i tots els bolígrafs també. Quant costa cada article?`;rows=[row(a,b,total1),row(c,e,total2)];labels=['per quadern','per bolígraf'];params={a,b,c,e,total1,total2};formatter=money;}
+ return {kind,x,y,rows,text,labels,params,formatter};
+}
+function problemQ(stage){
+ const advanced=stage===2,s=storyData(advanced),p={kind:'unique',x:s.x,y:s.y};
+ const term=pp=>W(T(`<span class="context-answer"><span>${s.formatter(pp.x)} ${s.labels[0]}</span><span>${s.formatter(pp.y)} ${s.labels[1]}</span></span>`,pointKey(pp)),eq(pp.x,p.x)&&eq(pp.y,p.y)?'':eq(pp.x,p.y)&&eq(pp.y,p.x)?'Has intercanviat les dues incògnites: revisa quina és x i quina és y.':whyPair(s.rows,pp).replace(/Comprova-la a la (primera|segona) equació/,'Comprova-la a la $1 condició de l’enunciat')||'Revisa els càlculs.');
+ const explanation=`Definim <strong>x</strong> com ${s.labels[0]} i <strong>y</strong> com ${s.labels[1]}. El problema es tradueix en ${M_(systemHTML(s.rows))}. ${methodExplanation(s.rows,'reduce')} Per tant: <strong>${s.formatter(p.x)} ${s.labels[0]} i ${s.formatter(p.y)} ${s.labels[1]}</strong>.`;
+ const q={...question('Planteja un sistema i resol el problema.',s.text,term(p),[term({x:p.y,y:p.x}),term({x:add(p.x,1),y:sub(p.y,1)}),term({x:sub(p.x,1),y:add(p.y,1)}),term({x:add(p.x,2),y:p.y})],explanation,{type:'problem',rows:s.rows},i=>term({x:add(p.x,i+3),y:p.y})),wordExpression:true,wordOptions:true};
+ q.hint=`Anomena <strong>x</strong> = ${s.labels[0]} i <strong>y</strong> = ${s.labels[1]}. Busca a l’enunciat dues condicions i escriu una equació per a cadascuna. Després resol el sistema pel mètode que vulguis.`;
+ return q;
+}
 
 </script>
 </body>
