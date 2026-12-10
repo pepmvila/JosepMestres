@@ -63,6 +63,7 @@
 .level-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#d7e2f4;margin:0 0 20px;font-size:14px}
 .level-btn{border:1px solid #657b9e;background:transparent;color:white;border-radius:999px;padding:6px 15px;font-size:14px}
 .level-btn[aria-pressed="true"]{background:var(--cyan);color:var(--bg);border-color:var(--cyan);font-weight:750}
+#pt-hud[hidden]{display:none}.cap-msg{background:#fff3d8;border-radius:10px;padding:10px 12px;color:#513300}
 #level-note{flex-basis:100%;color:#bccce4;font-size:13px;margin-top:2px}
 .hint{background:#fff7e0;border:1px solid #e3c06c;border-left:5px solid #e0a52a;color:#5a3e05;border-radius:12px;padding:12px 16px;margin:4px 0 18px;font-size:15px;line-height:1.7}
 .hint-title{font-weight:800;margin-right:8px}.hint .math{font-size:1.12em;white-space:normal}
@@ -133,7 +134,7 @@ body.keypad-open main{padding-bottom:min(440px,74dvh)}
 .keypad-grid .kv{font-family:KaTeX_Math,Georgia,serif;font-style:italic;font-size:22px;background:#dcfaf8}
 .keypad-grid .ko{background:#ffe9c2}.keypad-grid .kc{background:#ffd9dd}.keypad-grid .ka{background:#dbe9ff;font-size:16px}
 .keypad-grid .kwide2{grid-column:span 2;font-size:14px}.keypad-grid .kenter{grid-column:span 3;background:var(--cyan);font-size:17px}
-#kp-switch[hidden]+.kenter{grid-column:span 5}
+#kp-switch[hidden]+.kenter{grid-column:span 4}
 .kf{display:inline-flex;flex-direction:column;line-height:.95;font-size:13px}.kf span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
 @media(max-width:600px){.paper-field{flex-wrap:wrap}.paper-field label{min-width:0}.paper-tag{min-width:0}.paper-arrow{padding-left:1em}.paper-concl-label{flex-basis:100%;margin:4px 0 0}}
 @media(max-width:600px){.mode-row{grid-template-columns:1fr}.typed label{font-size:22px}.typed input{width:120px;font-size:20px}}
@@ -148,21 +149,24 @@ body.keypad-open main{padding-bottom:min(440px,74dvh)}
   <div class="intro"><div><h1 id="home-title">Tria com vols jugar.</h1><p>Resol sistemes pas a pas: tria què aïllar o eliminar, i el joc t’acompanya fins a la solució. Fes servir paper i llapis.</p></div><div class="intro-figure math" aria-hidden="true">x + y = ?</div></div>
   <div class="mode-row" role="group" aria-label="Mode de joc">
    <button id="mode-practice" class="mode-btn" type="button" aria-pressed="true"><strong>Mode pràctica</strong><span>Pistes des del principi, dos intents per pas i respostes escrites. Sense vides ni punts.</span></button>
-   <button id="mode-points" class="mode-btn" type="button" aria-pressed="false"><strong>Mode punts</strong><span>3 vides, punts per pas i el nivell puja sol (40 i 100 punts). Trofeus i avatars.</span></button>
+   <button id="mode-points" class="mode-btn" type="button" aria-pressed="false"><strong>Mode punts</strong><span>3 vides i escuts. Tries Fàcil (fins a 90), Mitjà (fins a 100) o Difícil (sense límit) i no es pot canviar a mitja partida.</span></button>
   </div>
   <div id="level-row" class="level-row" role="group" aria-label="Nivell de la pràctica"><span>Nivell:</span><button class="level-btn" type="button" data-stage="0">Inicial</button><button class="level-btn" type="button" data-stage="1">Intermedi</button><button class="level-btn" type="button" data-stage="2">Difícil</button><span id="level-note"></span></div>
+  <div id="paper-row" class="level-row" role="group" aria-label="Tipus de sistema del Paper"><span>Paper:</span><button class="level-btn" type="button" data-ptype="prep">Preparat</button><button class="level-btn" type="button" data-ptype="paren">Amb parèntesis</button><button class="level-btn" type="button" data-ptype="frac">Amb fraccions</button></div>
   <div id="categories" class="grid"></div>
   <details class="help"><summary>Com es juga?</summary>
    <p><strong>Mode pràctica.</strong> Tries el nivell. Cada pas té una pista pensada per a aquell sistema. Si t’equivoques, et diem quin error has fet i ho pots tornar a provar; al segon error et mostrem com es fa. Els valors finals s’escriuen (enters, fraccions o decimals). No hi ha vides ni punts, però queda registrat que has practicat.</p>
-   <p><strong>Mode punts.</strong> Tens 3 vides. Substitució i igualació donen 5 punts per pas (20 per sistema); reducció, 20 repartits en sis passos; «Prepara el sistema», 4 per pas; «Prepara i resol», 10 + 10; Comprova i Gràfic, 10 per pregunta. Les tries (què aïllar, quina equació…) no donen punts ni treuen vides. A partir de 40 punts, el sistema següent és intermedi; a partir de 100, difícil.</p>
+   <p><strong>Mode punts.</strong> Tens 3 vides. Substitució i igualació donen 5 punts per pas (20 per sistema); reducció, 20 repartits en sis passos; «Prepara el sistema», 4 per pas; «Prepara i resol», 10 + 10; Comprova i Gràfic, 10 per pregunta. Les tries (què aïllar, quina equació…) no donen punts ni treuen vides. </p>
+   <p><strong>Nivells del mode punts.</strong> En començar tries <em>Fàcil</em> (exercicis senzills, fins a 90 punts), <em>Mitjà</em> (fins a 100, amb llorers; per continuar, cal passar a Difícil) o <em>Difícil</em> (sense límit, amb foc a partir de 100; per a la mitjana compta com a 100). El nivell no es pot canviar a mitja partida.</p>
    <p><strong>Minijocs.</strong> Cada 5 passos seguits encertats a la primera, pots jugar un minijoc. Al mode punts, amb 7 monedes guanyes un escut 🛡 (el pròxim error no et treu cap vida) i amb 15, dos. Al mode pràctica és només per divertir-te.</p>
-   <p><strong>Paper.</strong> Resols el sistema al teu aire. A cada pas afegeixes a la llibreta un <em>sistema equivalent</em> (canvies una equació i conserves l’altra) o una <em>equació equivalent</em> (per exemple, una lletra aïllada o l’equació que queda en substituir). El joc comprova que cada pas és equivalent a l’anterior; si no ho és, no s’hi afegeix. Quan saps x i y, el sistema s’acaba sol. Si arribes a una igualtat impossible (0 = 5) o a 0 = 0, fes servir els botons de conclusió. En el mode punts, cada pas que no és equivalent treu una vida i cada sistema acabat dona 20 punts.</p>
+   <p><strong>Paper.</strong> Resols el sistema al teu aire. A cada pas afegeixes a la llibreta un <em>sistema equivalent</em> (canvies una equació i conserves l’altra) o una <em>equació equivalent</em> (per exemple, una lletra aïllada o l’equació que queda en substituir). El joc comprova que cada pas és equivalent a l’anterior; si no ho és, no s’hi afegeix. Quan saps x i y, el sistema s’acaba sol. Si arribes a una igualtat impossible (0 = 5) o a 0 = 0, fes servir els botons de conclusió. En el mode punts, cada pas que no és equivalent treu una vida i cada sistema acabat dona 10 punts: els cinc primers sistemes són preparats, els quatre següents tenen parèntesis i el desè, fraccions. A la pràctica pots triar el tipus.</p>
    <p>Teclat: 1–4 per respondre i Retorn per continuar.</p></details>
   <p class="foot">Pensa primer. Tria després. Aprèn de cada resposta.</p>
  </section>
  <section id="game" hidden aria-labelledby="game-title">
   <div class="game-top"><div><p id="category-label" class="category-label"></p><h1 id="game-title"></h1></div><button id="finish" class="quiet">Acaba</button></div>
   <p id="bonus-banner" role="status" hidden></p>
+  <div id="pt-hud" hidden></div>
   <div class="hud" aria-label="Estat de la partida"><div class="stat"><span id="stat1-label" class="stat-label">Punts</span><span class="stat-value" id="stat1">0</span></div><div class="stat"><span id="stat2-label" class="stat-label">Vides</span><span id="stat2" class="hearts"></span></div><div class="stat"><span id="stat3-label" class="stat-label">Encerts seguits</span><span id="stat3" class="stat-value">0</span></div></div>
   <div id="progress-row" class="progress-row"><span id="level-label" class="level-label">Nivell inicial</span><div class="progress-track" role="progressbar" id="category-progress" aria-label="Punts per completar la categoria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill" class="progress-fill"></div></div><span id="progress-text">0 / 100 punts</span></div>
   <div class="question-card"><div class="qmeta"><span id="question-number"></span><span id="question-category" class="qtag"></span></div><h2 id="prompt" class="prompt" tabindex="-1"></h2><div id="chart" class="chart" hidden></div><div id="expression" class="expression math"></div><div id="hint" class="hint" hidden></div><div id="answers" class="answers" role="group" aria-label="Opcions de resposta"></div><div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
@@ -170,14 +174,14 @@ body.keypad-open main{padding-bottom:min(440px,74dvh)}
    <div class="action-row"><span class="kbd-note">Teclat: 1–4 per escollir · Retorn per continuar</span><button id="next" class="primary" hidden>Següent</button></div><p id="game-record" class="record-line"></p></div>
   <p class="game-bottom">Cada error és una pista: llegeix l’explicació abans de continuar.</p>
  </section>
- <section id="results" hidden aria-labelledby="result-title"><div class="result"><span id="result-category" class="result-badge"></span><h1 id="result-title" tabindex="-1">Partida acabada!</h1><div id="result-score" class="big-score">0</div><p id="score-caption" class="score-caption">punts aconseguits</p><p id="result-complete" class="result-complete" hidden>🏆 Categoria completada · Trofeu aconseguit</p><p id="result-record" class="record-line"></p><div class="result-stats"><div class="result-stat"><strong id="result-right">0</strong>encerts</div><div class="result-stat"><strong id="result-accuracy">0 %</strong>d’encert</div><div class="result-stat"><strong id="result-streak">0</strong>millor ratxa</div></div><p id="result-message" class="result-message"></p><div class="result-buttons"><button id="replay" class="primary">Torna a jugar</button><button id="choose" class="secondary">Canvia de categoria</button></div></div></section>
+ <section id="results" hidden aria-labelledby="result-title"><div class="result"><span id="result-category" class="result-badge"></span><h1 id="result-title" tabindex="-1">Partida acabada!</h1><div id="result-score" class="big-score">0</div><p id="score-caption" class="score-caption">punts aconseguits</p><p id="result-complete" class="result-complete" hidden>🏆 Categoria completada · Trofeu aconseguit</p><p id="result-record" class="record-line"></p><div class="result-stats"><div class="result-stat"><strong id="result-right">0</strong>encerts</div><div class="result-stat"><strong id="result-accuracy">0 %</strong>d’encert</div><div class="result-stat"><strong id="result-streak">0</strong>millor ratxa</div></div><p id="result-message" class="result-message"></p><div class="result-buttons"><button id="next-level" class="primary" hidden>Juga a Difícil</button><button id="replay" class="primary">Torna a jugar</button><button id="choose" class="secondary">Canvia de categoria</button></div></div></section>
  <aside id="keypad" aria-label="Teclat per escriure equacions" hidden><div class="bar"><strong>Teclat <span id="keypad-field"></span></strong><button id="keypad-close" type="button" aria-label="Tanca el teclat">✕</button></div><div id="keypad-display" aria-hidden="true"></div><div id="keypad-caret" aria-hidden="true"></div><div class="keypad-grid">
 <button type="button" data-key="x" class="kv">x</button><button type="button" data-key="y" class="kv">y</button><button type="button" data-key="(" aria-label="Parèntesi">( )</button><button type="button" data-key=")" aria-label="Tanca el parèntesi">)</button><button type="button" data-key="delete" class="kc" aria-label="Esborra">⌫</button>
 <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="frac" class="kfrac" aria-label="Fracció"><span class="kf"><span>▢</span><span>▢</span></span></button><button type="button" data-key="clear" class="kc" aria-label="Esborra-ho tot">C</button>
-<button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="/" aria-label="Dividit">/</button><button type="button" data-key="=" class="ko">=</button>
+<button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="·" class="ko" aria-label="Per (multiplicació)">•</button><button type="button" data-key="=" class="ko">=</button>
 <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="+" class="ko">+</button><button type="button" data-key="−" class="ko" aria-label="Menys">−</button>
-<button type="button" data-key="0">0</button><button type="button" data-key="," aria-label="Coma decimal">,</button><button type="button" data-key="·" aria-label="Per">·</button><button type="button" data-key="left" class="ka" aria-label="Mou el cursor a l’esquerra">←</button><button type="button" data-key="right" class="ka" aria-label="Mou el cursor a la dreta">→</button>
-<button type="button" data-key="switch" id="kp-switch" class="ka kwide2">⇅ Canvia d’equació</button><button type="button" data-key="enter" class="kenter">Afegeix ✓</button>
+<button type="button" data-key="0">0</button><button type="button" data-key="," aria-label="Coma decimal">,</button><button type="button" data-key="left" class="ka" aria-label="Mou el cursor a l’esquerra">←</button><button type="button" data-key="right" class="ka" aria-label="Mou el cursor a la dreta">→</button><button type="button" data-key="up" class="ka" aria-label="Surt del parèntesi" title="Surt del parèntesi (o del numerador)">↑</button>
+<button type="button" data-key="down" class="ka" aria-label="Entra al parèntesi següent" title="Entra al parèntesi següent (o al denominador)">↓</button><button type="button" data-key="switch" id="kp-switch" class="ka" aria-label="Canvia d’equació" title="Canvia d’equació">⇅</button><button type="button" data-key="enter" class="kenter">Afegeix ✓</button>
 </div></aside>
  <dialog id="bonus-dialog" aria-labelledby="bonus-title"><div class="bar"><h2 id="bonus-title"></h2><button id="quit-bonus" class="quiet" type="button">Torna als sistemes</button></div><div id="bonus-frame"></div></dialog>
  <noscript><p style="background:white;padding:20px;border-radius:12px">Activa JavaScript al navegador per jugar.</p></noscript>
@@ -934,7 +938,7 @@ function useBonus(reward){
  closeBonusOffer();
  if(reward&&state&&state.mode==='points'){
   const coins=Math.max(0,reward.score),gained=shieldFor(coins),healed=reward.life===true&&state.lives<MAX_LIVES;
-  state.shield=Math.min(2,state.shield+gained);if(healed)state.lives++;
+  if(gained)state.ctrl.afegeixEscuts(gained);if(healed)state.ctrl.afegeixVida();state.shield=state.ctrl.escuts;state.lives=state.ctrl.vides;
   state.notice=`Minijoc: ${coins} ${coins===1?'moneda':'monedes'}. `+(gained?`🛡 Tens ${state.shield===2?'dos escuts':'un escut'}: ${state.shield===2?'els dos pròxims errors':'el pròxim error'} no et ${state.shield===2?'trauran':'traurà'} cap vida.`:`Aquesta vegada no hi ha escut (en calien ${SHIELD_SIMPLE}).`)+(healed?' ❤ Has recuperat una vida.':'');
  }else if(reward)state.notice=`Minijoc: ${Math.max(0,reward.score)} ${reward.score===1?'moneda':'monedes'}. Tornem als sistemes!`;
  if(state&&!state.ended)paintHud();
@@ -963,8 +967,8 @@ function bonusEnding(r){
 // Joc: estat, pantalles i connector de puntuacions
 // =====================================================================
 const GAME_ID='sistemes-3r-eso';
-let state=null,mode='practice',practiceStage=0;
-try{mode=localStorage.getItem('sistemes3-mode')==='points'?'points':'practice';practiceStage=Math.min(2,Math.max(0,+localStorage.getItem('sistemes3-nivell')||0));}catch{}
+let state=null,mode='practice',practiceStage=0,practicePaperType='prep';
+try{mode=localStorage.getItem('sistemes3-mode')==='points'?'points':'practice';practiceStage=Math.min(2,Math.max(0,+localStorage.getItem('sistemes3-nivell')||0));practicePaperType=['prep','paren','frac'].includes(localStorage.getItem('sistemes3-paper'))?localStorage.getItem('sistemes3-paper'):'prep';}catch{}
 const hasConnector=()=>typeof window.Puntuacions!=='undefined';
 const rec=id=>hasConnector()?Puntuacions.record(id):0;
 function save(points){if(!state||!hasConnector())return;try{Puntuacions.desa(state.id,points,state.partida);}catch(e){console.warn(e);}}
@@ -973,30 +977,58 @@ function paintHome(){
  $('mode-practice').setAttribute('aria-pressed',String(mode==='practice'));$('mode-points').setAttribute('aria-pressed',String(mode==='points'));
  $('level-row').hidden=mode!=='practice';
  [...document.querySelectorAll('[data-stage]')].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.stage===practiceStage)));
+ $('paper-row').hidden=mode!=='practice';[...document.querySelectorAll('[data-ptype]')].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ptype===practicePaperType)));
  $('level-note').textContent=['Sistemes senzills, nombres petits. Les solucions poden ser fraccions.','Coeficients més variats i, de tant en tant, sistemes sense solució o amb infinites solucions.','Coeficients més grans; a Comprova, també fraccionaris. Les preparacions combinen parèntesis i denominadors.'][practiceStage];
  $('categories').innerHTML=CATS.map((c,i)=>{const r=rec(c.id);return `<button class="category" data-category="${c.id}"><span class="card-top"><span class="step">${i+1}</span><span class="group">${c.group}</span></span><h2>${c.name}</h2><p>${c.description}</p><span class="sample math" aria-hidden="true">${c.sample}</span><span class="card-record">${r>=100?'🏆 · ':''}${r?`Rècord: ${num(r)} punts`:'Objectiu: 100 punts'}</span></button>`;}).join('');
 }
-const curStage=()=>state.mode==='practice'?state.stageFixed:state.score>=100?2:state.score>=40?1:0;
-function start(id){
+const curStage=()=>state.stageFixed;
+const NIV_STAGE={facil:0,mitja:1,dificil:2},NIV_NOM={facil:'Fàcil',mitja:'Mitjà',dificil:'Difícil'},NIV_SEG={facil:'mitja',mitja:'dificil'};
+const NIV_MAX={facil:90,mitja:100,dificil:Infinity};
+const hasLevels=()=>hasConnector()&&typeof Puntuacions.partida==='function';
+// Si el connector no té nivells (o no carrega), una versió local amb les mateixes regles.
+function localPartida(o){
+ const p={punts:0,vides:MAX_LIVES,escuts:0,acabada:false,motiu:null},max=NIV_MAX[o.nivell];
+ const ch=()=>o.alCanviar&&o.alCanviar({punts:p.punts,vides:p.vides,escuts:p.escuts});
+ return {local:true,get punts(){return p.punts},get vides(){return p.vides},get escuts(){return p.escuts},get acabada(){return p.acabada},get motiu(){return p.motiu},nivell:o.nivell,
+  encert(n){const ab=p.punts;p.punts=Math.min(max,p.punts+n);const maxim=p.punts>=max;if(maxim){p.acabada=true;p.motiu='maxim';}save(p.punts);ch();return {guanyats:p.punts-ab,punts:p.punts,maxim,acabada:p.acabada};},
+  error(){let escut=false;if(p.escuts){p.escuts--;escut=true;}else{p.vides--;if(!p.vides){p.acabada=true;p.motiu='vides';}}ch();return {escut,vides:p.vides,acabada:p.acabada};},
+  afegeixEscuts(n=1){p.escuts=Math.min(2,p.escuts+n);ch();},afegeixVida(){if(p.vides<MAX_LIVES)p.vides++;ch();},
+  acaba(){p.acabada=true;if(!p.motiu)p.motiu='usuari';save(p.punts);try{hasConnector()&&Puntuacions.desaAra();}catch{}}};
+}
+function makeCtrl(id,nivell){
+ const o={categoria:id,nivell,hud:'#pt-hud',alCanviar:e=>{if(!state)return;state.score=e.punts;state.lives=e.vides;state.shield=e.escuts;}};
+ return hasLevels()?Puntuacions.partida(o):localPartida(o);
+}
+function capMessage(){return state.nivell==='facil'?'<p class="cap-msg"><strong>🎯 Has arribat al màxim de Fàcil (90 punts).</strong> Per arribar a 100, juga a Mitjà.</p>':state.nivell==='mitja'?'<p class="cap-msg"><strong>🌿 Has guanyat els llorers: 100 punts!</strong> Per continuar sumant punts, juga a Difícil.</p>':'';}
+async function start(id,forced){
  const cat=CATS.find(c=>c.id===id);
- state={id,mode,stageFixed:practiceStage,score:0,lives:MAX_LIVES,shield:0,streak:0,best:0,right:0,firstTry:0,answered:0,systems:0,number:0,flow:null,q:null,locked:false,attempts:0,ended:false,completed:false,bonusStreak:0,partida:hasConnector()?Puntuacions.novaPartida():null,paper:null,registered:false,recent:[],notice:''};
- $('game-title').textContent=cat.name;$('category-label').textContent=(mode==='practice'?'Mode pràctica · ':'Mode punts · ')+`Categoria ${CATS.indexOf(cat)+1} de ${CATS.length}`;
+ let nivell=null;
+ if(mode==='points'){
+  if(forced)nivell=forced;
+  else if(hasConnector()&&typeof Puntuacions.triaNivell==='function'){nivell=await Puntuacions.triaNivell({categoria:id});if(!nivell)return;}
+  else nivell='mitja';
+ }
+ state={id,mode,nivell,stageFixed:mode==='points'?NIV_STAGE[nivell]:practiceStage,score:0,lives:MAX_LIVES,shield:0,streak:0,best:0,right:0,firstTry:0,answered:0,systems:0,number:0,flow:null,q:null,locked:false,attempts:0,ended:false,capped:false,bonusStreak:0,partida:hasConnector()?Puntuacions.novaPartida():null,paper:null,paperSolved:0,paperType:practicePaperType,registered:false,recent:[],notice:'',ctrl:null};
+ if(mode==='points')state.ctrl=makeCtrl(id,nivell);
+ $('game-title').textContent=cat.name;$('category-label').textContent=(mode==='practice'?'Mode pràctica · ':`Mode punts · ${NIV_NOM[nivell]} · `)+`Categoria ${CATS.indexOf(cat)+1} de ${CATS.length}`;
  $('bonus-banner').hidden=true;closeBonusOffer();show('game');nextQuestion();
 }
 function paintHud(){
- const pts=state.mode==='points';
+ const pts=state.mode==='points',connHud=pts&&state.ctrl&&!state.ctrl.local;
+ $('pt-hud').hidden=!connHud;document.querySelector('.hud').hidden=connHud;
+ if(connHud&&state.ctrl.pinta)state.ctrl.pinta();
  $('stat1-label').textContent=pts?'Punts':'Encerts a la primera';$('stat1').textContent=pts?state.score:`${state.firstTry}/${state.answered}`;
  $('stat2-label').textContent=pts?'Vides':'Nivell';
- if(pts){$('stat2').className='hearts';$('stat2').innerHTML='♥'.repeat(state.lives)+`<span class="empty-heart">${'♡'.repeat(MAX_LIVES-state.lives)}</span>`+(state.shield?`<span class="escut-hud n${state.shield}" title="${state.shield===2?'Dos escuts':'Un escut'}"><span>🛡</span>${state.shield===2?'<span>🛡</span>':''}</span>`:'');$('stat2').setAttribute('aria-label',`${state.lives} ${state.lives===1?'vida':'vides'}${state.shield?`, ${state.shield} ${state.shield===1?'escut':'escuts'}`:''}`);}
+ if(pts){$('stat2').className='hearts';$('stat2').innerHTML='♥'.repeat(Math.max(0,state.lives))+`<span class="empty-heart">${'♡'.repeat(Math.max(0,MAX_LIVES-state.lives))}</span>`+(state.shield?`<span class="escut-hud n${state.shield}"><span>🛡</span>${state.shield===2?'<span>🛡</span>':''}</span>`:'');$('stat2').setAttribute('aria-label',`${state.lives} ${state.lives===1?'vida':'vides'}`);}
  else{$('stat2').className='stat-value';$('stat2').textContent=STAGES[state.stageFixed];$('stat2').removeAttribute('aria-label');}
  $('stat3-label').textContent='Encerts seguits';$('stat3').textContent=state.streak;
- $('progress-row').hidden=!pts;
- if(pts){$('level-label').textContent=`Nivell ${STAGES[state.paper?state.paper.stage:state.flow?state.flow.stage:curStage()].toLowerCase()}`;$('progress-fill').style.width=`${Math.min(state.score,100)}%`;$('category-progress').setAttribute('aria-valuenow',String(Math.min(state.score,100)));$('progress-text').textContent=state.completed?'🏆 Trofeu aconseguit':`${state.score} / 100 punts`;}
- $('game-record').textContent=pts?`Rècord d’aquesta categoria: ${num(rec(state.id))} punts`:'Al mode pràctica no perds vides ni sumes punts. Queda registrat que has practicat.';
+ $('progress-row').hidden=!pts||connHud;
+ if(pts&&!connHud){const max=NIV_MAX[state.nivell];$('level-label').textContent=`Nivell ${NIV_NOM[state.nivell].toLowerCase()}`;$('progress-fill').style.width=`${Math.min(100,state.score/(Number.isFinite(max)?max:100)*100)}%`;$('progress-text').textContent=Number.isFinite(max)?`${state.score} / ${max} punts`:`${state.score} punts`;}
+ $('game-record').textContent=pts?`Rècord d’aquesta categoria: ${num(rec(state.id))} punts · Nivell ${NIV_NOM[state.nivell]}: no es pot canviar fins que acabis la partida.`:'Al mode pràctica no perds vides ni sumes punts. Queda registrat que has practicat.';
 }
 function nextQuestion(){
  if(!state||state.ended||$('bonus-dialog').open)return;
- if(state.mode==='points'&&state.lives===0){end();return;}
+ if(state.mode==='points'&&(state.lives<=0||state.capped)){end();return;}
  closeBonusOffer();
  if(state.id==='paper'){state.systems++;startPaper();return;}
  if(state.flow&&state.flow.phase==='done')state.flow=null;
@@ -1006,7 +1038,7 @@ function nextQuestion(){
  state.q=q;state.locked=false;state.attempts=0;state.number++;
  const pts=state.mode==='points',guided=GUIDED3.has(state.id);
  $('question-number').textContent=(guided?`Sistema ${state.systems} · ${q.stepText}`:`Pregunta ${state.number}`)+(pts&&!q.choice?` · +${q.points} punts`:q.choice?' · sense punts':'');
- $('question-category').textContent=STAGES[guided?state.flow.stage:curStage()];
+ $('question-category').textContent=pts?NIV_NOM[state.nivell]:STAGES[guided?state.flow.stage:curStage()];
  $('chart').hidden=!q.graph;$('chart').innerHTML=q.graph?renderGraph(q.graph):'';
  $('prompt').innerHTML=q.prompt;$('expression').hidden=!q.expr;$('expression').innerHTML=q.expr||'';$('expression').className='expression math';
  const showHint=state.mode==='practice'&&q.hint;$('hint').hidden=!showHint;$('hint').innerHTML=showHint?`<span class="hint-title">💡 Pista</span>${q.hint}`:'';
@@ -1022,7 +1054,7 @@ function nextQuestion(){
  }
  $('feedback').hidden=true;$('next').hidden=true;paintHud();italicVars($('game'));$('prompt').focus({preventScroll:true});
 }
-function registerActivity(){if(!state.registered){state.registered=true;save(state.mode==='points'?state.score:0);}}
+function registerActivity(){if(!state.registered){state.registered=true;if(state.mode!=='points')save(0);}}
 function markButtons(chosenIndex,finalised){
  [...$('answers').querySelectorAll('.answer')].forEach((b,i)=>{const o=state.q.options[i];
   if(!finalised){if(i===chosenIndex){b.classList.add('wrong');b.disabled=true;b.querySelector('.letter').textContent='✕';}return;}
@@ -1063,13 +1095,13 @@ function grade(correct,why,index,typedText){
  state.locked=true;state.answered++;
  let title,extra='';
  if(correct){state.right++;state.streak++;state.best=Math.max(state.best,state.streak);if(state.attempts===0){state.firstTry++;state.bonusStreak++;}else state.bonusStreak=0;
-  if(pts){state.score+=q.points;save(state.score);title=`Correcte! +${q.points} punts`;}else title=state.attempts===0?'Correcte!':'Ara sí! Correcte.';}
+  if(pts){const r=state.ctrl.encert(q.points);state.score=r.punts;if(r.acabada)state.capped=true;title=r.guanyats<q.points?`Correcte! +${r.guanyats} punts`:`Correcte! +${q.points} punts`;}else title=state.attempts===0?'Correcte!':'Ara sí! Correcte.';}
  else{state.streak=0;state.bonusStreak=0;
-  if(pts){if(state.shield>0){state.shield--;title='Aquest pas no és correcte, però l’escut 🛡 t’ha protegit: no perds cap vida.';}else{state.lives--;title=state.lives===0?'S’han acabat les vides. Revisem aquest pas.':`Aquest pas no és correcte. Et ${state.lives===1?'queda 1 vida':`queden ${state.lives} vides`}.`;}}
+  if(pts){const r=state.ctrl.error();state.lives=r.vides;state.shield=state.ctrl.escuts;title=r.escut?'Aquest pas no és correcte, però l’escut 🛡 t’ha protegit: no perds cap vida.':state.lives===0?'S’han acabat les vides. Revisem aquest pas.':`Aquest pas no és correcte. Et ${state.lives===1?'queda 1 vida':`queden ${state.lives} vides`}.`;}
   else title='Tampoc és correcte. Mira com es fa:';}
  if(index>=0)markButtons(index,true);else $('answers').querySelectorAll('input,button').forEach(e=>e.disabled=true);
  if(state.flow)advanceFlow3(state.flow,q,null);
- if(pts&&state.score>=100&&!state.completed){state.completed=true;extra+='<p><strong>🏆 Categoria completada!</strong> Has arribat als 100 punts. Si continues, el sistema següent serà de nivell difícil.</p>';}
+ if(pts&&state.capped)extra+=capMessage();
  let body='';
  if(!correct){if(pts&&why)body+=`<p>${why}</p>`;body+=`<div>La resposta correcta és <strong class="math">${q.graphOptions?'la gràfica marcada':q.correct.html}</strong>.</div>`;}
  body+=`<p>${q.explanation}</p>`;
@@ -1077,26 +1109,30 @@ function grade(correct,why,index,typedText){
  if(state.flow&&state.flow.phase==='done'){const s=state.flow.solution;if(state.flow.kind==='prepare')body+=`<p class="system-done">✅ Sistema preparat: <span class="math">${systemHTML(state.flow.rows)}</span></p>`;else if(s.kind==='unique')body+=`<p class="system-done">✅ Sistema resolt: <strong class="math">x = ${fmt(s.x)}, y = ${fmt(s.y)}</strong></p>`;}
  showFeedback(correct?'':'bad',title,body+extra);
  paintHud();
- if(state.bonusStreak>=BONUS_GOAL&&!(pts&&state.lives===0)){state.bonusStreak=0;offerBonus();}
+ if(state.bonusStreak>=BONUS_GOAL&&!(pts&&(state.lives===0||state.capped))){state.bonusStreak=0;offerBonus();}
 }
 function showFeedback(kind,title,body,keepOpen){
  $('feedback').className='feedback'+(kind?' '+kind:'');$('feedback').innerHTML=`<p class="feedback-title">${title}</p>${body}`;$('feedback').hidden=false;italicVars($('feedback'));
  if(keepOpen){$('next').hidden=true;return;}
  const inSystem=state.flow&&state.flow.phase!=='done';
- $('next').textContent=state.mode==='points'&&state.lives===0?'Veure la puntuació':inSystem?'Continua amb el pas següent':state.flow||state.id==='paper'?'Següent sistema':'Següent pregunta';
+ $('next').textContent=state.mode==='points'&&(state.lives===0||state.capped)?'Veure el resultat':inSystem?'Continua amb el pas següent':state.flow||state.id==='paper'?'Següent sistema':'Següent pregunta';
  $('next').hidden=false;if(!bonusPending)$('next').focus({preventScroll:true});else $('play-bonus').focus({preventScroll:true});
 }
 function end(){
- if(!state||state.ended)return;state.ended=true;closeBonusOffer();
- if(state.answered||state.registered){save(state.mode==='points'?state.score:0);try{hasConnector()&&Puntuacions.desaAra();}catch{}}
+ if(!state||state.ended)return;state.ended=true;closeBonusOffer();if(typeof kpClose==='function')kpClose();
  const pts=state.mode==='points',cat=CATS.find(c=>c.id===state.id);
- $('result-category').textContent=`${cat.name} · ${pts?'Mode punts':'Mode pràctica'}`;
- $('result-title').textContent=pts?'Partida acabada!':'Pràctica acabada!';
+ if(pts){try{state.ctrl&&state.ctrl.acaba();}catch(e){console.warn(e);}}
+ else if(state.answered||state.registered){save(0);try{hasConnector()&&Puntuacions.desaAra();}catch{}}
+ const motiu=pts?(state.capped?'maxim':state.lives<=0?'vides':'usuari'):'';
+ $('result-category').textContent=`${cat.name} · ${pts?`Mode punts · ${NIV_NOM[state.nivell]}`:'Mode pràctica'}`;
+ $('result-title').textContent=pts?(motiu==='maxim'?(state.nivell==='mitja'?'🌿 Llorers!':'🎯 Màxim de Fàcil!'):'Partida acabada!'):'Pràctica acabada!';
  $('result-score').textContent=pts?state.score:`${state.firstTry}`;$('score-caption').textContent=pts?'punts aconseguits':`passos encertats a la primera (de ${state.answered})`;
- $('result-complete').hidden=!(pts&&state.completed);
+ $('result-complete').hidden=!(pts&&state.score>=100);$('result-complete').textContent=state.nivell==='dificil'?'🔥 100 punts o més en Difícil':'🏆 100 punts · Trofeu aconseguit';
  $('result-record').textContent=pts?`Rècord de la categoria: ${num(Math.max(rec(state.id),state.score))} punts`:'La pràctica queda registrada amb 0 punts.';
  $('result-right').textContent=`${state.right}/${state.answered}`;$('result-accuracy').textContent=`${state.answered?Math.round(100*state.right/state.answered):0} %`;$('result-streak').textContent=state.best;
- $('result-message').textContent=state.answered===0?'Encara no has respost cap pas. Torna-hi quan vulguis.':pts?(state.lives===0?'S’han acabat les vides, però pots tornar-ho a provar amb sistemes nous. Llegeix les explicacions i supera la teva puntuació.':`Has acabat amb ${state.lives} ${state.lives===1?'vida':'vides'}. Torna a jugar o prova una altra categoria.`):'Quan et sentis segur, prova el mode punts per aconseguir el trofeu i desbloquejar avatars.';
+ const seg=NIV_SEG[state.nivell];
+ $('next-level').hidden=!(pts&&motiu==='maxim'&&seg);if(seg)$('next-level').textContent=`Juga a ${NIV_NOM[seg]}`;
+ $('result-message').textContent=state.answered===0?'Encara no has respost cap pas. Torna-hi quan vulguis.':!pts?'Quan et sentis segur, prova el mode punts per aconseguir el trofeu i desbloquejar avatars.':motiu==='maxim'?(state.nivell==='facil'?'Has arribat al màxim del nivell Fàcil. Per arribar a 100, juga a Mitjà.':'Has arribat a 100 en Mitjà. Per continuar sumant punts, juga a Difícil: allà no hi ha límit.'):motiu==='vides'?'S’han acabat les vides, però pots tornar-ho a provar amb sistemes nous. Llegeix les explicacions i supera la teva puntuació.':`Has acabat amb ${state.lives} ${state.lives===1?'vida':'vides'}. Torna a jugar o prova una altra categoria.`;
  show('results');$('result-title').focus({preventScroll:true});
 }
 
@@ -1106,10 +1142,12 @@ $('answers').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName
 $('next').addEventListener('click',()=>{if(state&&state.locked)nextQuestion();});
 $('finish').addEventListener('click',end);
 $('replay').addEventListener('click',()=>start(state.id));
+$('next-level').addEventListener('click',()=>{const s=NIV_SEG[state.nivell];if(s)start(state.id,s);});
 $('choose').addEventListener('click',()=>show('home'));
 $('categories').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)start(b.dataset.category);});
 $('mode-practice').addEventListener('click',()=>{mode='practice';try{localStorage.setItem('sistemes3-mode',mode);}catch{}paintHome();});
 $('mode-points').addEventListener('click',()=>{mode='points';try{localStorage.setItem('sistemes3-mode',mode);}catch{}paintHome();});
+$('paper-row').addEventListener('click',e=>{const b=e.target.closest('[data-ptype]');if(!b)return;practicePaperType=b.dataset.ptype;try{localStorage.setItem('sistemes3-paper',practicePaperType);}catch{}paintHome();});
 $('level-row').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(!b)return;practiceStage=+b.dataset.stage;try{localStorage.setItem('sistemes3-nivell',practiceStage);}catch{}paintHome();});
 $('play-bonus').addEventListener('click',openBonus);
 $('skip-bonus').addEventListener('click',()=>{useBonus(null);});
@@ -1235,7 +1273,7 @@ function lenientSides(src){
  if(open>0)s+=')'.repeat(open);
  try{return parseSides(s,true).map(x=>x.tex);}catch(e){return ['\\text{'+s.replace(/[\\{}$&#^_%~]/g,'')+'}'];}
 }
-const texBlock=tex=>window.katex?katex.renderToString(tex,{throwOnError:false,strict:false}):tex;
+const texBlock=tex=>window.katex?katex.renderToString('\\displaystyle '+tex,{throwOnError:false,strict:false}):tex;
 function previewEqTex(src){const s=lenientSides(src);return s.join(' = ');}
 function previewSystemTex(srcs){
  return '\\left\\{\\begin{aligned}'+srcs.map(src=>{const s=lenientSides(src);return s.length>1?`${s[0]} &= ${s.slice(1).join(' = ')}`:`${s[0]} &`;}).join('\\\\[6pt]')+'\\end{aligned}\\right.';
@@ -1287,20 +1325,93 @@ function diagnoseEq(e,P){
  return 'Els termes amb x i y no quadren amb les equacions del sistema. Revisa les operacions d’aquest pas.';
 }
 
+// Una equació està resolta si un membre és només la lletra i l’altre és un nombre: x = 3, y = −1/2, 4 = x.
+function solvedVar(text){
+ try{const sides=parseSides(text,false);if(sides.length!==2)return null;
+  for(const [i,j] of [[0,1],[1,0]]){const t=sides[i].tex,o=sides[j].lin;if((t==='x'||t==='y')&&zero(o.a)&&zero(o.b))return {v:t,val:o.c};}
+ }catch(e){}
+ return null;
+}
+function noteKnown(P,texts){for(const t of texts){const k=solvedVar(t);if(k)P.known[k.v]=k.val;}}
 // ---------- Generació ----------
-function newPaper(stage){
+// Tipus de sistema del Paper: preparat, amb parèntesis o amb fraccions. La dificultat depèn del nivell.
+const PAPER_TYPES={prep:'Preparat',paren:'Amb parèntesis',frac:'Amb fraccions'};
+function genEquation(type,stage,p){
+ const sg=()=>pick([1,-1]),cf=(lo,hi)=>rand(lo,hi)*sg();
+ const lx=(h=3)=>L(pick([1,1,2,h])*sg(),0,cf(1,6)),ly=(h=3)=>L(0,pick([1,1,2,h])*sg(),cf(1,6));
+ const lxy=()=>L(pick([1,2,3]),pick([1,2,3])*sg(),pick([0,cf(1,5)]));
+ const par=(lin,k)=>PT(pick([1,1,-1]),k||rand(2,stage===0?4:6),lin,1);
+ const fr=(lin,d,s)=>PT(s||pick([1,1,-1]),1,lin,d);
+ const D=(a=[2,3,4,5,6])=>pick(a);
+ const plain=(v,h=4)=>PT(1,1,v==='x'?L(cf(1,h)):L(0,cf(1,h)),1);
+ for(let tries=0;tries<800;tries++){
+  let lhs=[],rhs=[];const v=rand(0,2);
+  if(type==='paren'){
+   if(stage===0){if(v===0)lhs=shuffle([par(lx()),par(ly())]);else if(v===1){const t=par(pick([lx(),ly()]));lhs=[t,plain(zero(t.lin.a)?'x':'y')];}else{lhs=[par(lx())];rhs=[plain('y')];}}
+   else if(stage===1){if(v===0){lhs=[par(lxy())];rhs=[par(pick([lx(),ly()]))];}else if(v===1){lhs=shuffle([par(lx()),par(ly())]);rhs=[plain(pick(['x','y']))];}else{lhs=[par(lx()),plain('y')];rhs=[par(ly())];}}
+   else{if(v===0){lhs=[par(lxy()),PT(-1,rand(2,5),pick([lx(),ly()]),1)];rhs=[par(lxy())];}else if(v===1){lhs=[PT(-1,1,lxy(),1),par(lx(4))];rhs=[par(ly(4)),plain('x',5)];}else{lhs=shuffle([par(lx(5)),par(ly(5))]);rhs=[PT(sg(),rand(2,4),lxy(),1)];}}
+  }else{
+   if(stage===0){const d1=D([2,3,4,5]),d2=D([2,3,4,5,6]);
+    if(v===0)lhs=[fr(L(pick([1,1,2,3]),0,0),d1,1),fr(L(0,pick([1,1,2,3])*sg(),0),d2,1)];
+    else if(v===1)lhs=[fr(L(pick([1,1,2])),d1,1),plain('y')];
+    else{lhs=[plain('x')];rhs=[fr(L(0,pick([1,2,3])),d2,1)];}}
+   else if(stage===1){let d1=D(),d2=D();if(d1===d2)d2=d1===2?3:2;
+    if(v===0)lhs=shuffle([fr(lx(),d1),fr(ly(),d2)]);
+    else if(v===1){lhs=[fr(lx(),d1,1)];rhs=[fr(ly(),d2,1)];}
+    else lhs=[fr(pick([lx(),ly()]),d1),plain(pick(['x','y']))];}
+   else{
+    if(v===0)lhs=[fr(lxy(),D()),PT(sg(),rand(2,3),pick([lx(),ly()]),pick([3,4,5]))];
+    else if(v===1){lhs=[fr(lx(5),D()),fr(ly(5),D())];rhs=[fr(lxy(),D()),plain('x')];}
+    else{lhs=[PT(-1,1,lxy(),D()),par(lx(4))];rhs=[fr(ly(4),D())];}}
+  }
+  // Fraccions sempre irreductibles i amb el signe davant: −2y/3, no −2y/6 ni + −2y/3.
+  let bad=false;
+  for(const sd of [lhs,rhs])sd.forEach((t,i)=>{if(t.d>1){const ns=[t.lin.a,t.lin.b,t.lin.c].filter(v=>!zero(v)).map(v=>Math.abs(v.n*t.k));if(ns.reduce((g,n)=>gcd(g,n),t.d)>1)bad=true;if(nparts(t.lin)===1&&[t.lin.a,t.lin.b,t.lin.c].some(v=>v.n<0))sd[i]=PT(-t.s,t.k,scaleL(t.lin,R(-1)),t.d);}});
+  if(bad)continue;
+  const value=sd=>{const l=sideLin(sd);return add(add(mul(l.a,p.x),mul(l.b,p.y)),l.c);};
+  const g=sub(value(lhs),value(rhs));
+  if(g.d===1)rhs.push(PT(1,1,L(0,0,g),1));
+  else{if(type!=='frac'||stage===0||g.d>12)continue;rhs.push(PT(g.n<0?-1:1,1,L(0,0,R(Math.abs(g.n))),g.d));}
+  const e={lhs,rhs};
+  if(type==='frac'&&!densOf(e).length)continue;
+  if(type==='paren'&&!hasParens(e))continue;
+  const r=normalize(eqRow(e));
+  if(zero(r.a)||zero(r.b)||Math.abs(number(r.a))>18||Math.abs(number(r.b))>18||Math.abs(number(r.c))>120)continue;
+  if(!eq(rowValue(r,p),r.c))continue;
+  return {e,row:r};
+ }
+ return null;
+}
+function paperMessy(type,stage){
+ for(let t=0;t<300;t++){
+  const ints=type==='frac'&&stage===0;
+  const p=!ints&&Math.random()<.25?{x:R(cf1(),pick([2,3])),y:R(rand(-4,5))}:{x:R(ints?pick([-6,-4,-3,-2,2,3,4,6,0]):rand(-5,6)),y:R(ints?pick([-6,-4,-3,-2,2,3,4,6,0]):rand(-5,6))};
+  if(Math.random()<.5)[p.x,p.y]=[p.y,p.x];
+  const e1=genEquation(type,stage,p),e2=genEquation(type,stage,p);
+  if(!e1||!e2)continue;
+  const rows=[e1.row,e2.row];if(solve(rows).kind!=='unique')continue;
+  return {eqs:[e1.e,e2.e],rows};
+ }
+ throw Error('No s’ha pogut generar el sistema');
+}
+const cf1=()=>rand(1,7)*pick([1,-1]);
+function newPaper(stage,type='prep'){
  let rows,eqs=null;
- const cls=Math.random()<(stage===0?.16:.24);
- if(stage===2&&!cls&&Math.random()<.5){const s=prepSystem(2);eqs=s.eqs;rows=s.eqs.map(eqRow);}
- else if(stage===1&&!cls&&Math.random()<.3){const s=prepSystem(0);eqs=s.eqs;rows=s.eqs.map(eqRow);}
- else{
+ if(type==='prep'){
+  const cls=Math.random()<(stage===0?.16:.24);
   rows=buildSystem3(stage===0?pick(['sub','equal','reduce']):'paper',stage,false).map(normalize);
   if(cls){const k=R(pick([-3,-2,2,3])),r=rows[0];rows=[r,row(mul(k,r.a),mul(k,r.b),add(mul(k,r.c),Math.random()<.5?R(0):R(pick([1,2,-1,3]))))];if(Math.random()<.5)rows.reverse();}
- }
+ }else{const s=paperMessy(type,stage);eqs=s.eqs;rows=s.eqs.map(eqRow);}
  const texRows=eqs?eqs.map(e=>[sideTex(e.lhs),sideTex(e.rhs)]):rows.map(rowTexPair);
  const texts=eqs?eqs.map(e=>`${plainSide(e.lhs)} = ${plainSide(e.rhs)}`):rows.map(plainRow);
- return {stage,cur:rows,since:[],eqs,kind:solve(rows.map(normalize)).kind,solution:solve(rows.map(normalize)),texts,
-  entries:[{kind:'start',tex:texRows,rows,html:eqs?eqs.map(eqHTML):rows.map(rowHTML)}],phase:'work',editor:null,failed:false,done:false};
+ return {stage,type,cur:rows,since:[],eqs,kind:solve(rows.map(normalize)).kind,solution:solve(rows.map(normalize)),texts,
+  entries:[{kind:'start',tex:texRows,rows,html:eqs?eqs.map(eqHTML):rows.map(rowHTML)}],known:{},phase:'work',editor:null,failed:false,done:false};
+}
+// Mode punts: la meitat dels sistemes fins a 100 són preparats, després amb parèntesis i el darrer amb fraccions.
+function paperTypeFor(){
+ if(state.mode==='practice')return state.paperType;
+ const n=state.paperSolved;
+ return n<5?'prep':n<9?'paren':n===9?'frac':pick(['prep','paren','frac','frac']);
 }
 
 // ---------- Pistes ----------
@@ -1310,13 +1421,10 @@ function paperHint(P){
  const contra=all.find(isContradiction);
  if(contra)return `Has arribat a ${M_(`0 = ${fmt(contra.c)}`)}, que és impossible. Quina conclusió en treus? Fes servir els botons de conclusió.`;
  if(all.some(isZeroRow))return 'Has arribat a 0 = 0, que sempre és cert. Si ha sortit en eliminar una incògnita combinant les dues equacions, quina conclusió en treus?';
- const xs=all.find(r=>!zero(r.a)&&zero(r.b)),ys=all.find(r=>zero(r.a)&&!zero(r.b));
- if((xs&&!ys)||(ys&&!xs)){
-  const r=xs||ys,v=xs?'x':'y',o=xs?'y':'x',coef=xs?r.a:r.b;
-  if(!eq(coef,1))return `A ${M_(rowHTML(r))} només queda la ${v}: divideix per ${M_(fmt(coef))} per aïllar-la (Equació equivalent).`;
-  const val=div(r.c,coef),tgt=P.cur.find(q=>!zero(q.a)&&!zero(q.b))||P.cur[0];
-  return `Ja saps que ${M_(`${v} = ${fmt(val)}`)}. Substitueix-ho a ${M_(rowHTML(tgt))} per trobar la ${o} (Equació equivalent).`;
- }
+ const kx=P.known.x!==undefined,ky=P.known.y!==undefined;
+ const single=all.filter(r=>oneVar(r)).find(r=>!(zero(r.b)?kx:ky));
+ if(single){const v=zero(single.b)?'x':'y',coef=v==='x'?single.a:single.b;return `A ${M_(rowHTML(single))} només queda la ${v}: aïlla-la${eq(abs(coef),1)?'':` (al final, divideix per ${M_(fmt(coef))})`} i escriu-la com ${M_(`${v} = …`)} (Equació equivalent).`;}
+ if(kx!==ky){const v=kx?'x':'y',o=kx?'y':'x',tgt=P.cur.find(q=>!zero(q.a)&&!zero(q.b))||P.cur[0];return `Ja saps que ${M_(`${v} = ${fmt(P.known[v])}`)}. Substitueix-ho a ${M_(rowHTML(tgt))} i calcula la ${o}.`;}
  if(P.eqs&&P.entries.length===1)return `Primer prepara el sistema amb un Sistema equivalent. Primera equació: ${prepSummaryHint(P.eqs[0])}. Segona: ${prepSummaryHint(P.eqs[1])}.`;
  const last=P.entries[P.entries.length-1];
  if(last.kind==='eq'&&!zero(last.row.a)&&!zero(last.row.b)&&/^\s*[xy]\s*=/.test(last.text||'')&&!sameEq(last.row,P.cur[0])===!sameEq(last.row,P.cur[1])&&/[xy]/.test((last.text||'').split('=')[1]||''))return 'Si has aïllat una lletra, ara substitueix l’expressió a l’<strong>altra</strong> equació del sistema: quedarà una equació amb una sola incògnita.';
@@ -1366,10 +1474,10 @@ function paperPreview(){
  box.innerHTML=texBlock(tex);
 }
 function startPaper(){
- state.paper=newPaper(curStage());state.q=null;state.locked=false;
+ state.paper=newPaper(curStage(),paperTypeFor());state.q=null;state.locked=false;
  const pts=state.mode==='points';
- $('question-number').textContent=`Sistema ${state.systems} · Paper`+(pts?' · +20 punts en acabar':'');
- $('question-category').textContent=STAGES[state.paper.stage];
+ $('question-number').textContent=`Sistema ${state.systems} · ${PAPER_TYPES[state.paper.type]}`+(pts?' · +10 punts en acabar':'');
+ $('question-category').textContent=pts?NIV_NOM[state.nivell]:STAGES[state.paper.stage];
  $('feedback').hidden=true;$('next').hidden=true;
  paintHud();renderPaper(false);$('prompt').focus({preventScroll:true});
 }
@@ -1378,7 +1486,7 @@ function paperFail(msg,penalise=true){
  if(penalise){state.answered++;state.streak=0;state.bonusStreak=0;P.failed=true;registerActivity();}
  let title='No és equivalent. Revisa-ho i torna-ho a provar.';
  if(!penalise)title='Revisa-ho abans d’afegir-ho';
- else if(pts){if(state.shield>0){state.shield--;title='No és equivalent, però l’escut 🛡 t’ha protegit: no perds cap vida.';}else{state.lives--;title=state.lives===0?'No és equivalent. S’han acabat les vides.':`No és equivalent. Et ${state.lives===1?'queda 1 vida':`queden ${state.lives} vides`}.`;}}
+ else if(pts){const r=state.ctrl.error();state.lives=r.vides;state.shield=state.ctrl.escuts;title=r.escut?'No és equivalent, però l’escut 🛡 t’ha protegit: no perds cap vida.':state.lives===0?'No és equivalent. S’han acabat les vides.':`No és equivalent. Et ${state.lives===1?'queda 1 vida':`queden ${state.lives} vides`}.`;}
  paintHud();
  if(pts&&state.lives===0){state.locked=true;P.done=true;kpClose();renderPaper(false);showFeedback('bad',title,`<p>${msg}</p>${paperSolutionText(P)}`);return;}
  showFeedback(penalise?'bad':'neutral',title,`<p>${msg}</p>`,true);
@@ -1400,16 +1508,15 @@ function paperSolutionText(P){
 function paperComplete(title,body){
  const P=state.paper,pts=state.mode==='points';
  P.done=true;state.locked=true;kpClose();
- if(pts){state.score+=20;save(state.score);if(state.score>=100&&!state.completed){state.completed=true;body+='<p><strong>🏆 Categoria completada!</strong> El sistema següent serà de nivell difícil.</p>';}}
+ state.paperSolved++;
+ if(pts){const r=state.ctrl.encert(10);state.score=r.punts;if(r.acabada){state.capped=true;body+=capMessage();}}
  paintHud();renderPaper(false);
- showFeedback('',title+(pts?' +20 punts':''),body);
- if(state.bonusStreak>=BONUS_GOAL){state.bonusStreak=0;offerBonus();}
+ showFeedback('',title+(pts?' +10 punts':''),body);
+ if(state.bonusStreak>=BONUS_GOAL&&!state.capped){state.bonusStreak=0;offerBonus();}
 }
 // Acaba sola quan ja es coneixen x i y.
 function paperFinished(P){
- if(P.kind!=='unique')return false;
- const all=[...P.cur,...P.since],xs=all.find(r=>!zero(r.a)&&zero(r.b)),ys=all.find(r=>zero(r.a)&&!zero(r.b));
- if(!xs||!ys)return false;
+ if(P.kind!=='unique'||!P.known.x||!P.known.y)return false;
  P.entries.push({kind:'sol',tex:`x = ${fmtTex(P.solution.x)},\\quad y = ${fmtTex(P.solution.y)}`});
  paperComplete('🎉 Sistema resolt!',`<p>Has trobat les dues incògnites amb ${P.entries.length-2} ${P.entries.length-2===1?'pas':'passos'}.</p>${paperSolutionText(P)}`);
  return true;
@@ -1428,7 +1535,7 @@ function paperSubmit(){
   try{e=parseEquation(src);}catch(err){paperFail(err.message,false);return;}
   if(!inSpan(e.row,P.cur)){paperFail(diagnoseEq(e.row,P));return;}
   if([...P.cur,...P.since].some(r=>sameEq(e.row,r))&&P.entries.some(en=>en.kind==='eq'&&en.text===e.text)){paperFail('Aquesta equació ja és a la llibreta. Fes un pas nou.',false);return;}
-  P.entries.push({kind:'eq',tex:e.tex,row:e.row,text:e.text});P.since.push(e.row);
+  P.entries.push({kind:'eq',tex:e.tex,row:e.row,text:e.text});P.since.push(e.row);noteKnown(P,[e.text]);
   paperAccept(isContradiction(e.row)?'Has arribat a una igualtat impossible. Ja pots treure’n una conclusió.':isZeroRow(e.row)?'Has arribat a 0 = 0. Pensa què vol dir.':'L’equació és equivalent i s’ha afegit a la llibreta.');
   return;
  }
@@ -1441,7 +1548,7 @@ function paperSubmit(){
   if(es.every((x,i)=>x.text===String(P.texts[i]).trim())){paperFail('És el mateix sistema que ja tens. Canvia alguna equació.',false);return;}
   const refs=[...P.cur,...P.since];
   if(!rows.some(e=>refs.some(r=>sameEq(e,r)))&&!rows.some(isContradiction)&&!rows.some(isZeroRow)){paperFail('Fes un pas cada vegada: una de les dues equacions ha de ser la mateixa que tenies (o una de les que ja has escrit a la llibreta, encara que la reescriguis).',false);return;}
-  P.cur=rows;P.since=[];P.texts=es.map(x=>x.text);
+  P.cur=rows;P.since=[];P.texts=es.map(x=>x.text);noteKnown(P,P.texts);
   P.entries.push({kind:'system',tex:es.map(x=>x.tex),rows,html:rows.map(rowHTML)});
   const contra=rows.some(isContradiction);
   paperAccept(contra?'Has arribat a una igualtat impossible. Ja pots treure’n una conclusió.':rows.some(isZeroRow)?'Has arribat a 0 = 0. Pensa què vol dir.':'El sistema és equivalent i s’ha afegit a la llibreta.');
@@ -1487,6 +1594,7 @@ function kpKey(key){
  if(key==='enter'){paperSubmit();return;}
  if(key==='left')f.setSelectionRange(Math.max(0,s===e?s-1:s),Math.max(0,s===e?s-1:s));
  else if(key==='right')f.setSelectionRange(Math.min(v.length,s===e?e+1:e),Math.min(v.length,s===e?e+1:e));
+ else if(key==='up'||key==='down'){let pos;if(key==='up'){let n=0;pos=v.length;for(let i=e;i<v.length;i++){if(v[i]==='(')n++;if(v[i]===')'&&n--===0){pos=i+1;break;}}}else{const o=v.indexOf('(',e);pos=o===-1?v.length:o+1;}f.setSelectionRange(pos,pos);}
  else if(key==='delete'){if(s===e&&s>0&&v[s-1]==='('&&v[s]===')')f.setRangeText('',s-1,s+1,'end');else f.setRangeText('',s===e?Math.max(0,s-1):s,e,'end');}
  else if(key==='clear')f.value='';
  else if(key==='switch'){const ids=$('pex')?['pex','pey']:['pe1','pe2'];const o=$(ids[f.id===ids[0]?1:0]);if(o){o.focus();o.setSelectionRange(o.value.length,o.value.length);kpTarget=o;}}
