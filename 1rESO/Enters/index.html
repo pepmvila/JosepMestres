@@ -114,6 +114,14 @@ body.keypad-open main{padding-bottom:min(420px,72dvh)}
 .fi-minijoc .veredicte{margin:4px 0 6px;font-size:1.05rem;max-width:46ch}
 .fi-minijoc.quiet .moneda{display:none}
 @media (prefers-reduced-motion:reduce){.escut-hud span{animation:none}.fi-minijoc *{animation:none!important;transition:none!important}}
+#nose-dialog{width:min(560px,calc(100% - 24px));animation:surt .35s cubic-bezier(.3,1.5,.5,1)}
+#nose-dialog h2{color:var(--accent)}
+.nose-penalty{background:#fdecee;color:#7a1d2b;border:1px solid #f0b7bf;border-radius:12px;padding:10px 14px;font-weight:600}
+.nose-penalty.protegit{background:#effbf5;color:#14532d;border-color:#9be3c1}
+.nose-formula{text-align:center;font-size:1.3rem;background:#f7f9fd;border:1px solid var(--border);border-radius:12px;padding:10px;overflow:auto}
+#nose-answer{font-weight:700}
+@keyframes surt{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#nose-dialog{animation:none}}
 @media(max-width:480px){.game-hud{gap:5px}.game-hud>div{padding:7px}.game-hud small{font-size:.72rem}}
 </style>
 <script>
@@ -158,7 +166,7 @@ window.MathJax = {chtml: {adaptiveCSS: false}, startup: {typeset: false, ready()
 <p id="notebook-status" role="status"></p>
 </details>
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
-<div class="tools"><button type="button" id="hint">Pista</button><button type="button" id="next" class="primary" hidden>Següent →</button></div>
+<div class="tools"><button type="button" id="hint">Pista</button><button type="button" id="nose">🤷 No sé fer-ho</button><button type="button" id="next" class="primary" hidden>Següent →</button></div>
 <section id="bonus-offer" aria-labelledby="bonus-offer-title" hidden>
 <h3 id="bonus-offer-title">🎁 Minijoc de premi desbloquejat!</h3>
 <p id="bonus-teaser"></p>
@@ -173,6 +181,15 @@ window.MathJax = {chtml: {adaptiveCSS: false}, startup: {typeset: false, ready()
 <button type="button" data-key="up" aria-label="Surt del grup actual">↑</button>
 <button type="button" data-key="down" aria-label="Entra al grup següent">↓</button>
 <button type="button" data-key="right" aria-label="Mou el cursor a la dreta">→</button><button type="button" data-key="7" aria-label="7">7</button><button type="button" data-key="8" aria-label="8">8</button><button type="button" data-key="9" aria-label="9">9</button><button type="button" data-key="÷" aria-label="÷">÷</button><button type="button" data-key="delete" aria-label="Esborra un caràcter">⌫</button><button type="button" data-key="4" aria-label="4">4</button><button type="button" data-key="5" aria-label="5">5</button><button type="button" data-key="6" aria-label="6">6</button><button type="button" data-key="×" aria-label="×">×</button><button type="button" data-key="^" aria-label="Potència">xⁿ</button><button type="button" data-key="1" aria-label="1">1</button><button type="button" data-key="2" aria-label="2">2</button><button type="button" data-key="3" aria-label="3">3</button><button type="button" data-key="-" aria-label="Menys">−</button><button type="button" data-key="√" aria-label="Arrel quadrada">√</button><button type="button" data-key="0" aria-label="0">0</button><button type="button" data-key="(" aria-label="(">(</button><button type="button" data-key="+" aria-label="+">+</button><button type="button" data-key="abs" aria-label="Valor absolut">|x|</button><button type="button" data-key="enter" aria-label="Comprova">Comprova</button><button type="button" data-key="clear" aria-label="Esborra tot">C</button></div></aside>
+<dialog id="nose-dialog" class="panel" aria-labelledby="nose-title">
+<h2 id="nose-title">🤷 No passa res!</h2>
+<p id="nose-penalty" class="nose-penalty"></p>
+<p>Així es resol:</p>
+<p id="nose-formula" class="nose-formula"></p>
+<ol id="nose-steps" class="steps"></ol>
+<p id="nose-answer"></p>
+<div class="tools"><button type="button" id="nose-ok" class="primary">Entesos</button></div>
+</dialog>
 <dialog id="bonus-dialog" class="panel" aria-labelledby="bonus-title">
 <div class="bar"><h2 id="bonus-title"></h2><button id="quit-bonus" type="button">Torna als exercicis</button></div>
 <div id="bonus-frame"></div>
@@ -986,6 +1003,8 @@ function show(){
   $("feedback").textContent="";
   $("hint").hidden=false;
   $("hint").disabled=false;
+  $("nose").hidden=false;
+  $("nose").textContent="🤷 No sé fer-ho"+(shield===2 ? " (l’escut et protegeix)" : " (perds una vida)");
   $("hint").textContent="Pista (−50 % punts)";
   notebookOps = item.tree ? operationCount(item.tree) : Infinity;
   $("next").hidden=$("steps").hidden=true;
@@ -997,6 +1016,7 @@ function feedback(message,style="muted"){
   $("feedback").className="feedback "+style;
   $("feedback").textContent=message;
 }
+// value === null: l'alumne ha tocat «No sé fer-ho». Compta com un error (perd una vida, si no té escut).
 function grade(value){
   if(locked) return;
   locked=true;
@@ -1023,23 +1043,28 @@ function grade(value){
   }else{
     streak=bonusStreak=0;
     misses.push({item,value});
-    message="Has escrit "+fmt(value)+". La resposta correcta és "+fmt(item.answer)+".";
+    message=(value===null ? "Has tocat «No sé fer-ho»." : "Has escrit "+fmt(value)+".")+" La resposta correcta és "+fmt(item.answer)+".";
+    penaltyText="";
     if(shield===2){
       shield=0;
       message+=" 🛡 L’escut complet t’ha protegit: no perds ni vida ni punts.";
+      penaltyText="🛡 L’escut complet t’ha protegit: no perds ni vida ni punts.";
     }else{
       lives--;
       if(shield===1){
         shield=0;
         message+=" 🛡 L’escut simple t’ha protegit els punts, però perds una vida.";
+        penaltyText="🛡 L’escut simple t’ha protegit els punts, però perds una vida.";
       }else{
         message+=" Perds una vida.";
+        penaltyText="Perds una vida";
         if(!isMix()){
           const lost=loseMastery(penaltyFor(item));
-          if(lost) message+=" −"+lost+" punts.";
+          if(lost){ message+=" −"+lost+" punts."; penaltyText+=" i "+lost+" punts"; }
         }
+        penaltyText+=".";
       }
-      if(lives===0) message+=" T’has quedat sense vides: la partida s’acaba.";
+      if(lives===0){ message+=" T’has quedat sense vides: la partida s’acaba."; penaltyText+=" T’has quedat sense vides: la partida s’acaba."; }
     }
   }
   roundOver=lives===0 || (isMix() ? index+1===SIZE : !hard && dominated(active));
@@ -1052,6 +1077,7 @@ function grade(value){
   }));
   $("steps").hidden=false;
   $("hint").hidden=true;
+  $("nose").hidden=true;
   // L'escut serveix per a les preguntes següents: si la ronda s'acaba, ja no té sentit oferir el minijoc.
   if(bonusStreak===BONUS_GOAL && roundOver) bonusStreak=0;
   if(bonusStreak===BONUS_GOAL){
@@ -1120,7 +1146,7 @@ function finish(){
       const title=document.createElement("summary");
       title.textContent=item.formula??item.prompt;
       const body=document.createElement("p");
-      body.textContent="La teva resposta: "+fmt(value)+". Resposta correcta: "+fmt(item.answer)+".";
+      body.textContent="La teva resposta: "+(value===null ? "no sé fer-ho" : fmt(value))+". Resposta correcta: "+fmt(item.answer)+".";
       if (item.tex) paintMath(title, item.tex, item.formula);
       const solution=document.createElement("p");
       paintMath(solution, item.texSteps?.join("\;=\;"), item.steps.join(" → "));
@@ -1168,6 +1194,27 @@ $("hint").onclick=()=>{
   const firstStep=item.steps.length>1 && item.texSteps ? " Primer pas: = "+item.steps[0] : "";
   feedback(item.hint+firstStep);
 };
+let penaltyText="";
+$("nose").onclick=()=>{
+  if(locked) return;
+  const item=round[index];
+  grade(null);
+  const pen=$("nose-penalty");
+  pen.textContent=penaltyText;
+  pen.classList.toggle("protegit", penaltyText.startsWith("🛡 L’escut complet"));
+  if(item.formula) paintMath($("nose-formula"), item.tex || null, item.formula);
+  $("nose-formula").hidden=!item.formula;
+  $("nose-steps").replaceChildren(...item.steps.map((step, i)=>{
+    const li=document.createElement("li");
+    paintMath(li, item.texSteps ? "= " + item.texSteps[i] : null, item.texSteps ? "= " + step : step);
+    return li;
+  }));
+  $("nose-answer").textContent="Resultat: "+fmt(item.answer);
+  $("nose-dialog").showModal();
+  $("nose-ok").focus();
+};
+$("nose-ok").onclick=()=>$("nose-dialog").close();
+$("nose-dialog").addEventListener("close",()=>{ ($("play-bonus").offsetParent ? $("play-bonus") : $("next")).focus(); });
 $("next").onclick=nextQuestion;
 $("play-bonus").onclick=openBonus;
 $("skip-bonus").onclick=()=>useBonus(null);
