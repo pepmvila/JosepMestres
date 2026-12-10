@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Joc de sistemes d’equacions lineals de 3r d’ESO: mètode gràfic, substitució, igualació, reducció i preparació de sistemes. Mode pràctica amb pistes i mode punts.">
 <title>Sistemes pas a pas · 3r d’ESO</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <style>
 :root{color-scheme:light;--bg:#101d35;--paper:#fff;--ink:#142039;--muted:#52617a;--line:#dbe2ec;--blue:#2055cb;--cyan:#65e3e0;--orange:#ffbe66;--good:#087447;--bad:#b32e39}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}button{font:inherit;cursor:pointer}button:focus-visible,summary:focus-visible{outline:4px solid #e08c00;outline-offset:4px}button:disabled{cursor:default}sup{font-size:.6em;vertical-align:super;line-height:0}.math{font-family:"Cambria Math",Cambria,Georgia,serif;font-variant-numeric:lining-nums;white-space:normal}.math sup{margin-left:.05em}p,h1,h2,h3{margin:0}button,div,p{overflow-wrap:break-word}[hidden]{display:none!important}.shell{max-width:1100px;margin:0 auto;padding:30px 24px 32px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;color:white;margin-bottom:27px}.brand{display:flex;align-items:center;gap:13px}.mark{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;background:var(--cyan);color:var(--bg);border-radius:14px;font-size:26px;font-weight:850;transform:rotate(-5deg)}.brand strong{display:block;font-size:23px;letter-spacing:-.6px}.brand small{display:block;color:#c5d4ed;font-size:14px}.header-note{font-size:14px;color:#c5d4ed;text-align:right}.intro{color:white;display:flex;justify-content:space-between;gap:25px;align-items:center;margin-bottom:25px}.intro h1{font-size:clamp(27px,4vw,40px);letter-spacing:-1.3px;line-height:1.17;margin-bottom:10px}.intro p{color:#cbd8ed;max-width:560px}.rules{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 0}.pill{background:#1e304c;border:1px solid #3b506f;border-radius:999px;color:#e5ecf7;padding:6px 12px;font-size:14px}.pill strong{color:var(--cyan)}.intro-figure{color:var(--cyan);font-size:64px;line-height:1;letter-spacing:-3px;font-weight:700;flex:none;padding:8px 5px;transform:rotate(-8deg)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.category{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:11px;text-align:left;border:2px solid transparent;border-radius:18px;padding:20px 20px 18px;background:#fff;min-height:197px;color:var(--ink);transition:transform .15s,box-shadow .15s}.category:hover{transform:translateY(-3px);box-shadow:0 7px 0 #65e3e080}.category:active{transform:translateY(0)}.card-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px}.step{display:grid;place-items:center;border-radius:10px;background:#e9effb;color:var(--blue);width:34px;height:34px;font-size:16px;font-weight:800}.group{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:700}.category h2{font-size:18px;font-weight:800;line-height:1.25}.category p{font-size:14px;color:var(--muted);line-height:1.45}.sample{color:var(--blue);font-size:23px;margin-top:auto;line-height:1.35}.category.mix{background:var(--cyan);grid-column:1/-1;min-height:0;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:18px}.mix .step{background:var(--bg);color:white}.mix h2{margin-bottom:4px}.mix p{color:#143750}.mix .sample{color:var(--bg);font-size:31px;margin:0;white-space:nowrap}.foot{font-size:14px;color:#bccce4;margin-top:21px;text-align:center}.help{margin-top:22px;background:#1a2b47;border:1px solid #405574;border-radius:12px;color:#d2dff0;padding:12px 16px;font-size:14px}.help summary{cursor:pointer;color:white;font-weight:600}.help p{margin-top:10px;max-width:850px}.game-top{display:flex;justify-content:space-between;align-items:center;color:white;margin-bottom:18px;gap:16px}.category-label{color:var(--cyan);font-size:14px;font-weight:750;margin-bottom:3px}.game-top h1{font-size:clamp(21px,3vw,29px);letter-spacing:-.7px;line-height:1.2}.quiet{border:1px solid #657b9e;background:transparent;color:white;border-radius:10px;padding:8px 13px;font-size:14px}.quiet:hover{background:#223554}.hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px}.stat{padding:14px 20px;border-radius:14px;background:#203350;color:white;border:1px solid #3b5274}.stat-label{color:#c5d4ed;font-size:14px;display:block;margin-bottom:4px}.stat-value{font-size:27px;font-weight:800;line-height:1.2}.hearts{color:#ff8b98;letter-spacing:5px;font-size:29px;white-space:nowrap}.empty-heart{color:#96a8c4}.streak-note{font-size:14px;color:var(--cyan);margin-left:8px;font-weight:500}.question-card{background:white;border-radius:22px;padding:30px 35px;box-shadow:0 6px 0 #ffffff16}.qmeta{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:16px;color:var(--muted);font-size:14px}.qtag{font-weight:700;color:var(--blue)}.prompt{font-size:20px;font-weight:650;line-height:1.4}.expression{font-size:clamp(35px,5vw,54px);font-weight:500;text-align:center;line-height:1.7;margin:12px 0 21px;padding:9px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}.answer{display:flex;align-items:center;gap:16px;text-align:left;min-height:84px;background:#f7f9fd;border:2px solid var(--line);border-radius:14px;padding:16px;color:var(--ink);transition:background .15s,border-color .15s}.answer:hover:not(:disabled){border-color:var(--blue);background:#edf3ff}.answer .letter{font-family:system-ui,sans-serif;display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:8px;background:#e3eaf5;color:#475c7b;font-size:15px;font-weight:800}.answer .option{font-size:clamp(23px,3vw,30px);line-height:1.5}.answer.correct{background:#e7f8ef;border-color:var(--good);color:#075234}.answer.wrong{background:#fff0f1;border-color:var(--bad);color:#96232e}.answer.correct .letter{background:var(--good);color:white}.answer.wrong .letter{background:var(--bad);color:white}.answer.faded{opacity:.58}.feedback{padding:17px 20px;border-radius:13px;margin-top:20px;background:#edf8f3;border-left:5px solid var(--good);color:#154e36}.feedback.bad{background:#fff1f2;color:#7e2831;border-color:var(--bad)}.feedback-title{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:6px}.feedback p{font-size:16px;line-height:1.65}.feedback .math{font-size:19px}.action-row{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:22px}.kbd-note{font-size:14px;color:var(--muted)}.primary{border:0;background:var(--blue);color:white;font-weight:750;border-radius:12px;padding:13px 24px;min-height:48px}.primary:hover{background:#1643ac}.secondary{border:2px solid #b6c3d6;background:white;color:var(--ink);font-weight:650;border-radius:12px;padding:11px 20px;min-height:48px}.secondary:hover{background:#edf3fc}.result{max-width:700px;margin:12px auto 0;background:white;border-radius:24px;padding:35px;text-align:center}.result-badge{background:#dcfaf8;color:#116d71;border-radius:999px;display:inline-block;padding:6px 14px;font-size:14px;font-weight:700;margin-bottom:16px}.result h1{font-size:32px;letter-spacing:-1px}.big-score{font-size:82px;font-weight:900;letter-spacing:-3px;color:var(--blue);line-height:1.3;margin-top:9px}.score-caption{color:var(--muted);font-size:16px}.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0}.result-stat{padding:13px 8px;background:#f0f4fb;border-radius:12px;color:var(--muted);font-size:14px}.result-stat strong{display:block;color:var(--ink);font-size:25px}.result-message{font-size:16px;line-height:1.6;color:var(--muted);margin:0 auto 25px;max-width:520px}.result-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.live-summary{font-size:14px;color:#52617a;margin-top:9px}.game-bottom{color:#bfd0e8;text-align:center;font-size:14px;margin-top:20px} @media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro-figure{display:none}.shell{padding:22px 18px}.question-card{padding:23px}.stat{padding:13px 15px}.header-note{display:none}}@media(max-width:510px){.shell{padding:18px 14px}.top{margin-bottom:24px}.intro h1{font-size:29px}.intro p{font-size:15px}.grid{grid-template-columns:1fr;gap:12px}.category{min-height:0;padding:17px;gap:8px;display:grid;grid-template-columns:36px 1fr}.card-top{grid-row:1/4;width:34px;align-self:start}.group{display:none}.category .sample{font-size:21px}.category.mix{grid-template-columns:34px 1fr;gap:13px}.mix .sample{display:none}.hud{gap:7px}.stat{padding:11px 10px}.stat-label{font-size:12px}.stat-value{font-size:24px}.hearts{font-size:24px;letter-spacing:1px}.streak-note{display:block;font-size:12px;margin:3px 0 0}.game-top{align-items:start}.quiet{font-size:12px;padding:8px 10px;max-width:105px}.question-card{padding:19px 16px}.qmeta{font-size:12px}.prompt{font-size:18px}.expression{font-size:34px;margin:8px 0 16px;line-height:1.7}.answers{grid-template-columns:1fr;gap:10px}.answer{min-height:66px;padding:10px 13px;gap:13px}.answer .option{font-size:25px}.action-row{justify-content:flex-end}.kbd-note{display:none}.result{padding:25px 18px}.result h1{font-size:28px}.big-score{font-size:72px}.result-stats{gap:7px}.result-stat{font-size:12px}.result-stat strong{font-size:22px}.result-buttons>*{width:100%}.pill{font-size:12px}.rules{gap:6px}.feedback{padding:14px}.feedback p{font-size:15px}}
@@ -85,6 +87,55 @@
 #bonus-frame iframe{display:block;border:0;border-radius:10px;width:100%;height:min(72dvh,660px);background:#152927}
 #connector-error{background:#fff1f2;color:#7e2831;border-radius:12px;padding:12px 16px;margin:0 0 16px}
 .loading{color:#c5d4ed;text-align:center;padding:60px 0}
+/* Aspecte LaTeX */
+.math{font-family:KaTeX_Main,"Latin Modern Math","Cambria Math",Cambria,Georgia,serif}
+.math i.v{font-family:KaTeX_Math,"Latin Modern Math","Cambria Math",Georgia,serif;font-style:italic;padding:0 .02em}
+.system.tex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;text-align:left;padding:.15em 0}
+.system.tex .katex{font-size:1em}
+.guide-system .system.tex{font-size:1.05em}
+.answer .system.tex{font-size:.95em}
+.guide-history .system.tex{font-size:1.05em}
+.feedback .system.tex{font-size:1.1em}
+.fraction{font-size:.92em}
+/* Paper */
+.paper-book{background:#fbfaf5;border:1px solid #e6dfc8;border-radius:12px;padding:12px 16px;text-align:left;font-size:clamp(19px,2.4vw,24px);background-image:repeating-linear-gradient(#fbfaf5 0 31px,#ece6d3 31px 32px)}
+.paper-entry{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 4px;border-radius:10px}
+.paper-entry.last:not(.start){background:#fff6d6;box-shadow:0 0 0 2px #f0d68a inset}
+.paper-entry.sol{background:#e7f8ef}
+.paper-tag{font-family:system-ui,sans-serif;font-size:12px;font-weight:750;color:#6b5a2b;background:#f3ead0;border-radius:999px;padding:2px 10px;min-width:9.5em;text-align:center}
+.paper-entry.sol .paper-tag{background:#c9eedb;color:#075234}
+.paper-math{overflow-x:auto;max-width:100%}
+.paper-arrow{color:#b49a52;font-size:20px;padding-left:4.2em;line-height:1}
+.paper-tools{display:grid;gap:14px}
+.paper-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.paper-btn{border:2px solid #b6c3d6;background:white;color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:700}
+.paper-btn:hover{background:#edf3fc}.paper-btn[aria-pressed="true"]{border-color:var(--blue);background:#e7efff}
+.paper-btn.concl{border-style:dashed;font-weight:650}
+.paper-concl-label{font-size:13px;color:var(--muted);margin-left:8px}
+.paper-editor{border:2px solid #c9d6ea;border-radius:14px;padding:14px;background:#f7f9fd;display:grid;gap:10px}
+.paper-editor-title{font-weight:800}.paper-editor-title small{font-weight:500;color:var(--muted);margin-left:6px}
+.paper-field{display:flex;align-items:center;gap:10px}.paper-field label{min-width:6.5em;font-size:14px;font-weight:700;color:#30415b}
+.paper-input{flex:1;min-width:0;font:20px/1.3 ui-monospace,Menlo,Consolas,monospace;padding:9px 12px;border:2px solid #b6c3d6;border-radius:10px;background:white;color:var(--ink)}
+.paper-input:focus-visible{outline:3px solid #e08c00;outline-offset:2px}
+.paper-preview{background:white;border:1px dashed #b6c3d6;border-radius:10px;padding:10px;min-height:54px;font-size:22px;overflow-x:auto;text-align:center}
+.paper-editor-actions{display:flex;gap:10px;flex-wrap:wrap}
+body.keypad-open main{padding-bottom:min(440px,74dvh)}
+@media(min-width:900px){body.keypad-open main.shell{max-width:1500px;padding-right:400px}}
+#keypad{position:fixed;z-index:30;right:max(12px,calc((100vw - 1100px)/2));bottom:max(12px,env(safe-area-inset-bottom));width:min(360px,calc(100vw - 24px));max-height:78dvh;overflow:auto;background:#203350;color:white;border:1px solid #7586a1;border-radius:18px;box-shadow:0 14px 44px #0008;padding:12px}
+#keypad .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#keypad .bar button{background:transparent;border:1px solid #657b9e;color:white;border-radius:8px;padding:2px 9px}
+#keypad-field{font-weight:500;color:var(--cyan);font-size:13px;margin-left:6px}
+#keypad-display{overflow:auto;white-space:nowrap;min-height:48px;background:#f2f7ff;color:var(--ink);padding:8px 10px;border-radius:10px;margin-bottom:6px;font-size:20px;text-align:center}
+#keypad-caret{overflow:auto;white-space:pre;color:#dce9ff;font:14px ui-monospace,monospace;min-height:1.4rem;margin-bottom:8px}
+#keypad-caret b{display:inline-block;width:0;border-left:2px solid #65e3e0;height:1em;vertical-align:-.15em}
+.keypad-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.keypad-grid button{min-height:44px;border:0;border-radius:10px;background:#f2f7ff;color:#142039;font-size:19px;font-weight:700;padding:2px}
+.keypad-grid button:active{transform:translateY(1px)}
+.keypad-grid .kv{font-family:KaTeX_Math,Georgia,serif;font-style:italic;font-size:22px;background:#dcfaf8}
+.keypad-grid .ko{background:#ffe9c2}.keypad-grid .kc{background:#ffd9dd}.keypad-grid .ka{background:#dbe9ff;font-size:16px}
+.keypad-grid .kwide2{grid-column:span 2;font-size:14px}.keypad-grid .kenter{grid-column:span 3;background:var(--cyan);font-size:17px}
+#kp-switch[hidden]+.kenter{grid-column:span 5}
+.kf{display:inline-flex;flex-direction:column;line-height:.95;font-size:13px}.kf span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+@media(max-width:600px){.paper-field{flex-wrap:wrap}.paper-field label{min-width:0}.paper-tag{min-width:0}.paper-arrow{padding-left:1em}.paper-concl-label{flex-basis:100%;margin:4px 0 0}}
 @media(max-width:600px){.mode-row{grid-template-columns:1fr}.typed label{font-size:22px}.typed input{width:120px;font-size:20px}}
 </style>
 </head>
@@ -105,6 +156,7 @@
    <p><strong>Mode pràctica.</strong> Tries el nivell. Cada pas té una pista pensada per a aquell sistema. Si t’equivoques, et diem quin error has fet i ho pots tornar a provar; al segon error et mostrem com es fa. Els valors finals s’escriuen (enters, fraccions o decimals). No hi ha vides ni punts, però queda registrat que has practicat.</p>
    <p><strong>Mode punts.</strong> Tens 3 vides. Substitució i igualació donen 5 punts per pas (20 per sistema); reducció, 20 repartits en sis passos; «Prepara el sistema», 4 per pas; «Prepara i resol», 10 + 10; Comprova i Gràfic, 10 per pregunta. Les tries (què aïllar, quina equació…) no donen punts ni treuen vides. A partir de 40 punts, el sistema següent és intermedi; a partir de 100, difícil.</p>
    <p><strong>Minijocs.</strong> Cada 5 passos seguits encertats a la primera, pots jugar un minijoc. Al mode punts, amb 7 monedes guanyes un escut 🛡 (el pròxim error no et treu cap vida) i amb 15, dos. Al mode pràctica és només per divertir-te.</p>
+   <p><strong>Paper.</strong> Resols el sistema al teu aire. A cada pas afegeixes a la llibreta un <em>sistema equivalent</em> (canvies una equació i conserves l’altra) o una <em>equació equivalent</em> (per exemple, una lletra aïllada o l’equació que queda en substituir). El joc comprova que cada pas és equivalent a l’anterior; si no ho és, no s’hi afegeix. Quan saps x i y, el sistema s’acaba sol. Si arribes a una igualtat impossible (0 = 5) o a 0 = 0, fes servir els botons de conclusió. En el mode punts, cada pas que no és equivalent treu una vida i cada sistema acabat dona 20 punts.</p>
    <p>Teclat: 1–4 per respondre i Retorn per continuar.</p></details>
   <p class="foot">Pensa primer. Tria després. Aprèn de cada resposta.</p>
  </section>
@@ -119,6 +171,14 @@
   <p class="game-bottom">Cada error és una pista: llegeix l’explicació abans de continuar.</p>
  </section>
  <section id="results" hidden aria-labelledby="result-title"><div class="result"><span id="result-category" class="result-badge"></span><h1 id="result-title" tabindex="-1">Partida acabada!</h1><div id="result-score" class="big-score">0</div><p id="score-caption" class="score-caption">punts aconseguits</p><p id="result-complete" class="result-complete" hidden>🏆 Categoria completada · Trofeu aconseguit</p><p id="result-record" class="record-line"></p><div class="result-stats"><div class="result-stat"><strong id="result-right">0</strong>encerts</div><div class="result-stat"><strong id="result-accuracy">0 %</strong>d’encert</div><div class="result-stat"><strong id="result-streak">0</strong>millor ratxa</div></div><p id="result-message" class="result-message"></p><div class="result-buttons"><button id="replay" class="primary">Torna a jugar</button><button id="choose" class="secondary">Canvia de categoria</button></div></div></section>
+ <aside id="keypad" aria-label="Teclat per escriure equacions" hidden><div class="bar"><strong>Teclat <span id="keypad-field"></span></strong><button id="keypad-close" type="button" aria-label="Tanca el teclat">✕</button></div><div id="keypad-display" aria-hidden="true"></div><div id="keypad-caret" aria-hidden="true"></div><div class="keypad-grid">
+<button type="button" data-key="x" class="kv">x</button><button type="button" data-key="y" class="kv">y</button><button type="button" data-key="(" aria-label="Parèntesi">( )</button><button type="button" data-key=")" aria-label="Tanca el parèntesi">)</button><button type="button" data-key="delete" class="kc" aria-label="Esborra">⌫</button>
+<button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="frac" class="kfrac" aria-label="Fracció"><span class="kf"><span>▢</span><span>▢</span></span></button><button type="button" data-key="clear" class="kc" aria-label="Esborra-ho tot">C</button>
+<button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="/" aria-label="Dividit">/</button><button type="button" data-key="=" class="ko">=</button>
+<button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="+" class="ko">+</button><button type="button" data-key="−" class="ko" aria-label="Menys">−</button>
+<button type="button" data-key="0">0</button><button type="button" data-key="," aria-label="Coma decimal">,</button><button type="button" data-key="·" aria-label="Per">·</button><button type="button" data-key="left" class="ka" aria-label="Mou el cursor a l’esquerra">←</button><button type="button" data-key="right" class="ka" aria-label="Mou el cursor a la dreta">→</button>
+<button type="button" data-key="switch" id="kp-switch" class="ka kwide2">⇅ Canvia d’equació</button><button type="button" data-key="enter" class="kenter">Afegeix ✓</button>
+</div></aside>
  <dialog id="bonus-dialog" aria-labelledby="bonus-title"><div class="bar"><h2 id="bonus-title"></h2><button id="quit-bonus" class="quiet" type="button">Torna als sistemes</button></div><div id="bonus-frame"></div></dialog>
  <noscript><p style="background:white;padding:20px;border-radius:12px">Activa JavaScript al navegador per jugar.</p></noscript>
  <footer class="site-footer">IES Josep Mestres i Busquets - Pep M. Vila</footer>
@@ -150,7 +210,7 @@ const frac=(positive=false)=>R(pick([1,3,5,7])*(positive?1:pick([-1,1])),pick([2
 function linear(a,b,c=0){const parts=[[rat(a),'x'],[rat(b),'y'],[rat(c),'']];let out='';for(const [v,label] of parts){if(zero(v))continue;const minus=v.n<0;out+=(out?(minus?' − ':' + '):(minus?'−':''))+(label&&eq(abs(v),1)?'':fmt(abs(v)))+label;}return out||'0';}
 const row=(a,b,c)=>({a:rat(a),b:rat(b),c:rat(c)});
 const rowHTML=r=>`${linear(r.a,r.b)} = ${fmt(r.c)}`;
-const systemHTML=rows=>`<span class="system"><span class="system-brace" aria-hidden="true">{</span><span class="system-rows">${rows.map(r=>`<span class="system-row">${rowHTML(r)}</span>`).join('')}</span></span>`;
+const systemHTML=rows=>systemBox(rows.map(rowTexPair),rows.map(rowHTML));
 const rowValue=(r,p)=>add(mul(r.a,p.x),mul(r.b,p.y));
 function normalize(r){const d=lcm(lcm(r.a.d,r.b.d),r.c.d);let v=[r.a,r.b,r.c].map(c=>c.n*(d/c.d));const g=gcd(gcd(v[0],v[1]),v[2])||1;v=v.map(n=>n/g);if((v[0]||v[1])<0)v=v.map(n=>-n);return row(...v);}
 const rowKey=r=>{r=normalize(r);return [r.a,r.b,r.c].map(key).join(':');};
@@ -283,7 +343,7 @@ function quotientData(r,v){const c=v===0?r.a:r.b,other=v===0?r.b:r.a,sign=c.n<0?
 function quotientNode(r,v){const z=quotientData(r,v);return eq(z.denominator,1)?z.numerator:F(z.numerator,z.denominator);}
 function quotientIsolated(r,v){return `${v===0?'x':'y'} = ${expressionHTML(quotientNode(r,v))}`;}
 function isolationTerm(r,v){const i=isolated(r,v);return T(quotientIsolated(r,v),`ISO:${v}:${key(i.s)}:${key(i.t)}`);}
-function isolationPair(rows,v){return T(`<span class="system"><span class="system-brace" aria-hidden="true">{</span><span class="system-rows">${rows.map(r=>`<span class="system-row">${quotientIsolated(r,v)}</span>`).join('')}</span></span>`,`ISO2:${v}:`+rows.map(r=>{const i=isolated(r,v);return key(i.s)+':'+key(i.t);}).join('|'));}
+function isolationPair(rows,v){return T(systemBox(rows.map(r=>[v===0?'x':'y',exprTex(quotientNode(r,v))]),rows.map(r=>quotientIsolated(r,v))),`ISO2:${v}:`+rows.map(r=>{const i=isolated(r,v);return key(i.s)+':'+key(i.t);}).join('|'));}
 function equalTerm(rows,v){const a=isolated(rows[0],v),b=isolated(rows[1],v);return T(`${expressionHTML(quotientNode(rows[0],v))} = ${expressionHTML(quotientNode(rows[1],v))}`,`EQUAL:${v}:${key(a.s)}:${key(a.t)}|${key(b.s)}:${key(b.t)}`);}
 function singleUnknown(r,v){const other=v===0?'y':'x';return `${linear(other==='x'?r.a:0,other==='y'?r.b:0)} = ${fmt(r.c)}`;}
 function substitutionEquation(flow,source=flow.source,v=flow.v,wrong=false){const chosen=flow.rows[source],target=flow.rows[1-source];let expression=quotientNode(chosen,v);if(wrong)expression=K(-1,expression);const isolatedCoef=v===0?target.a:target.b,remainingCoef=v===0?target.b:target.a;const lhs=S(K(isolatedCoef,expression),v===0?L(0,remainingCoef):L(remainingCoef));return {lhs,rhs:L(0,0,target.c)};}
@@ -297,6 +357,52 @@ function easiestEqual(rows){const cost=v=>rows.reduce((n,r)=>n+(eq(abs(v===0?r.a
 function easiestBack(flow){const costs=flow.rows.map(r=>number(abs(flow.v===0?r.a:r.b)));return costs[0]<=costs[1]?0:1;}
 function plainMath(html){return html.replace(/<span class="square-root"><span class="root-symbol">√<\/span><span class="radicand">(.*?)<\/span><\/span>/g,' arrel quadrada de $1 ').replace(/<span class="fraction"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1 dividit per $2').replace(/<sup>(.*?)<\/sup>/g,' elevat a $1 ').replace(/<[^>]*>/g,'').replace(/·/g,' per ').replace(/:/g,' dividit per ');}
 const BONUS_PAGES={"tir-amb-arc.html": "<!doctype html>\n<html lang=\"ca\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Tir amb arc<\/title>\n<style>\n:root{color-scheme:dark;color:#fff4d9;background:#152927;font:16px/1.45 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{width:min(1080px,100% - 24px);margin:24px auto}header,.controls,.readout{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font:normal clamp(2.4rem,7vw,4.5rem)/1 Georgia,serif;margin:0}p{margin:8px 0 14px;color:#d3e0ce}button{font:700 1rem system-ui;padding:11px 16px;min-height:46px;border-radius:12px;border:1px solid #53786d;background:#243d36;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #ffe7a9;outline-offset:3px}button:disabled{opacity:.62;cursor:default}#action{background:#ffd68c;color:#302315;border-color:transparent;min-width:165px}#game{width:100%;aspect-ratio:900/410;display:block;border-radius:17px;border:1px solid #547c69;touch-action:none;cursor:crosshair;background:#8cbea4}#action{touch-action:none}.readout{margin-top:10px;font-variant-numeric:tabular-nums;color:#d3e0ce}#status{min-height:1.5em;margin:10px 0}#lives{color:#ff9e9d;letter-spacing:.11em;font-size:1.23rem}.hud{text-align:right}.controls label{display:flex;align-items:center;gap:7px}input{accent-color:#ffd68c;width:105px}#round{color:#d3e0ce;font-size:.9rem}@media(max-width:580px){main{margin-top:14px}.controls{gap:8px}#action{min-width:0;flex:1}.controls label{order:3;width:100%}input{flex:1}#game{aspect-ratio:900/490}}\nmain{margin:12px auto}h1{font-size:clamp(1.7rem,5vw,2.8rem)}#game{max-height:49vh;min-height:170px}<\/style>\n<main>\n<header><h1>Tir amb arc<\/h1><div class=\"hud\"><strong id=\"score\">0 monedes<\/strong><br><span id=\"round\"><\/span><\/div><\/header>\n<p>Mantén premut per tensar l’arc i mou el ratolí per ajustar la punteria. Amolla per disparar. Tens tres fletxes.<\/p>\n<canvas id=\"game\" tabindex=\"0\" aria-label=\"Camp de tir amb tres dianes. Mantén premut al camp per carregar, mou el punter per apuntar i amolla per disparar. Amb el teclat, apunta amb el control d’angle i mantén premuda la barra espaiadora per carregar.\"><\/canvas>\n<div class=\"readout\"><span id=\"angleText\"><\/span><span id=\"powerText\">Potència<\/span><\/div>\n<div class=\"controls\"><button id=\"action\">Mantén per tensar<\/button><label for=\"angle\">Angle <input id=\"angle\" type=\"range\" min=\"-12\" max=\"76\" value=\"29\"><\/label><\/div>\n<p id=\"status\" role=\"status\"><\/p>\n<\/main>\n<script>\n'use strict';\nconst $=id=>document.getElementById(id);\nconst field=$('game'), ctx=field.getContext('2d');\nconst WIDTH=900, HEIGHT=410, GROUND=350, GRAVITY=270;\nconst allowsLife = __BONUS_LIFE__;\nfunction sendBonus(score,life,finished) {\n  window.parent.postMessage({type:'minijoc-resultat',score,life,finished},'*');\n}\nconst SHOTS=3, HEART_SCALE=.64;\nconst levels=[\n  {stand:0, targets:[[268,272],[505,253],[748,234]], wall:null},\n  {stand:37,targets:[[280,296],[514,228],[752,275]],wall:{x:393,w:47,top:276}},\n  {stand:0,targets:[[271,232],[526,283],[753,202]],wall:{x:366,w:55,top:252}},\n  {stand:60,targets:[[273,285],[520,199],[751,250]],wall:{x:419,w:44,top:237}},\n  {stand:19,targets:[[292,245],[542,182],[759,289]],wall:{x:368,w:54,top:274}}\n];\nconst clamp=(v,min,max)=>Math.max(min,Math.min(max,v));\nconst radians=degrees=>degrees*Math.PI/180;\nlet lane, stage, targets, score, shots, heartShot, lifeWon, mode, angle, powerStart, arrow, lastArrow, heartStart, previousTime;\nlet viewScale=1, viewX=0, viewY=0;\nlet notice='';\nlet chargeInput=null;\nfunction origin(){return {x:91,y:GROUND-lane.stand-54}}\nfunction layout(now){\n  lane=levels[stage%levels.length];\n  targets=lane.targets.map(([x,y],i)=>({x,y,r:[20,23,25][i],coins:[2,6,20][i],hit:false}));\n  lastArrow=null;\n}\nfunction reset(now=performance.now()){\n  stage=Math.floor(Math.random()*levels.length);score=0;shots=0;lifeWon=false;heartShot=allowsLife?Math.floor(Math.random()*SHOTS):-1;heartStart=now;angle=29;mode='aim';arrow=null;notice='';chargeInput=null;\n  layout(now);\n  $('angle').value=angle;\n  setStatus(allowsLife?'Apunta a una diana. Si encertes el cor, recuperes una vida.':'Apunta a qualsevol de les tres dianes.');\n  renderControls();\n}\nfunction setStatus(message){$('status').textContent=message}\nfunction renderControls(){\n  $('score').textContent=score+(score===1?' moneda':' monedes');\n  $('round').textContent='Fletxes '+(SHOTS-shots)+'/'+SHOTS;\n  $('angleText').textContent='Angle '+Math.round(angle)+'°';\n  $('angle').disabled=mode!=='aim';\n  $('action').textContent={aim:'Mantén per tensar',charge:'Amolla per disparar',flight:'Fletxa en vol',over:'Repte acabat'}[mode];\n  $('action').disabled=mode==='flight'||mode==='over';\n}\nfunction powerAt(now){\n  const rampMs=1350, pauseMs=250;\n  const halfCycle=rampMs+pauseMs;\n  const phase=Math.max(0,now-powerStart)%(2*halfCycle);\n  if(phase<halfCycle)return Math.min(1,phase/rampMs);\n  return Math.max(0,1-(phase-halfCycle)/rampMs);\n}\nfunction speedAt(power){return 24+746*power}\nfunction pointAt(shot,t){\n  return {x:shot.x+shot.vx*t,y:shot.y+shot.vy*t+GRAVITY*t*t/2};\n}\nfunction beginCharge(input, now=performance.now()){\n  if(mode!=='aim')return;\n  chargeInput=input;\n  powerStart=now;\n  mode='charge';\n  setStatus('Amolla per disparar.');\n  renderControls();\n}\nfunction releaseShot(now=performance.now()){\n  const power=powerAt(now), speed=speedAt(power), direction=radians(angle);\n  const start=origin();\n  arrow={...start,vx:speed*Math.cos(direction),vy:-speed*Math.sin(direction),started:now,t:0,power};\n  chargeInput=null;\n  lastArrow=null;\n  mode='flight';\n  setStatus('La fletxa vola…');\n  renderControls();\n}\nfunction cancelCharge(){\n  if(mode!=='charge')return;\n  chargeInput=null;\n  mode='aim';\n  setStatus('Torna a apuntar i mantén premut per tensar l’arc.');\n  renderControls();\n}\nfunction positionHeart(now){\n  if(lifeWon || shots!==heartShot || mode==='over')return null;\n  const phase=Math.max(0,(now-heartStart)/1000);\n  return {x:851+30*Math.sin(phase*4.8),y:92+17*Math.sin(phase*6.2+1)};\n}\nfunction hitCircle(point,target){return Math.hypot(point.x-target.x,point.y-target.y)<=target.r}\nfunction hitHeart(point,target){\n  const dx=(point.x-target.x)/(1.07*HEART_SCALE),dy=(point.y-target.y)/HEART_SCALE;\n  return Math.hypot(Math.abs(dx)-8,dy+4)<=9 || (dy>=-2 && Math.abs(dx)+dy<19);\n}\nfunction collision(point,bonus){\n  if(lane.wall && point.x>=lane.wall.x && point.x<=lane.wall.x+lane.wall.w && point.y>=lane.wall.top)return {kind:'wall'};\n  if(point.y>=GROUND)return {kind:'ground'};\n  if(bonus&&hitHeart(point,bonus))return {kind:'heart'};\n  const target=targets.find(item=>!item.hit&&hitCircle(point,item));\n  if(target)return {kind:'target',target};\n  if(point.x>WIDTH+3)return {kind:'wide'};\n  return null;\n}\nfunction settle(hit,point,now,t){\n  lastArrow={...point, tilt:Math.atan2(arrow.vy+GRAVITY*t,arrow.vx)};\n  arrow=null;\n  if(hit.kind==='target'){\n    hit.target.hit=true;\n    score+=hit.target.coins;\n    notice='+'+hit.target.coins+' monedes.';\n  }else if(hit.kind==='heart'){\n    lifeWon=true;\n    notice='Has recuperat una vida!';\n  }else{\n    notice={wall:'Has topat amb l’obstacle.',ground:'La fletxa ha caigut a terra.',wide:'La fletxa ha sortit del camp.'}[hit.kind];\n  }\n  shots++;\n  if(shots===heartShot)heartStart=now;\n  mode=shots<SHOTS?'aim':'over';\n  setStatus(notice);\n  sendBonus(score,lifeWon,mode==='over');\n  renderControls();\n}\nfunction updateFlight(now){\n  if(!arrow)return;\n  const finalTime=(now-arrow.started)/1000;\n  while(arrow.t<finalTime){\n    const t=Math.min(finalTime,arrow.t+1/240);\n    const point=pointAt(arrow,t);\n    const impact=collision(point,positionHeart(arrow.started+t*1000));\n    if(impact){settle(impact,point,now,t);return}\n    arrow.t=t;\n  }\n}\nfunction aimFromPointer(event){\n  const aimingWhileCharging=mode==='charge'&&chargeInput?.control===field&&chargeInput.pointerId===event.pointerId;\n  if(!event.isPrimary||(mode!=='aim'&&!aimingWhileCharging))return;\n  const rect=field.getBoundingClientRect(), start=origin();\n  const x=(event.clientX-rect.left-viewX)/viewScale;\n  const y=(event.clientY-rect.top-viewY)/viewScale;\n  angle=clamp(Math.atan2(start.y-y,Math.max(20,x-start.x))*180/Math.PI,-12,76);\n  $('angle').value=Math.round(angle);\n  $('angleText').textContent='Angle '+Math.round(angle)+'°';\n}\nconst actionButton=$('action');\nfor(const control of [field,actionButton]){\n  control.addEventListener('pointerdown',event=>{\n    if(!event.isPrimary||event.button!==0||mode!=='aim')return;\n    if(control===field)aimFromPointer(event);\n    control.setPointerCapture(event.pointerId);\n    beginCharge({control,pointerId:event.pointerId});\n  });\n  control.addEventListener('pointerup',event=>{\n    if(chargeInput?.control!==control||chargeInput.pointerId!==event.pointerId)return;\n    if(control===field)aimFromPointer(event);\n    releaseShot();\n  });\n  for(const type of ['pointercancel','lostpointercapture']){\n    control.addEventListener(type,event=>{\n      if(chargeInput?.control===control&&chargeInput.pointerId===event.pointerId)cancelCharge();\n    });\n  }\n  control.addEventListener('keydown',event=>{\n    if(event.code!=='Space'&&event.code!=='Enter')return;\n    if(mode==='over')return;\n    event.preventDefault();\n    if(event.repeat)return;\n    beginCharge({control,key:event.code});\n  });\n  control.addEventListener('keyup',event=>{\n    if(chargeInput?.control!==control||chargeInput.key!==event.code)return;\n    event.preventDefault();\n    releaseShot();\n  });\n  control.addEventListener('blur',()=>{\n    if(chargeInput?.control===control&&chargeInput.key)cancelCharge();\n  });\n}\nwindow.addEventListener('blur',cancelCharge);\nfield.addEventListener('pointermove',aimFromPointer);\n$('angle').oninput=event=>{\n  angle=Number(event.target.value);\n  $('angleText').textContent='Angle '+angle+'°';\n};\nfunction circle(x,y,r,color){\n  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();\n}\nfunction line(x,y,x2,y2,color,width=2){\n  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();\n}\nfunction rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}\nfunction label(text,x,y,color,size=16){\n  ctx.fillStyle=color;ctx.font='700 '+size+'px system-ui';ctx.textAlign='center';ctx.fillText(text,x,y);\n}\nfunction mountain(color,coins){\n  ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,GROUND);\n  coins.forEach(([x,y])=>ctx.lineTo(x,y));\n  ctx.lineTo(WIDTH,GROUND);ctx.closePath();ctx.fill();\n}\nfunction landscape(){\n  const sky=ctx.createLinearGradient(0,0,0,GROUND);\n  sky.addColorStop(0,'#75a99d');sky.addColorStop(1,'#f1dba6');\n  rect(0,0,WIDTH,HEIGHT,sky);\n  circle(766,72,33,'#ffe5a9');\n  mountain('#8aad92',[[0,214],[111,146],[226,226],[325,163],[493,249],[614,157],[746,204],[861,130],[900,161]]);\n  mountain('#628e77',[[0,278],[156,235],[271,288],[439,229],[568,293],[739,236],[900,267]]);\n  rect(0,GROUND,WIDTH,HEIGHT-GROUND,'#324f40');\n  rect(0,GROUND,WIDTH,5,'#acc386');\n  for(let i=0;i<35;i++){\n    const x=i*27+5,y=365+(i*13)%35;\n    line(x,y,x+8,y-3,'#496653',2);\n  }\n  if(lane.stand){\n    rect(38,GROUND-lane.stand,100,lane.stand,'#5d513c');\n    rect(35,GROUND-lane.stand,106,6,'#c4a774');\n  }\n  if(lane.wall){\n    const {x,w,top}=lane.wall;\n    rect(x,top,w,GROUND-top,'#5d5848');\n    rect(x,top,w,6,'#b4a486');\n    for(let y=top+20;y<GROUND;y+=17)line(x+2,y,x+w-2,y,'#8a7e68');\n  }\n}\nfunction drawCoinPile(x,y,coins) {\n  const layers = coins <= 2 ? 2 : coins <= 6 ? 4 : coins <= 10 ? 6 : 8;\n  const radius = coins <= 2 ? 7 : coins <= 6 ? 10 : coins <= 10 ? 13 : 16;\n  for (let i=0;i<layers;i++) {\n    ctx.beginPath();ctx.ellipse(x,y-i*3,radius,4,0,0,Math.PI*2);\n    ctx.fillStyle=i%2 ? '#f9cc55' : '#e4a63a';ctx.fill();\n    ctx.strokeStyle='#915a23';ctx.lineWidth=1;ctx.stroke();\n  }\n}\nfunction drawTarget(target){\n  const {x,y,r,coins,hit}=target;\n  line(x,y,x-13,GROUND,'#564b34',5);\n  line(x,y,x+13,GROUND,'#655136',5);\n  if(hit){\n    circle(x,y,r,'#526d55');label('✓',x,y+7,'#d9e4b8',23);return;\n  }\n  circle(x,y,r+3,'#503c37');\n  circle(x,y,r,'#fff0cc');\n  circle(x,y,r*.76,'#bd493d');\n  circle(x,y,r*.51,'#fff0cc');\n  circle(x,y,r*.31,'#dc8b39');\n  rect(x-17,y-r-32,34,23,'#273d32');\n  label('+'+coins,x,y-r-15,'#fff2ce',15);\n  drawCoinPile(x,y-r-35,coins);\n}\nfunction drawHeart(bonus){\n  const {x,y}=bonus;\n  ctx.save();ctx.translate(x,y);ctx.scale(1.07*HEART_SCALE,HEART_SCALE);\n  ctx.fillStyle='#ed6377';ctx.strokeStyle='#fff0ce';ctx.lineWidth=2.5;ctx.beginPath();\n  ctx.moveTo(0,19);\n  ctx.bezierCurveTo(-4,14,-18,6,-17,-5);\n  ctx.bezierCurveTo(-17,-14,-6,-17,0,-8);\n  ctx.bezierCurveTo(6,-17,17,-14,17,-5);\n  ctx.bezierCurveTo(18,6,4,14,0,19);\n  ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();\n  label('+1 vida',x,y-21,'#402a31',15);\n}\nfunction drawArrow(point,tilt){\n  ctx.save();ctx.translate(point.x,point.y);ctx.rotate(tilt);\n  line(-29,0,-3,0,'#fff1c8',2.6);\n  line(-7,-3,0,0,'#4b3128',2);\n  line(-7,3,0,0,'#4b3128',2);\n  line(-30,-3,-24,0,'#e48760',2);\n  line(-30,3,-24,0,'#e48760',2);\n  ctx.restore();\n}\nfunction drawPowerCone(power){\n  ctx.save();\n  ctx.beginPath();\n  ctx.moveTo(-7,0);\n  ctx.quadraticCurveTo(2,-3,12,-6);\n  ctx.lineTo(12,6);\n  ctx.quadraticCurveTo(2,3,-7,0);\n  ctx.closePath();\n  ctx.fillStyle='#243d36';\n  ctx.fill();\n  ctx.strokeStyle='#fff1c8';\n  ctx.lineWidth=1.5;\n  ctx.stroke();\n  ctx.clip();\n  const fill=ctx.createLinearGradient(-7,0,12,0);\n  fill.addColorStop(0,'#b4e3ac');\n  fill.addColorStop(.67,'#ffda86');\n  fill.addColorStop(1,'#ff8a72');\n  rect(-7,-7,19*power,14,fill);\n  ctx.restore();\n}\nfunction drawArcher(power){\n  const start=origin(), direction=-radians(angle), x=start.x-24, y=start.y;\n  line(x,y+3,x-4,y+31,'#253832',13);\n  line(x-4,y+28,x-16,y+52,'#253832',7);\n  line(x-4,y+28,x+10,y+52,'#253832',7);\n  circle(x-1,y-12,9,'#e6ae79');\n  line(x-10,y-17,x+9,y-17,'#40513a',5);\n  line(x-1,y+5,start.x,start.y,'#40513a',7);\n  ctx.save();ctx.translate(start.x,start.y);ctx.rotate(direction);\n  ctx.beginPath();ctx.moveTo(-6,-17);ctx.quadraticCurveTo(19,0,-6,17);\n  ctx.strokeStyle='#774b31';ctx.lineWidth=4;ctx.stroke();\n  const stringX=-6-21*(power??0);\n  if(power!==undefined)drawPowerCone(power);\n  line(-6,-17,stringX,0,'#fff1c8',1.4);\n  line(stringX,0,-6,17,'#fff1c8',1.4);\n  ctx.restore();\n  if(mode==='aim'){\n    drawArrow({x:start.x+Math.cos(direction)*24,y:start.y+Math.sin(direction)*24},direction);\n    for(let i=1;i<=5;i++){\n      const d=35+i*11;\n      circle(start.x+Math.cos(direction)*d,start.y+Math.sin(direction)*d,2.4,'#fff6d7');\n    }\n  }\n}\nfunction render(now){\n  const w=field.clientWidth,h=field.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);\n  const pixelWidth=Math.round(w*dpr),pixelHeight=Math.round(h*dpr);\n  if(field.width!==pixelWidth||field.height!==pixelHeight){field.width=pixelWidth;field.height=pixelHeight}\n  viewScale=Math.min(w/WIDTH,h/HEIGHT)||1;\n  viewX=(w-WIDTH*viewScale)/2;viewY=(h-HEIGHT*viewScale)/2;\n  ctx.setTransform(dpr,0,0,dpr,0,0);\n  rect(0,0,w,h,'#263d37');\n  ctx.setTransform(viewScale*dpr,0,0,viewScale*dpr,viewX*dpr,viewY*dpr);\n  ctx.save();ctx.beginPath();ctx.rect(0,0,WIDTH,HEIGHT);ctx.clip();\n  landscape();\n  targets.forEach(drawTarget);\n  const bonus=positionHeart(now);\n  if(bonus)drawHeart(bonus);\n  const charge=mode==='charge'?powerAt(now):undefined;\n  drawArcher(charge);\n  if(arrow)drawArrow(pointAt(arrow,arrow.t),Math.atan2(arrow.vy+GRAVITY*arrow.t,arrow.vx));\n  if(lastArrow)drawArrow(lastArrow,lastArrow.tilt);\n  ctx.restore();\n  const power=charge??arrow?.power;\n  $('powerText').textContent=power===undefined?'Potència':'Potència '+Math.round(power*100)+'%';\n}\nfunction frame(now){\n  if(previousTime!==undefined && now-previousTime>1200 && mode!=='over'){\n    const pause=now-previousTime;\n    heartStart+=pause;\n    if(arrow)arrow.started+=pause;\n    if(mode==='charge')powerStart+=pause;\n  }\n  previousTime=now;\n  if(mode!=='over'){\n    updateFlight(now);\n  }\n  render(now);\n  requestAnimationFrame(frame);\n}\nreset();\nrequestAnimationFrame(frame);\n<\/script>\n<\/html>", "pedres-que-reboten.html": "<!doctype html>\n<html lang=\"ca\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Pedres que reboten<\/title>\n<style>\n:root{color-scheme:dark;color:#fff4d9;background:#152927;font:16px/1.45 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{width:min(1080px,100% - 24px);margin:24px auto}header,.controls,.readout{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font:normal clamp(2.4rem,7vw,4.5rem)/1 Georgia,serif;margin:0}p{margin:8px 0 14px;color:#d3e0ce}button{font:700 1rem system-ui;padding:11px 16px;min-height:46px;border-radius:12px;border:1px solid #53786d;background:#243d36;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #ffe7a9;outline-offset:3px}button:disabled{opacity:.62;cursor:default}#action{touch-action:none;background:#ffd68c;color:#302315;border-color:transparent;min-width:165px}#game{width:100%;aspect-ratio:900/410;display:block;border-radius:17px;border:1px solid #547c69;touch-action:none;cursor:crosshair;background:#8cbea4}.readout{margin:10px 0;font-variant-numeric:tabular-nums;color:#d3e0ce}#status{min-height:1.5em;margin:10px 0}#lives{color:#ff9e9d;letter-spacing:.11em;font-size:1.23rem}.hud{text-align:right}.controls label{display:flex;align-items:center;gap:7px}input{accent-color:#ffd68c;width:105px}#round{color:#d3e0ce;font-size:.9rem}@media(max-width:580px){main{margin-top:14px}.controls{gap:8px}#action{min-width:0;flex:1}.controls label{order:3;width:100%}input{flex:1}#game{aspect-ratio:900/490}}\n\n.hud{white-space:nowrap} #game{background:#4f8983} #status{min-height:3em} h1{font-size:clamp(2rem,6vw,4rem)}\n@media(max-width:580px){#game{aspect-ratio:900/465}.hud{text-align:left}header{gap:6px;align-items:end}}\nmain{margin:12px auto}h1{font-size:clamp(1.7rem,5vw,2.8rem)}#game{max-height:49vh;min-height:170px}<\/style>\n<main>\n<header><h1>Pedres que reboten<\/h1><div class=\"hud\"><strong id=\"score\"><\/strong><br><span id=\"round\"><\/span><\/div><\/header>\n<p>Apunta baix perquè la pedra faci bots. Mantén premut per carregar i mou el ratolí o el dit per ajustar l’angle. Els puntets s’encenen i s’apaguen a mesura que puja i baixa la potència. Deixa anar per llançar. Fes-la aterrar sobre una plataforma. Tens tres llançaments.<\/p>\n<canvas id=\"game\" tabindex=\"0\" aria-label=\"Estany amb tres plataformes mòbils. Mou el ratolí o utilitza el control d’angle. Mantén premuda la tecla Espai per carregar i deixa-la anar per llançar.\"><\/canvas>\n<div class=\"readout\"><span id=\"angleText\"><\/span><span id=\"powerText\"><\/span><\/div>\n<div class=\"controls\"><button id=\"action\"><\/button><label>Angle <input id=\"angle\" type=\"range\" min=\"-8\" max=\"40\" value=\"6\"><\/label><\/div>\n<p id=\"status\" role=\"status\"><\/p>\n<\/main>\n<script>\n'use strict';\nconst $=id=>document.getElementById(id);\nconst field=$('game'), ctx=field.getContext('2d');\nconst allowsLife = __BONUS_LIFE__;\nfunction sendBonus(score,life,finished) {\n  window.parent.postMessage({type:'minijoc-resultat',score,life,finished},'*');\n}\nconst W=900,H=410,WATER=294,G=270,START={x:107,y:248},SHOTS=3;\nconst HEART_SPEED=.095, HEART_DURATION=3900, HEART_RADIUS=12;\nconst PONDS=[\n  {name:'Estany tranquil',log:null,swell:.8},\n  {name:'Estany del tronc',log:{x:419,w:44,h:11},swell:1},\n  {name:'Estany del vent',log:{x:620,w:41,h:12},swell:1.25}\n];\nconst clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));\nconst rad=d=>d*Math.PI/180;\nlet stage, score, shots, lifeWon, mode, angle, charge, shot, platforms, stageStart, heart, nextHeart, splashes, trail, lastBounce;\nlet held=null;\nlet time=0, previousFrame, scale=1, offsetX=0, offsetY=0;\nfunction pond(){return PONDS[stage%PONDS.length]}\nfunction beginPond(){\n  platforms=[{x:275,w:83,amp:28,rate:1.2,coins:2},{x:511,w:73,amp:37,rate:1.55,coins:6},{x:768,w:63,amp:42,rate:.96,coins:10}];\n  stageStart=time;\n  splashes=[];trail=[];\n}\nfunction reset(){\n  held=null;\n  stage=Math.floor(Math.random()*PONDS.length);score=0;shots=0;lifeWon=false;angle=6;mode='aim';shot=null;heart=null;nextHeart=time+1800;lastBounce=0;\n  beginPond();updateControls();\n  $('status').textContent=allowsLife?'Si la pedra fa un bot i toca el nenúfar amb cor, recuperes una vida.':'Prova un llançament baix per fer botar la pedra.';\n}\nfunction updateControls(){\n  $('score').textContent=score+(score===1?' moneda':' monedes');\n  $('round').textContent=pond().name+' · Llançaments '+(SHOTS-shots)+'/'+SHOTS;\n  $('angleText').textContent='Angle '+Math.round(angle)+'°';\n  $('angle').value=Math.round(angle);\n  $('angle').disabled=mode!=='aim';\n  $('action').disabled=mode==='flight'||mode==='over';\n  $('action').textContent={aim:'Mantén premut',charge:'Deixa anar per llançar',flight:'Pedra en moviment…',over:'Repte acabat'}[mode];\n}\nfunction powerAt(t){\n  const f=((t-charge)/1450)%2;\n  return f<=1?f:2-f;\n}\nfunction stoneAtPower(power,degrees){\n  const speed=30+625*power, a=rad(degrees);\n  return {...START,vx:speed*Math.cos(a),vy:-speed*Math.sin(a),bounces:0};\n}\nfunction startCharge(input){\n  if(mode==='over')return false;\n  if(mode!=='aim')return false;\n  held=input;\n  mode='charge';charge=time;\n  $('status').textContent='Pots ajustar l’angle mentre carregues. Deixa anar quan tinguis la potència que vols.';\n  updateControls();\n  return true;\n}\nfunction releaseCharge(input){\n  if(mode!=='charge'||held!==input)return;\n  held=null;\n  mode='flight';shot=stoneAtPower(powerAt(time),angle);trail=[];lastBounce=0;\n  $('status').textContent='La pedra vola…';\n  updateControls();\n}\nfunction cancelCharge(){\n  if(mode!=='charge')return;\n  held=null;mode='aim';\n  $('status').textContent='Llançament cancel·lat. Ja pots tornar a apuntar.';\n  updateControls();\n}\nfunction dockX(dock,t){\n  return dock.x+dock.amp*Math.sin((t-stageStart)*.001*dock.rate+dock.coins*.9);\n}\nfunction heartX(t){return heart && t>=heart.start && t-heart.start<HEART_DURATION\n    ? heart.x+(t-heart.start)*HEART_SPEED : null}\nfunction waveAt(t){\n  const cycle=(t-stageStart)%4800;\n  return {x:W+32-cycle*.205, intensity:pond().swell};\n}\nfunction stepStone(stone,dt,t){\n  const oldY=stone.y;\n  stone.x+=stone.vx*dt;\n  stone.y+=stone.vy*dt+G*dt*dt/2;\n  stone.vy+=G*dt;\n  if(stone.x>W+10)return {kind:'wide'};\n  const log=pond().log;\n  if(log&&Math.abs(stone.x-log.x)<log.w/2+4&&stone.y>=WATER-log.h-4)return {kind:'log'};\n  if(oldY>=WATER||stone.y<WATER||stone.vy<=0)return null;\n  const hx=heartX(t);\n  if(hx!==null&&stone.bounces>0&&Math.abs(stone.x-hx)<=HEART_RADIUS)return {kind:'heart'};\n  const dock=platforms.find(d=>!d.hit&&Math.abs(stone.x-dockX(d,t))<d.w/2+4);\n  if(dock)return {kind:'dock',dock};\n  if(stone.vx<123||stone.vy/stone.vx>.49||stone.bounces>=5)return {kind:'sink'};\n  const wave=waveAt(t);\n  const distance=stone.x-wave.x;\n  const lift=Math.abs(distance)<55?wave.intensity*13*Math.cos(distance/30):0;\n  stone.y=WATER-.35;\n  stone.vx*=.76;\n  stone.vy=-clamp(stone.vy*.57+lift,22,100);\n  stone.bounces++;\n  return {kind:'bounce',wave:Math.abs(distance)<55};\n}\nfunction finish(result){\n  lastBounce=shot.bounces;\n  splashes.push({x:clamp(shot.x,0,W),at:time});\n  shot=null;\n  let message;\n  if(result.kind==='dock'){\n    result.dock.hit=true;score+=result.dock.coins;\n    message='+'+result.dock.coins+' monedes.';\n  }else if(result.kind==='heart'){\n    lifeWon=true;heart=null;\n    message='Has recuperat una vida!';\n  }else{\n    message={log:'La pedra ha topat amb el tronc.',sink:'La pedra s’ha enfonsat.',wide:'La pedra s’ha passat de llarg.'}[result.kind];\n  }\n  shots++;\n  mode=shots<SHOTS?'aim':'over';\n  $('status').textContent=message+' '+(lastBounce?lastBounce+(lastBounce===1?' bot.':' bots.'):'');\n  sendBonus(score,lifeWon,mode==='over');\n  updateControls();\n}\nfunction aim(event){\n  if(!event.isPrimary)return;\n  if(mode!=='aim' && !(mode==='charge' && held===event.pointerId))return;\n  const bounds=field.getBoundingClientRect();\n  const x=(event.clientX-bounds.left-offsetX)/scale,y=(event.clientY-bounds.top-offsetY)/scale;\n  angle=clamp(Math.atan2(START.y-y,Math.max(24,x-START.x))*180/Math.PI,-8,40);\n  $('angle').value=Math.round(angle);\n  $('angleText').textContent='Angle '+Math.round(angle)+'°';\n}\nfield.addEventListener('pointermove',aim);\nfor(const control of [field,$('action')]){\n  control.addEventListener('pointerdown',event=>{\n    if(!event.isPrimary||event.button!==0)return;\n    if(control===field)aim(event);\n    if(startCharge(event.pointerId))control.setPointerCapture(event.pointerId);\n  });\n  control.addEventListener('pointerup',event=>{\n    if(control===field && held===event.pointerId)aim(event);\n    releaseCharge(event.pointerId);\n  });\n  for(const type of ['pointercancel','lostpointercapture']){\n    control.addEventListener(type,event=>{if(held===event.pointerId)cancelCharge()});\n  }\n  control.addEventListener('keydown',event=>{\n    if(event.code!=='Space'&&event.code!=='Enter')return;\n    event.preventDefault();\n    if(!event.repeat)startCharge(event.code);\n  });\n  control.addEventListener('keyup',event=>{\n    if(event.code!=='Space'&&event.code!=='Enter')return;\n    event.preventDefault();\n    releaseCharge(event.code);\n  });\n  control.addEventListener('blur',()=>{if(typeof held==='string')cancelCharge()});\n}\nwindow.addEventListener('blur',cancelCharge);\n$('angle').oninput=event=>{angle=Number(event.target.value);$('angleText').textContent='Angle '+angle+'°'};\nfunction line(x,y,x2,y2,color,width=2){\n  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();\n}\nfunction oval(x,y,rx,ry,color,tilt=0){\n  ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,tilt,0,Math.PI*2);ctx.fill();\n}\nfunction rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}\nfunction label(value,x,y,color,size=17){\n  ctx.fillStyle=color;ctx.font='700 '+size+'px system-ui';ctx.textAlign='center';ctx.fillText(value,x,y);\n}\nfunction hill(coins,color){\n  ctx.beginPath();ctx.moveTo(0,WATER);\n  coins.forEach(([x,y])=>ctx.lineTo(x,y));\n  ctx.lineTo(W,WATER);ctx.closePath();ctx.fillStyle=color;ctx.fill();\n}\nfunction landscape(){\n  const sky=ctx.createLinearGradient(0,0,0,WATER);\n  sky.addColorStop(0,'#79a99c');sky.addColorStop(1,'#f9e1aa');\n  rect(0,0,W,WATER,sky);\n  oval(736,88,38,38,'#ffe3a0');\n  hill([[0,178],[105,119],[255,212],[343,146],[487,224],[625,140],[763,205],[859,136],[900,163]],'#8faa8b');\n  hill([[0,246],[110,204],[250,260],[390,213],[535,269],[655,214],[802,250],[900,205]],'#587c67');\n  rect(0,271,W,WATER-271,'#425f50');\n  for(let i=0;i<33;i++){\n    const x=i*29+9;\n    line(x,275,x+(i%3-1)*8,261+(i*17)%12,'#789672',2);\n  }\n  const water=ctx.createLinearGradient(0,WATER,0,H);\n  water.addColorStop(0,'#659c90');water.addColorStop(1,'#244c50');\n  rect(0,WATER,W,H-WATER,water);\n  line(0,WATER,W,WATER,'#cce0b9',2);\n  for(let i=0;i<52;i++){\n    const x=((i*109+(time*.012)*(i%3+1))%W+W)%W,y=WATER+10+(i*23)%102;\n    line(x,y,x+11+(i*7)%34,y,i%4===0?'#cbcc98aa':'#8eb9aa65',1.3);\n  }\n  const wave=waveAt(time);\n  if(wave.x>0&&wave.x<W){\n    ctx.strokeStyle='#f4ebc0';ctx.lineWidth=2;ctx.beginPath();\n    ctx.moveTo(wave.x-43,WATER+3);\n    ctx.quadraticCurveTo(wave.x,WATER-12*wave.intensity,wave.x+43,WATER+3);ctx.stroke();\n    line(wave.x-29,WATER+10,wave.x+29,WATER+10,'#b9d9be',1.5);\n  }\n  hill([[0,279],[42,283],[93,282],[124,292],[144,294]],'#354e3b');\n  rect(0,WATER,126,13,'#3c5842');\n  [13,30,121].forEach((x,i)=>{\n    line(x,WATER+7,x-6,WATER-20-i*3,'#496845',3);\n    line(x,WATER+7,x+7,WATER-14,'#809659',2);\n  });\n}\nfunction drawCoinPile(x,y,coins) {\n  const layers = coins <= 2 ? 2 : coins <= 6 ? 4 : coins <= 10 ? 6 : 8;\n  const radius = coins <= 2 ? 7 : coins <= 6 ? 10 : coins <= 10 ? 13 : 16;\n  for (let i=0;i<layers;i++) {\n    ctx.beginPath();ctx.ellipse(x,y-i*3,radius,4,0,0,Math.PI*2);\n    ctx.fillStyle=i%2 ? '#f9cc55' : '#e4a63a';ctx.fill();\n    ctx.strokeStyle='#915a23';ctx.lineWidth=1;ctx.stroke();\n  }\n}\nfunction drawDock(dock){\n  const x=dockX(dock,time), y=WATER-2;\n  oval(x,WATER+7,dock.w*.57,4,'#36605b');\n  ctx.fillStyle=dock.hit?'#748c6e':'#a57547';\n  ctx.beginPath();ctx.roundRect(x-dock.w/2,y-5,dock.w,11,4);ctx.fill();\n  line(x-dock.w/2+6,y-5,x+dock.w/2-6,y-5,'#ead19b',2);\n  line(x,y-6,x,y-32,'#573f2e',2);\n  rect(x-18,y-46,36,21,dock.hit?'#4e6853':'#2d4a41');\n  label(dock.hit?'✓':'+'+dock.coins,x,y-30,'#ffebbd',15);\n  if(!dock.hit)drawCoinPile(x,y-50,dock.coins);\n}\nfunction drawHeart(){\n  const x=heartX(time), y=WATER-2;\n  oval(x,y+2,19,5,'#3c7752');\n  line(x-HEART_RADIUS,y+1,x+HEART_RADIUS,y+1,'#f7e0ad',2);\n  \n  ctx.fillStyle='#f07d87';ctx.strokeStyle='#ffdfb3';ctx.lineWidth=2;ctx.beginPath();\n  ctx.moveTo(x,y);\n  ctx.bezierCurveTo(x-30,y-18,x-12,y-31,x,y-20);\n  ctx.bezierCurveTo(x+12,y-31,x+30,y-18,x,y);\n  ctx.fill();ctx.stroke();\n  label('+1 vida',x,y-28,'#492f32',15);\n}\nfunction drawPlayer(){\n  const {x,y}=START;\n  line(x-25,y+10,x-29,y+26,'#263c33',13);\n  line(x-29,y+23,x-38,y+37,'#263c33',6);\n  line(x-29,y+23,x-14,y+37,'#263c33',6);\n  oval(x-28,y-5,10,10,'#e9b989');\n  line(x-39,y-11,x-17,y-11,'#576847',5);\n  line(x-26,y+10,x-9,y+7,'#576847',7);\n  line(x-9,y+7,x,y,'#e9b989',5);\n  if(mode==='aim'||mode==='charge'){\n    oval(x,y,8,4,'#ffdda5',-.2);\n    ctx.save();\n    ctx.translate(x,y);\n    ctx.rotate(-rad(angle));\n    const charging=mode==='charge';\n    const activeDots=charging?Math.round(powerAt(time)*6):0;\n    for(let i=1;i<=6;i++){\n      const distance=i*13+9;\n      if(!charging){\n        oval(distance,0,2.6,2.6,'#fff2c7');\n      }else{\n        oval(distance,0,4,4,'#263c33');\n        oval(distance,0,2.8,2.8,i<=activeDots?'#ffdb85':'#809185');\n      }\n    }\n    ctx.restore();\n  }\n}\nfunction draw(){\n  const w=field.clientWidth,h=field.clientHeight,dpr=Math.min(devicePixelRatio||1,2);\n  const pw=Math.round(w*dpr),ph=Math.round(h*dpr);\n  if(field.width!==pw||field.height!==ph){field.width=pw;field.height=ph}\n  scale=Math.min(w/W,h/H)||1;offsetX=(w-W*scale)/2;offsetY=(h-H*scale)/2;\n  ctx.setTransform(dpr,0,0,dpr,0,0);rect(0,0,w,h,'#294640');\n  ctx.setTransform(dpr*scale,0,0,dpr*scale,dpr*offsetX,dpr*offsetY);\n  ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();\n  landscape();\n  platforms.forEach(drawDock);\n  const log=pond().log;\n  if(log){\n    oval(log.x,WATER+4,log.w*.6,4,'#345855');\n    oval(log.x,WATER-log.h/2,log.w/2,log.h/2,'#795940');\n    line(log.x-log.w*.3,WATER-log.h*.77,log.x+log.w*.28,WATER-log.h*.75,'#bc9669',2);\n  }\n  if(heartX(time)!==null)drawHeart();\n  drawPlayer();\n  trail.forEach((p,i)=>oval(p.x,p.y,2,2,'#fff2bc'+Math.round(90*i/Math.max(1,trail.length)).toString(16).padStart(2,'0')));\n  for(const splash of splashes){\n    const age=(time-splash.at)/620, spread=7+age*35;\n    ctx.globalAlpha=1-age;\n    oval(splash.x,WATER+3,spread,2.5,'#dcedcb');\n    for(let i=-2;i<=2;i++)oval(splash.x+i*spread*.48,WATER-12*Math.sin(age*Math.PI)-Math.abs(i)*2,2,2,'#fff0cf');\n    ctx.globalAlpha=1;\n  }\n  if(shot){\n    oval(shot.x,shot.y,8,4,'#4a4139',-.22);\n    oval(shot.x-1,shot.y-1,6,2.5,'#ffe1a5',-.22);\n  }\n  ctx.restore();\n  const power=mode==='charge'?Math.round(powerAt(time)*100):null;\n  $('powerText').textContent=power===null?'Potència':'Potència '+power+'%';\n}\nfunction frame(stamp){\n  const elapsed=previousFrame===undefined?0:Math.min(50,stamp-previousFrame);\n  previousFrame=stamp;\n  if(mode!=='over')time+=elapsed;\n  if(allowsLife&&!lifeWon&&mode!=='over'&&!heart&&time>=nextHeart)heart={x:415,start:time};\n  if(heart&&time-heart.start>=HEART_DURATION){\n    heart=null;nextHeart=time+2600+Math.random()*1800;\n  }\n  if(shot){\n    const steps=Math.max(1,Math.ceil(elapsed/4));\n    for(let i=1;i<=steps&&shot;i++){\n      const result=stepStone(shot,elapsed/steps/1000,time-elapsed+elapsed*i/steps);\n      if(result?.kind==='bounce'){\n        splashes.push({x:shot.x,at:time});\n        $('status').textContent=shot.bounces+(shot.bounces===1?' bot':' bots')+(result.wave?' · L’onada ha canviat el bot!':'');\n      }else if(result)finish(result);\n    }\n    if(shot){\n      trail.push({x:shot.x,y:shot.y});\n      if(trail.length>24)trail.shift();\n    }\n  }\n  splashes=splashes.filter(splash=>time-splash.at<620);\n  draw();requestAnimationFrame(frame);\n}\nreset();requestAnimationFrame(frame);\n<\/script>\n<\/html>", "els-nou-caus.html": "<!doctype html>\n<html lang=\"ca\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Els nou caus<\/title>\n<style>\n:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#152927;color:#fff4d9}\n*{box-sizing:border-box}\nbody{margin:0;min-height:100svh;display:grid;place-items:center;padding:16px;background:#152927}\nmain{width:min(100%,760px)}\nheader{padding:8px 2px 14px}\nh1{font:normal clamp(34px,7vw,60px)/1 Georgia,serif;margin:0;color:#fff4d9}\np{margin:9px 0 0;color:#d3e0ce;font-size:.94rem}\n .stats{position:absolute;top:12px;right:12px;z-index:2;border:1px solid #dce9b76b;border-radius:10px;background:#152927e8;padding:6px 11px;pointer-events:none;color:#fff4d9;font-variant-numeric:tabular-nums}\n.field{position:relative;isolation:isolate;overflow:hidden;padding:clamp(39px,7vw,58px) clamp(19px,9vw,80px) 14px;background:linear-gradient(#75a99d,#f1dba6 35%,#80a477 35%,#537954);border:1px solid #547c69;border-radius:17px}\n.landscape{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}\n.sun{position:absolute;left:12%;top:6%;width:clamp(23px,6vw,46px);aspect-ratio:1;border-radius:50%;background:#ffe5a9;box-shadow:0 0 26px #ffdea66b}\n.ridge{position:absolute;inset:0 0 auto;height:37%;background:#8aad92;clip-path:polygon(0 71%,12% 47%,23% 67%,36% 36%,53% 74%,66% 31%,75% 54%,91% 29%,100% 46%,100% 100%,0 100%)}\n.ridge.near{height:43%;background:#628e77;clip-path:polygon(0 65%,16% 49%,29% 69%,45% 54%,62% 70%,82% 43%,100% 63%,100% 100%,0 100%)}\n.meadow{position:absolute;inset:31% -10% -34%;border-radius:50% 46% 0 0;background:radial-gradient(ellipse at 49% 13%,#aab881 0%,#779869 55%,#496b51 92%)}\n.meadow:after{content:\"\";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse,#f4dfa397 0 1px,transparent 2px) 4px 9px/43px 28px,radial-gradient(ellipse,#355a4582 0 2px,transparent 3px) 19px 1px/57px 39px}\n.tree{position:absolute;left:var(--x);top:var(--y);width:clamp(25px,7vw,60px);height:clamp(55px,16vw,130px);transform:translateX(-50%) scale(var(--size,1));background:linear-gradient(90deg,#355f4e,#254a41);clip-path:polygon(50% 0,78% 37%,68% 37%,90% 61%,77% 61%,100% 84%,56% 84%,56% 100%,44% 100%,44% 84%,0 84%,23% 61%,10% 61%,32% 37%,22% 37%)}\n.countdown{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:700 clamp(120px,32vw,290px)/1 Georgia,serif;font-variant-numeric:tabular-nums;color:#fff5d9ad;text-shadow:0 1px 12px #203a3560;letter-spacing:-.06em}\n.countdown.ending{color:#ffe1a9}\n.grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(3px,2vw,13px)}\n.cau{position:relative;min-width:0;height:clamp(74px,15vw,107px);display:grid;justify-items:center;align-items:end;border:0;border-radius:12px;background:none;cursor:pointer;touch-action:manipulation;padding:0}\n.cau:focus-visible,#start:focus-visible{outline:3px solid #ffe5a0;outline-offset:2px}\n.cau:disabled{cursor:default}\n.bank,.opening,.rim{position:absolute;width:88%;height:35%;bottom:10%;border-radius:50%;pointer-events:none}\n.bank{background:#384828;box-shadow:0 6px 0 #38482870;transform:scale(1.13,1.26)}\n.opening{background:radial-gradient(ellipse at 50% 85%,#32281d,#181b17 75%);border:4px solid #a48356}\n.rim{border-bottom:6px solid #bd995f}\n.crop{position:absolute;width:78%;height:87%;bottom:19%;overflow:hidden;border-radius:0 0 49% 49%;pointer-events:none}\n.mole{position:absolute;left:50%;bottom:-1px;width:min(75%,85px);height:92%;transform:translate(-50%,110%);transition:transform .10s ease-in;filter:drop-shadow(0 3px 4px #0005)}\n.cau[data-kind] .mole{transform:translate(-50%,0);transition-timing-function:ease-out}\n.cau[data-kind=gold] .mole{--fur:#c28028;--light:#ffdf75;--ear:#a56c25;filter:drop-shadow(0 0 7px #ffe598)}\n.cau[data-kind=red] .mole{--fur:#be3336;--light:#ff7970;--ear:#812635;transition:none}\n.cau[data-kind=hedgehog] .mole{visibility:hidden}\n.mole i{position:absolute;display:block}\n.ear{top:11%;width:29%;height:31%;background:var(--ear,#664638);border:4px solid var(--fur,#a46c49);border-radius:50%}\n.ear.left{left:0}.ear.right{right:0}\n.face{inset:20% 5% 0;border-radius:48% 48% 27% 27%;background:radial-gradient(ellipse at 45% 30%,var(--light,#ddab78),var(--fur,#a46c49) 78%);border:2px solid #4d2e2444}\n.face:before{content:\"\";position:absolute;left:23%;top:30%;width:12%;aspect-ratio:1;border-radius:50%;background:#281e1b;box-shadow:clamp(14px,4vw,32px) 0 #281e1b}\n.snout{left:25%;top:50%;width:50%;height:33%;background:#f3c29c;border-radius:50%}\n.snout:before{content:\"\";position:absolute;left:33%;top:3%;width:34%;height:36%;border-radius:45% 45% 55% 55%;background:#492a2c}\n.gold-mark{display:none;position:absolute;right:0;top:0;color:#fff4bf;font-size:clamp(16px,4vw,26px);line-height:1;text-shadow:0 1px 4px #74400a}\n[data-kind=gold] .gold-mark{display:block}\n.hedgehog{display:none;position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(84%,96px);height:72%;filter:drop-shadow(0 3px 4px #0005)}\n[data-kind=hedgehog] .hedgehog{display:block}\n.quills{position:absolute;inset:0;background:linear-gradient(#433044,#69483e);clip-path:polygon(0 85%,8% 57%,3% 39%,20% 42%,17% 15%,35% 23%,42% 0,52% 19%,68% 3%,70% 28%,85% 27%,95% 55%,100% 91%,87% 100%,15% 100%)}\n.hedgehog-face{position:absolute;inset:43% 0 0 34%;background:#e3bb93;border-radius:60% 62% 44% 48%;transform:rotate(-7deg)}\n.hedgehog-face:before,.hedgehog-face:after{content:\"\";position:absolute;background:#271d21;border-radius:50%}\n.hedgehog-face:before{width:12%;aspect-ratio:1;left:48%;top:29%}\n.hedgehog-face:after{width:18%;height:28%;right:0;top:42%}\n.pop.negative{color:#ffd2c4;background:#692e2a}\n.pop.bonus{color:#ffdad4;background:#63343b}\n.pop{position:absolute;z-index:3;top:24%;left:50%;white-space:nowrap;border-radius:12px;padding:2px 10px;color:#fff4c7;background:#263d2a;font-size:clamp(24px,5vw,40px);font-weight:900;line-height:1.15;box-shadow:0 3px 12px #16251e66;pointer-events:none;transform:translateX(-50%);animation:rise .85s ease-out forwards}\n.grid{z-index:1}\n@keyframes rise{\n  0%{transform:translate(-50%,5px) scale(.65)}\n  18%{transform:translate(-50%,-6px) scale(1.16)}\n  42%{transform:translate(-50%,-13px) scale(1)}\n  70%{opacity:1}\n  100%{transform:translate(-50%,-34px);opacity:0}\n}\nfooter{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;min-height:72px}\n#status{margin:0}\n#start{font:700 1rem system-ui;background:#ffd68c;color:#352410;border:0;border-radius:10px;padding:10px 15px;cursor:pointer;white-space:nowrap}\n#start:disabled{background:#4b5a44;color:#eee5cb;cursor:default}\n@media(prefers-reduced-motion:reduce){.mole{transition:none}.pop{animation:none}}\n[hidden]{display:none!important}\n.preflight{position:absolute;inset:0;z-index:4;display:grid;align-content:center;justify-items:center;gap:clamp(7px,2.3vw,15px);padding:12px 10px;background:#17362ff2;text-align:center;color:#fff4d9}\n#start-number{font:900 clamp(66px,15vw,130px)/.95 Georgia,serif;color:#ffde87;letter-spacing:-.06em;text-shadow:0 2px 24px #ffc95c62}\n.guide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:min(100%,530px)}\n.guide-card{min-width:0;display:grid;justify-items:center;align-content:start;background:#f8efd910;border:1px solid #ffffff42;border-radius:10px;padding:5px 2px 7px;font-size:clamp(.69rem,2.1vw,.95rem);line-height:1.25}\n.guide-card small{font:inherit;color:#ffdf87}\n.guide-animal{position:relative;width:100%;height:clamp(40px,10vw,72px);pointer-events:none}\n.guide-animal .crop{width:min(94%,88px);height:100%;bottom:0;left:50%;transform:translateX(-50%)}\n.guide-animal .face:before{box-shadow:clamp(10px,3vw,21px) 0 #281e1b}\n.guide-animal .mole{transition:none}\n#guide-life-note{margin:0;color:#efebdc;font-size:.8rem}\n<\/style>\n<main>\n<header>\n<h1>Els nou caus<\/h1>\n\n<\/header>\n<section class=\"field\" aria-label=\"Tauler\">\n<div class=\"landscape\" aria-hidden=\"true\">\n<span class=\"sun\"><\/span><span class=\"ridge\"><\/span><span class=\"ridge near\"><\/span><span class=\"meadow\"><\/span>\n<span class=\"tree\" style=\"--x:0%;--y:10%;--size:1.22\"><\/span>\n<span class=\"tree\" style=\"--x:8%;--y:18%;--size:.76\"><\/span>\n<span class=\"tree\" style=\"--x:94%;--y:17%;--size:.84\"><\/span>\n<span class=\"tree\" style=\"--x:100%;--y:8%;--size:1.25\"><\/span>\n<span class=\"tree\" style=\"--x:1%;--y:69%\"><\/span>\n<span class=\"tree\" style=\"--x:99%;--y:65%;--size:1.1\"><\/span>\n<\/div>\n<div class=\"countdown\" id=\"time\" role=\"timer\" aria-label=\"10 segons\">10<\/div>\n<div class=\"stats\"><strong id=\"score\">0<\/strong> monedes<\/div>\n<div class=\"grid\" id=\"grid\"><\/div>\n<div class=\"preflight\" id=\"preflight\">\n  <div id=\"start-number\" role=\"status\" aria-atomic=\"true\">3<\/div>\n  <div class=\"guide\" aria-label=\"Animals i recompenses\">\n    <div class=\"guide-card\"><div class=\"guide-animal cau\" data-kind=\"normal\" aria-hidden=\"true\"><\/div><strong>Normal<\/strong><small>+1 moneda<\/small><\/div>\n    <div class=\"guide-card\"><div class=\"guide-animal cau\" data-kind=\"gold\" aria-hidden=\"true\"><\/div><strong>Daurat<\/strong><small>+3 monedes<\/small><\/div>\n    <div class=\"guide-card\"><div class=\"guide-animal cau\" data-kind=\"red\" aria-hidden=\"true\"><\/div><strong>Vermell<\/strong><small>+1 vida<\/small><\/div>\n    <div class=\"guide-card\"><div class=\"guide-animal cau\" data-kind=\"hedgehog\" aria-hidden=\"true\"><\/div><strong>Eriçó<\/strong><small>−1 moneda<\/small><\/div>\n  <\/div>\n  <p id=\"guide-life-note\" hidden>El vermell només surt si et falta alguna vida.<\/p>\n<\/div>\n<\/section>\n<footer><p id=\"status\" role=\"status\">Prepara’t. Quan comenci, tindràs 10 segons.<\/p><\/footer>\n<\/main>\n<script>\nconst allowsLife = __BONUS_LIFE__;\nfunction sendBonus(score,life,finished) {\n  window.parent.postMessage({type:'minijoc-resultat',score,life,finished},'*');\n}\n\nconst grid = document.querySelector('#grid');\nconst preflight = document.querySelector('#preflight');\nconst startNumber = document.querySelector('#start-number');\ndocument.querySelector('#guide-life-note').hidden = allowsLife;\nconst status = document.querySelector('#status');\nconst scoreLabel = document.querySelector('#score');\nconst timeLabel = document.querySelector('#time');\nconst animalDrawing = '<span class=\"crop\"><span class=\"mole\"><i class=\"ear left\"><\/i><i class=\"ear right\"><\/i><i class=\"face\"><i class=\"snout\"><\/i><\/i><span class=\"gold-mark\">★<\/span><\/span><span class=\"hedgehog\"><span class=\"quills\"><\/span><span class=\"hedgehog-face\"><\/span><\/span><\/span>';\nfor (const figure of document.querySelectorAll('.guide-animal')) figure.innerHTML = animalDrawing;\nconst holes = Array.from({length: 9}, (_, index) => {\n  const hole = document.createElement('button');\n  hole.type = 'button';\n  hole.className = 'cau';\n  hole.disabled = true;\n  hole.setAttribute('aria-label', 'Cau ' + (index + 1));\n  hole.innerHTML = '<span class=\"bank\"><\/span><span class=\"opening\"><\/span>'+animalDrawing+'<span class=\"rim\"><\/span>';\n  hole.addEventListener('click', () => hit(hole));\n  grid.append(hole);\n  return hole;\n});\nlet running = false;\nlet score = 0, bonusLives = 0, endAt = 0, wave = 0, goldAt = 0, hedgehogAt = 0;\nlet redWaves, lastHole, spawnTimer, clock;\nconst active = new Map();\n\nfunction update() {\n  scoreLabel.textContent = score;\n  const seconds = Math.max(0, Math.ceil((endAt - performance.now()) / 1000));\n  if (timeLabel.textContent === String(seconds)) return;\n  timeLabel.textContent = seconds;\n  timeLabel.setAttribute('aria-label', seconds + ' segons');\n  timeLabel.classList.toggle('ending', seconds <= 3);\n}\n\nfunction hide(hole) {\n  clearTimeout(active.get(hole));\n  active.delete(hole);\n  delete hole.dataset.kind;\n  hole.setAttribute('aria-label', 'Cau ' + (holes.indexOf(hole) + 1));\n}\n\nfunction finish(message) {\n  running = false;\n  clearTimeout(spawnTimer);\n  clearInterval(clock);\n  active.forEach((_, hole) => hide(hole));\n  holes.forEach(hole => { hole.disabled = true; });\n  update();\n  status.textContent = message + ' ' + score + (score === 1 ? ' moneda.' : ' monedes.');\n  if (bonusLives) status.textContent += ' +' + bonusLives + (bonusLives === 1 ? ' vida.' : ' vides.');\n  sendBonus(score,bonusLives>0,true);\n}\n\nfunction spawn() {\n  if (!running || performance.now() >= endAt) return;\n  spawnTimer = setTimeout(spawn, 500 + Math.random() * 145);\n  if (active.size >= 4) return;\n  wave++;\n  let kind = 'normal';\n  if (redWaves.includes(wave)) {\n    kind = 'red';\n    if (goldAt === wave) goldAt++;\n    if (hedgehogAt === wave) hedgehogAt++;\n  } else if (wave === goldAt) {\n    kind = 'gold';\n    goldAt += 4 + Math.floor(Math.random() * 2);\n    if (hedgehogAt === wave) hedgehogAt++;\n  } else if (wave === hedgehogAt) {\n    kind = 'hedgehog';\n    hedgehogAt += 3 + Math.floor(Math.random() * 2);\n  }\n  const choices = holes.filter(hole => hole !== lastHole && !active.has(hole));\n  const hole = choices[Math.floor(Math.random() * choices.length)];\n  lastHole = hole;\n  hole.dataset.kind = kind;\n  hole.setAttribute('aria-label', {normal: 'Talp', gold: 'Talp daurat', red: 'Talp vermell', hedgehog: 'Eriçó'}[kind]);\n  const duration = {normal: 2280, gold: 1150, red: 280, hedgehog: 2470}[kind];\n  active.set(hole, setTimeout(() => hide(hole), duration));\n}\n\nfunction hit(hole) {\n  if (!running || !active.has(hole)) return;\n  if (performance.now() >= endAt) {\n    finish('Temps!');\n    return;\n  }\n  const kind = hole.dataset.kind;\n  const points = {normal: 1, gold: 3, red: 0, hedgehog: score > 0 ? -1 : 0}[kind];\n  score = Math.max(0,score + points);\n  if (kind === 'red') {\n    bonusLives = 1;\n    redWaves = [];\n    for (const other of active.keys()) {\n      if (other !== hole && other.dataset.kind === 'red') hide(other);\n    }\n  }\n  hide(hole);\n  update();\n  sendBonus(score,bonusLives>0,false);\n  const pop = document.createElement('span');\n  pop.className = kind === 'red' ? 'pop bonus' : points < 0 ? 'pop negative' : 'pop';\n  pop.textContent = kind === 'red' ? '+1 ♥' : points < 0 ? '−1 🪙' : '+' + points + ' 🪙';\n  hole.append(pop);\n  setTimeout(() => pop.remove(), 850);\n}\n\nfunction startRound() {\n  preflight.hidden = true;\n  score = 0;\n  bonusLives = 0;\n  wave = 0;\n  goldAt = 3 + Math.floor(Math.random() * 2);\n  hedgehogAt = 2 + Math.floor(Math.random() * 2);\n  redWaves = allowsLife ? [4 + Math.floor(Math.random() * 2)] : [];\n  if (allowsLife && Math.random() < 0.5) redWaves.push(8 + Math.floor(Math.random() * 2));\n  lastHole = null;\n  endAt = performance.now() + 10000;\n  running = true;\n  holes.forEach(hole => { hole.disabled = false; });\n  status.textContent = 'Atent als caus!';\n  grid.querySelectorAll('.pop').forEach(pop => pop.remove());\n  update();\n  spawnTimer = setTimeout(spawn, 430);\n  clock = setInterval(() => {\n    if (performance.now() >= endAt) finish('Temps!');\n    else update();\n  }, 50);\n}\n\nfunction countDown(seconds) {\n  startNumber.textContent = seconds;\n  setTimeout(() => {\n    if (seconds > 1) countDown(seconds-1);\n    else startRound();\n  },1000);\n}\n\ncountDown(3);\n<\/script>\n<\/html>"};
+// =====================================================================
+// Sistemes amb aspecte LaTeX (KaTeX): \left\{ \begin{aligned} … \end{aligned} \right.
+// =====================================================================
+function fmtTex(a){a=rat(a);const s=a.n<0?'-':'';return a.d===1?s+Math.abs(a.n):`${s}\\frac{${Math.abs(a.n)}}{${a.d}}`;}
+function linearTex(a,b,c=0){const parts=[[rat(a),'x'],[rat(b),'y'],[rat(c),'']];let out='';for(const [v,label] of parts){if(zero(v))continue;const minus=v.n<0;out+=(out?(minus?' - ':' + '):(minus?'-':''))+(label&&eq(abs(v),1)?'':fmtTex(abs(v)))+label;}return out||'0';}
+function exprTex(e){
+ if(e.op==='linear')return linearTex(e.a,e.b,e.c);
+ if(e.op==='sum'){let t='';for(const x of e.terms){const s=exprTex(x);if(s==='0')continue;t+=t?(s.startsWith('-')?' - '+s.slice(1):' + '+s):s;}return t||'0';}
+ if(e.op==='scale'){if(eq(e.k,1))return exprTex(e.term);return `${eq(e.k,-1)?'-':fmtTex(e.k)}\\left(${exprTex(e.term)}\\right)`;}
+ if(eq(e.d,1))return exprTex(e.term);
+ return `\\frac{${exprTex(e.term)}}{${fmtTex(e.d)}}`;
+}
+function termTex(t,first){
+ const inner=linearTex(t.lin.a,t.lin.b,t.lin.c),multi=nparts(t.lin)>1;
+ if(t.d===1&&t.k===1&&t.s===1){if(first)return inner;return inner.startsWith('-')?' - '+inner.slice(1):' + '+inner;}
+ let body;
+ if(t.d===1)body=(t.k===1?'':t.k)+(multi||t.k!==1?`\\left(${inner}\\right)`:inner);
+ else body=`\\frac{${t.k===1?inner:`${t.k}\\left(${inner}\\right)`}}{${t.d}}`;
+ return first?(t.s<0?'-':'')+body:(t.s<0?' - ':' + ')+body;
+}
+const sideTex=ts=>{const v=ts.filter(t=>nparts(t.lin));return v.map((t,i)=>termTex(t,i===0)).join('')||'0';};
+const rowTexPair=r=>[linearTex(r.a,r.b),fmtTex(r.c)];
+// Dibuixa un sistema: files [membre esquerre, membre dret] en TeX; si KaTeX no carrega, versió HTML.
+function systemBox(texRows,htmlRows,cls=''){
+ if(window.katex){
+  try{
+   const tex='\\left\\{\\begin{aligned}'+texRows.map(([l,r])=>`${l} &= ${r}`).join(texRows.some(([l,r])=>/\\frac/.test(l+r))?'\\\\[12pt]':'\\\\[6pt]')+'\\end{aligned}\\right.';
+   return `<span class="system tex ${cls}" role="img" aria-label="Sistema: ${htmlRows.map(h=>plainMath(h)).join('; ')}">${katex.renderToString(tex,{throwOnError:true,output:'html',strict:false})}</span>`;
+  }catch(e){console.warn(e);}
+ }
+ return `<span class="system ${cls}"><span class="system-brace" aria-hidden="true">{</span><span class="system-rows">${htmlRows.map(h=>`<span class="system-row">${h}</span>`).join('')}</span></span>`;
+}
+// Posa en cursiva les incògnites x i y de les expressions (com en LaTeX).
+function italicVars(root){
+ if(!root)return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||!/[xy]/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;if(!p.closest('.math')||p.closest('.katex')||p.closest('.words')||p.closest('i.v'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ const re=/(^|[^A-Za-zÀ-ÿ·’'])([xy])(?![A-Za-zÀ-ÿ’'])/g;
+ for(const n of nodes){
+  const s=n.nodeValue;if(!re.test(s)){re.lastIndex=0;continue;}re.lastIndex=0;
+  const frag=document.createDocumentFragment();let last=0,m;
+  while((m=re.exec(s))){const start=m.index+m[1].length;if(start>last)frag.append(s.slice(last,start));const i=document.createElement('i');i.className='v';i.textContent=m[2];frag.append(i);last=start+1;}
+  if(last<s.length)frag.append(s.slice(last));n.replaceWith(frag);
+ }
+}
+
 // =====================================================================
 // Sistemes pas a pas · 3r d’ESO
 // Motor de 3r: generació, passos guiats amb errors típics, pistes específiques
@@ -320,7 +426,8 @@ const CATS=[
  {id:'equal',name:'Igualació',group:'Mètode · 2',description:'Aïlla la mateixa lletra a les dues equacions i iguala.',sample:'x = … · x = …'},
  {id:'reduce',name:'Reducció',group:'Mètode · 3',description:'Multiplica, suma o resta per eliminar una lletra i acaba.',sample:'Coeficients oposats ⇒ suma'},
  {id:'prepare',name:'Prepara el sistema',group:'Opera primer',description:'Treu parèntesis i denominadors i ordena cada equació.',sample:'3(x − 2) + y/2 = 4'},
- {id:'prepsolve',name:'Prepara i resol',group:'Tot junt',description:'Prepara el sistema, escull el mètode i troba la solució.',sample:'2(x + 1) − y = 7'}
+ {id:'prepsolve',name:'Prepara i resol',group:'Tot junt',description:'Prepara el sistema, escull el mètode i troba la solució.',sample:'2(x + 1) − y = 7'},
+ {id:'paper',name:'Paper',group:'Lliure',description:'Resol-lo al teu aire: escriu sistemes o equacions equivalents i el joc els comprova.',sample:'⇔ · ⇔ · ⇔'}
 ];
 const GUIDED3=new Set(['sub','equal','reduce','prepare','prepsolve']);
 
@@ -568,7 +675,7 @@ function prepSummaryHint(e){
  ops.push('passa x i y a l’esquerra i els nombres a la dreta');
  return ops.join(', ');
 }
-const displayedSystem3=eqs=>`<span class="system prepared"><span class="system-brace" aria-hidden="true">{</span><span class="system-rows">${eqs.map(e=>`<span class="system-row">${eqHTML(e)}</span>`).join('')}</span></span>`;
+const displayedSystem3=eqs=>systemBox(eqs.map(e=>[sideTex(e.lhs),sideTex(e.rhs)]),eqs.map(eqHTML),'prepared');
 
 // =====================================================================
 // Fluxos guiats
@@ -861,7 +968,7 @@ try{mode=localStorage.getItem('sistemes3-mode')==='points'?'points':'practice';p
 const hasConnector=()=>typeof window.Puntuacions!=='undefined';
 const rec=id=>hasConnector()?Puntuacions.record(id):0;
 function save(points){if(!state||!hasConnector())return;try{Puntuacions.desa(state.id,points,state.partida);}catch(e){console.warn(e);}}
-function show(view){['loading','home','game','results'].forEach(id=>$(id).hidden=id!==view);if(view==='home')paintHome();window.scrollTo({top:0,behavior:'instant'});}
+function show(view){if(view!=='game'&&typeof kpClose==='function')kpClose();['loading','home','game','results'].forEach(id=>$(id).hidden=id!==view);if(view==='home')paintHome();window.scrollTo({top:0,behavior:'instant'});}
 function paintHome(){
  $('mode-practice').setAttribute('aria-pressed',String(mode==='practice'));$('mode-points').setAttribute('aria-pressed',String(mode==='points'));
  $('level-row').hidden=mode!=='practice';
@@ -872,7 +979,7 @@ function paintHome(){
 const curStage=()=>state.mode==='practice'?state.stageFixed:state.score>=100?2:state.score>=40?1:0;
 function start(id){
  const cat=CATS.find(c=>c.id===id);
- state={id,mode,stageFixed:practiceStage,score:0,lives:MAX_LIVES,shield:0,streak:0,best:0,right:0,firstTry:0,answered:0,systems:0,number:0,flow:null,q:null,locked:false,attempts:0,ended:false,completed:false,bonusStreak:0,partida:hasConnector()?Puntuacions.novaPartida():null,registered:false,recent:[],notice:''};
+ state={id,mode,stageFixed:practiceStage,score:0,lives:MAX_LIVES,shield:0,streak:0,best:0,right:0,firstTry:0,answered:0,systems:0,number:0,flow:null,q:null,locked:false,attempts:0,ended:false,completed:false,bonusStreak:0,partida:hasConnector()?Puntuacions.novaPartida():null,paper:null,registered:false,recent:[],notice:''};
  $('game-title').textContent=cat.name;$('category-label').textContent=(mode==='practice'?'Mode pràctica · ':'Mode punts · ')+`Categoria ${CATS.indexOf(cat)+1} de ${CATS.length}`;
  $('bonus-banner').hidden=true;closeBonusOffer();show('game');nextQuestion();
 }
@@ -884,13 +991,14 @@ function paintHud(){
  else{$('stat2').className='stat-value';$('stat2').textContent=STAGES[state.stageFixed];$('stat2').removeAttribute('aria-label');}
  $('stat3-label').textContent='Encerts seguits';$('stat3').textContent=state.streak;
  $('progress-row').hidden=!pts;
- if(pts){$('level-label').textContent=`Nivell ${STAGES[state.flow?state.flow.stage:curStage()].toLowerCase()}`;$('progress-fill').style.width=`${Math.min(state.score,100)}%`;$('category-progress').setAttribute('aria-valuenow',String(Math.min(state.score,100)));$('progress-text').textContent=state.completed?'🏆 Trofeu aconseguit':`${state.score} / 100 punts`;}
+ if(pts){$('level-label').textContent=`Nivell ${STAGES[state.paper?state.paper.stage:state.flow?state.flow.stage:curStage()].toLowerCase()}`;$('progress-fill').style.width=`${Math.min(state.score,100)}%`;$('category-progress').setAttribute('aria-valuenow',String(Math.min(state.score,100)));$('progress-text').textContent=state.completed?'🏆 Trofeu aconseguit':`${state.score} / 100 punts`;}
  $('game-record').textContent=pts?`Rècord d’aquesta categoria: ${num(rec(state.id))} punts`:'Al mode pràctica no perds vides ni sumes punts. Queda registrat que has practicat.';
 }
 function nextQuestion(){
  if(!state||state.ended||$('bonus-dialog').open)return;
  if(state.mode==='points'&&state.lives===0){end();return;}
  closeBonusOffer();
+ if(state.id==='paper'){state.systems++;startPaper();return;}
  if(state.flow&&state.flow.phase==='done')state.flow=null;
  let q;
  if(GUIDED3.has(state.id)){if(!state.flow){state.systems++;state.flow=createFlow3(state.id,curStage());}q=guidedQuestion3(state.flow);}
@@ -912,7 +1020,7 @@ function nextQuestion(){
   $('answers').className='answers'+(q.graphOptions?' graph-answers':'');
   $('answers').innerHTML=q.options.map((o,i)=>`<button class="answer" data-answer="${i}" aria-label="${q.graphOptions?`Opció ${i+1}: gràfica`:`Opció ${i+1}: ${plainMath(o.html)}`}"><span class="letter" aria-hidden="true">${i+1}</span><span class="option math${q.wordOptions?' words':''}">${o.html}</span></button>`).join('');
  }
- $('feedback').hidden=true;$('next').hidden=true;paintHud();$('prompt').focus({preventScroll:true});
+ $('feedback').hidden=true;$('next').hidden=true;paintHud();italicVars($('game'));$('prompt').focus({preventScroll:true});
 }
 function registerActivity(){if(!state.registered){state.registered=true;save(state.mode==='points'?state.score:0);}}
 function markButtons(chosenIndex,finalised){
@@ -921,7 +1029,7 @@ function markButtons(chosenIndex,finalised){
   b.disabled=true;if(o.correct){b.classList.add('correct');b.classList.remove('faded');b.querySelector('.letter').textContent='✓';}else if(i===chosenIndex||b.classList.contains('wrong')){b.classList.add('wrong');b.querySelector('.letter').textContent='✕';}else b.classList.add('faded');});
 }
 function answer(index){
- if(!state||state.locked||state.ended||$('bonus-dialog').open)return;
+ if(!state||state.id==='paper'||state.locked||state.ended||$('bonus-dialog').open)return;
  const q=state.q,chosen=q.options[index];if(!chosen||q.input&&state.mode==='practice')return;
  if(q.choice){
   state.locked=true;[...$('answers').children].forEach((b,i)=>{b.disabled=true;b.classList.add(i===index?'selected':'faded');});
@@ -972,10 +1080,10 @@ function grade(correct,why,index,typedText){
  if(state.bonusStreak>=BONUS_GOAL&&!(pts&&state.lives===0)){state.bonusStreak=0;offerBonus();}
 }
 function showFeedback(kind,title,body,keepOpen){
- $('feedback').className='feedback'+(kind?' '+kind:'');$('feedback').innerHTML=`<p class="feedback-title">${title}</p>${body}`;$('feedback').hidden=false;
+ $('feedback').className='feedback'+(kind?' '+kind:'');$('feedback').innerHTML=`<p class="feedback-title">${title}</p>${body}`;$('feedback').hidden=false;italicVars($('feedback'));
  if(keepOpen){$('next').hidden=true;return;}
  const inSystem=state.flow&&state.flow.phase!=='done';
- $('next').textContent=state.mode==='points'&&state.lives===0?'Veure la puntuació':inSystem?'Continua amb el pas següent':state.flow?'Següent sistema':'Següent pregunta';
+ $('next').textContent=state.mode==='points'&&state.lives===0?'Veure la puntuació':inSystem?'Continua amb el pas següent':state.flow||state.id==='paper'?'Següent sistema':'Següent pregunta';
  $('next').hidden=false;if(!bonusPending)$('next').focus({preventScroll:true});else $('play-bonus').focus({preventScroll:true});
 }
 function end(){
@@ -1016,6 +1124,7 @@ window.addEventListener('message',e=>{
 document.addEventListener('keydown',e=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('game').hidden||$('bonus-dialog').open||!state)return;
  if(e.target.tagName==='INPUT')return;
+ if(state.id==='paper'){if(e.key==='Enter'&&state.locked&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();nextQuestion();}return;}
  if(/^[1-4]$/.test(e.key)&&!(state.q&&state.q.input&&state.mode==='practice')){e.preventDefault();answer(Number(e.key)-1);}
  else if(e.key==='Enter'&&state.locked&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();nextQuestion();}
 });
@@ -1032,6 +1141,382 @@ if(hasConnector()){
 }else{
  $('connector-error').hidden=false;show('home');
 }
+
+// =====================================================================
+// PAPER · l’alumne escriu els passos i el joc comprova l’equivalència
+// =====================================================================
+const BOX='{\\color{#9aa7bb}\\square}';
+function tokenize(s){
+ const t=[];let i=0;s=String(s).replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/:/g,'/');
+ while(i<s.length){
+  const ch=s[i];
+  if(/\s/.test(ch)){i++;continue;}
+  if(/[0-9]/.test(ch)||((ch===','||ch==='.')&&/[0-9]/.test(s[i+1]||''))){let j=i;while(j<s.length&&/[0-9]/.test(s[j]))j++;if((s[j]===','||s[j]==='.')&&/[0-9]/.test(s[j+1]||'')){j++;while(j<s.length&&/[0-9]/.test(s[j]))j++;}t.push({k:'num',v:s.slice(i,j)});i=j;continue;}
+  if(ch===','||ch==='.')throw Error('Després de la coma hi ha d’anar un nombre.');
+  if(/[xyXY]/.test(ch)){t.push({k:'var',v:ch.toLowerCase()});i++;continue;}
+  if(ch==='□'){t.push({k:'box'});i++;continue;}
+  if('+-*/()='.includes(ch)){t.push({k:ch});i++;continue;}
+  throw Error(`No entenc el símbol «${ch}». Fes servir el teclat.`);
+ }
+ return t;
+}
+function numRat(v){v=v.replace(',','.');const [a,b='']=v.split('.');return R(Number((a||'0')+b),10**b.length);}
+// Llegeix una igualtat (o una expressió, si lenient). Retorna els membres amb la seva forma lineal i en TeX.
+function parseSides(src,lenient){
+ const toks=tokenize(src);let p=0;
+ const peek=()=>toks[p],next=()=>toks[p++];
+ const isConst=l=>zero(l.a)&&zero(l.b);
+ const mulL=(u,v)=>{if(isConst(u))return scaleL(v,u.c);if(isConst(v))return scaleL(u,v.c);if(lenient)return L();throw Error('Només pot haver-hi equacions de primer grau: no es poden multiplicar dues incògnites.');};
+ function factor(){
+  const t=next();
+  if(!t)throw Error('L’expressió està incompleta.');
+  if(t.k==='num')return {lin:L(0,0,numRat(t.v)),tex:t.v.replace(/[.,]/,'{,}')};
+  if(t.k==='var')return {lin:t.v==='x'?L(1):L(0,1),tex:t.v};
+  if(t.k==='box')return {lin:L(),tex:BOX};
+  if(t.k==='('){if(peek()&&peek().k===')')throw Error('Hi ha un parèntesi buit.');const e=expr();const c=next();if(!c||c.k!==')')throw Error('Falta tancar un parèntesi.');return {lin:e.lin,tex:`\\left(${e.tex}\\right)`,group:true,inner:e.tex};}
+  if(t.k==='-'||t.k==='+'){const f=factor();return {lin:t.k==='-'?scaleL(f.lin,R(-1)):f.lin,tex:(t.k==='-'?'-':'')+f.tex};}
+  if(t.k===')')throw Error('Sobra un parèntesi de tancament.');
+  if(t.k==='=')throw Error('Falta alguna cosa abans del signe =.');
+  throw Error('Hi ha un signe en un lloc on no toca.');
+ }
+ function term(){
+  const f=factor();let lin=f.lin,tex=f.tex,group=!!f.group,inner=f.inner;
+  while(peek()){
+   const t=peek();
+   if(t.k==='*'){next();const g=factor();lin=mulL(lin,g.lin);tex=`${tex}\\cdot ${g.tex}`;group=false;continue;}
+   if(t.k==='/'){next();const g=factor();
+    if(!lenient){if(!isConst(g.lin))throw Error('No es pot dividir per una incògnita.');if(zero(g.lin.c))throw Error('No es pot dividir per 0.');}
+    if(isConst(g.lin)&&!zero(g.lin.c))lin=scaleL(lin,div(1,g.lin.c));
+    tex=`\\frac{${group?inner:tex}}{${g.group?g.inner:g.tex}}`;group=false;continue;}
+   if(t.k==='var'||t.k==='('||t.k==='box'){const g=factor();lin=mulL(lin,g.lin);tex=`${tex}${g.tex}`;group=false;continue;}
+   if(t.k==='num')throw Error('Falta un signe entre dos nombres (o el nombre ha d’anar davant de la lletra: 2x).');
+   break;
+  }
+  return {lin,tex};
+ }
+ function expr(){
+  let sign=1;if(peek()&&(peek().k==='+'||peek().k==='-'))sign=next().k==='-'?-1:1;
+  let n=term(),lin=scaleL(n.lin,R(sign)),tex=(sign<0?'-':'')+n.tex;
+  while(peek()&&(peek().k==='+'||peek().k==='-')){
+   const s=next().k==='-'?-1:1;
+   if(!peek()||peek().k==='='||peek().k===')')throw Error(`Falta alguna cosa després del signe ${s<0?'−':'+'}.`);
+   n=term();lin=sumL([lin,scaleL(n.lin,R(s))]);tex+=(s<0?' - ':' + ')+n.tex;
+  }
+  return {lin,tex};
+ }
+ if(!toks.length)throw Error('Escriu una equació.');
+ const sides=[];
+ if(lenient&&toks[0].k==='=')toks.unshift({k:'box'});
+ sides.push(expr());
+ while(peek()&&peek().k==='='){next();if(!peek()){if(lenient){sides.push({lin:L(),tex:BOX});break;}throw Error('Falta el segon membre de l’equació.');}sides.push(expr());}
+ if(peek())throw Error(peek().k===')'?'Sobra un parèntesi de tancament.':'Hi ha alguna cosa que no s’entén.');
+ return sides;
+}
+function parseEquation(src){
+ const sides=parseSides(src,false);
+ if(sides.length===1)throw Error('Falta el signe =.');
+ if(sides.length>2)throw Error('Hi ha més d’un signe =.');
+ const [l,r]=sides;
+ return {row:row(sub(l.lin.a,r.lin.a),sub(l.lin.b,r.lin.b),sub(r.lin.c,l.lin.c)),tex:[l.tex,r.tex],text:String(src).trim()};
+}
+function parseNumber(src){
+ const sides=parseSides(src,false);
+ if(sides.length!==1)throw Error('Escriu només un nombre.');
+ const l=sides[0].lin;if(!zero(l.a)||!zero(l.b))throw Error('Escriu un nombre, sense x ni y.');
+ return l.c;
+}
+// Versió tolerant per a la vista prèvia mentre s’escriu.
+function lenientSides(src){
+ let s=String(src||'');
+ if(!s.trim())return [BOX];
+ s=s.replace(/\(\s*\)/g,'(□)');
+ if(/[+\-−*·/=(]\s*$/.test(s))s+='□';
+ const open=(s.match(/\(/g)||[]).length-(s.match(/\)/g)||[]).length;
+ if(open>0)s+=')'.repeat(open);
+ try{return parseSides(s,true).map(x=>x.tex);}catch(e){return ['\\text{'+s.replace(/[\\{}$&#^_%~]/g,'')+'}'];}
+}
+const texBlock=tex=>window.katex?katex.renderToString(tex,{throwOnError:false,strict:false}):tex;
+function previewEqTex(src){const s=lenientSides(src);return s.join(' = ');}
+function previewSystemTex(srcs){
+ return '\\left\\{\\begin{aligned}'+srcs.map(src=>{const s=lenientSides(src);return s.length>1?`${s[0]} &= ${s.slice(1).join(' = ')}`:`${s[0]} &`;}).join('\\\\[6pt]')+'\\end{aligned}\\right.';
+}
+
+// ---------- Text pla per omplir les caselles ----------
+function plainFmt(a){a=rat(a);return (a.n<0?'−':'')+(a.d===1?Math.abs(a.n):`${Math.abs(a.n)}/${a.d}`);}
+function plainLinear(a,b,c=0){const parts=[[rat(a),'x'],[rat(b),'y'],[rat(c),'']];let out='';for(const [v,lab] of parts){if(zero(v))continue;const minus=v.n<0,av=abs(v);let body;if(lab&&eq(av,1))body=lab;else if(lab&&av.d!==1)body=`${av.n}${lab}/${av.d}`;else body=plainFmt(av)+lab;out+=(out?(minus?' − ':' + '):(minus?'−':''))+body;}return out||'0';}
+const plainRow=r=>`${plainLinear(r.a,r.b)} = ${plainFmt(r.c)}`;
+function plainTerm(t,first){
+ const inner=plainLinear(t.lin.a,t.lin.b,t.lin.c),multi=nparts(t.lin)>1;let body;
+ if(t.d===1&&t.k===1&&t.s===1){if(first)return inner;return inner.startsWith('−')?' − '+inner.slice(1):' + '+inner;}
+ if(t.d===1)body=(t.k===1?'':t.k)+(multi||t.k!==1?`(${inner})`:inner);
+ else body=(t.k===1?(multi?`(${inner})`:inner):`${t.k}(${inner})`)+'/'+t.d;
+ return first?(t.s<0?'−':'')+body:(t.s<0?' − ':' + ')+body;
+}
+const plainSide=ts=>{const v=ts.filter(t=>nparts(t.lin));return v.map((t,i)=>plainTerm(t,i===0)).join('')||'0';};
+
+// ---------- Àlgebra de l’equivalència ----------
+const isZeroRow=r=>zero(r.a)&&zero(r.b)&&zero(r.c);
+const isContradiction=r=>zero(r.a)&&zero(r.b)&&!zero(r.c);
+function rankRows(rs){
+ const m=rs.map(r=>[rat(r.a),rat(r.b),rat(r.c)]);let rank=0;
+ for(let c=0;c<3&&rank<m.length;c++){
+  let piv=-1;for(let i=rank;i<m.length;i++)if(!zero(m[i][c])){piv=i;break;}
+  if(piv<0)continue;[m[rank],m[piv]]=[m[piv],m[rank]];
+  for(let i=0;i<m.length;i++)if(i!==rank&&!zero(m[i][c])){const f=div(m[i][c],m[rank][c]);for(let k=0;k<3;k++)m[i][k]=sub(m[i][k],mul(f,m[rank][k]));}
+  rank++;
+ }
+ return rank;
+}
+const inSpan=(e,rs)=>rankRows([...rs,e])===rankRows(rs);
+const sameEq=(e,r)=>!isZeroRow(e)&&!isZeroRow(r)&&rankRows([e,r])===1;
+const oneVar=r=>zero(r.a)!==zero(r.b);
+// Explica per què una equació no és equivalent (sense revelar la solució).
+function diagnoseEq(e,P){
+ const S=P.cur,refs=[...S.map((r,i)=>({r,d:`la ${ord(i)} equació del sistema`})),...P.since.map(r=>({r,d:'una equació que ja tens a la llibreta'}))];
+ if(inSpan(row(neg(e.a),e.b,e.c),S)&&!zero(e.a))return 'Revisa el signe del terme amb x: quan un terme canvia de membre, canvia de signe.';
+ if(inSpan(row(e.a,neg(e.b),e.c),S)&&!zero(e.b))return 'Revisa el signe del terme amb y: quan un terme canvia de membre, canvia de signe.';
+ if(inSpan(row(e.a,e.b,neg(e.c)),S)&&!zero(e.c))return 'Revisa el signe del terme independent: quan un nombre canvia de membre, canvia de signe.';
+ for(const {r,d} of refs){
+  if(zero(r.a)&&zero(r.b))continue;
+  const k=!zero(r.a)?div(e.a,r.a):div(e.b,r.b);
+  if(zero(k)||!eq(mul(k,r.a),e.a)||!eq(mul(k,r.b),e.b))continue;
+  if(!eq(k,1)&&eq(e.c,r.c))return `Sembla que has multiplicat ${d} per ${M_(fmt(k))}, però només el primer membre: el segon membre també s’ha de multiplicar.`;
+  return `Els termes amb x i y quadren amb ${d}, però el terme independent no. Revisa les operacions amb els nombres.`;
+ }
+ if(rankRows(S.map(r=>row(r.a,r.b,0)))===2)return 'Aquesta equació no és equivalent. Si has combinat les dues equacions, revisa que hagis fet la mateixa operació amb tots els termes, també amb els segons membres.';
+ return 'Els termes amb x i y no quadren amb les equacions del sistema. Revisa les operacions d’aquest pas.';
+}
+
+// ---------- Generació ----------
+function newPaper(stage){
+ let rows,eqs=null;
+ const cls=Math.random()<(stage===0?.16:.24);
+ if(stage===2&&!cls&&Math.random()<.5){const s=prepSystem(2);eqs=s.eqs;rows=s.eqs.map(eqRow);}
+ else if(stage===1&&!cls&&Math.random()<.3){const s=prepSystem(0);eqs=s.eqs;rows=s.eqs.map(eqRow);}
+ else{
+  rows=buildSystem3(stage===0?pick(['sub','equal','reduce']):'paper',stage,false).map(normalize);
+  if(cls){const k=R(pick([-3,-2,2,3])),r=rows[0];rows=[r,row(mul(k,r.a),mul(k,r.b),add(mul(k,r.c),Math.random()<.5?R(0):R(pick([1,2,-1,3]))))];if(Math.random()<.5)rows.reverse();}
+ }
+ const texRows=eqs?eqs.map(e=>[sideTex(e.lhs),sideTex(e.rhs)]):rows.map(rowTexPair);
+ const texts=eqs?eqs.map(e=>`${plainSide(e.lhs)} = ${plainSide(e.rhs)}`):rows.map(plainRow);
+ return {stage,cur:rows,since:[],eqs,kind:solve(rows.map(normalize)).kind,solution:solve(rows.map(normalize)),texts,
+  entries:[{kind:'start',tex:texRows,rows,html:eqs?eqs.map(eqHTML):rows.map(rowHTML)}],phase:'work',editor:null,failed:false,done:false};
+}
+
+// ---------- Pistes ----------
+function paperHint(P){
+ if(P.phase==='example'){const r=P.cur.find(r=>!zero(r.a)||!zero(r.b));return `Dona un valor qualsevol a x (per exemple, ${M_('x = 0')}) i calcula y amb ${M_(rowHTML(r))}.`;}
+ const all=[...P.cur,...P.since];
+ const contra=all.find(isContradiction);
+ if(contra)return `Has arribat a ${M_(`0 = ${fmt(contra.c)}`)}, que és impossible. Quina conclusió en treus? Fes servir els botons de conclusió.`;
+ if(all.some(isZeroRow))return 'Has arribat a 0 = 0, que sempre és cert. Si ha sortit en eliminar una incògnita combinant les dues equacions, quina conclusió en treus?';
+ const xs=all.find(r=>!zero(r.a)&&zero(r.b)),ys=all.find(r=>zero(r.a)&&!zero(r.b));
+ if((xs&&!ys)||(ys&&!xs)){
+  const r=xs||ys,v=xs?'x':'y',o=xs?'y':'x',coef=xs?r.a:r.b;
+  if(!eq(coef,1))return `A ${M_(rowHTML(r))} només queda la ${v}: divideix per ${M_(fmt(coef))} per aïllar-la (Equació equivalent).`;
+  const val=div(r.c,coef),tgt=P.cur.find(q=>!zero(q.a)&&!zero(q.b))||P.cur[0];
+  return `Ja saps que ${M_(`${v} = ${fmt(val)}`)}. Substitueix-ho a ${M_(rowHTML(tgt))} per trobar la ${o} (Equació equivalent).`;
+ }
+ if(P.eqs&&P.entries.length===1)return `Primer prepara el sistema amb un Sistema equivalent. Primera equació: ${prepSummaryHint(P.eqs[0])}. Segona: ${prepSummaryHint(P.eqs[1])}.`;
+ const last=P.entries[P.entries.length-1];
+ if(last.kind==='eq'&&!zero(last.row.a)&&!zero(last.row.b)&&/^\s*[xy]\s*=/.test(last.text||'')&&!sameEq(last.row,P.cur[0])===!sameEq(last.row,P.cur[1])&&/[xy]/.test((last.text||'').split('=')[1]||''))return 'Si has aïllat una lletra, ara substitueix l’expressió a l’<strong>altra</strong> equació del sistema: quedarà una equació amb una sola incògnita.';
+ const norm=P.cur.map(normalize);
+ if(rankRows(norm)<2)return 'Compara les dues equacions: una és múltiple de l’altra? Prova de restar-les o sumar-les després de multiplicar-ne una.';
+ const b=easiestIsolation(norm);
+ if(b.score===0)return `A la ${ord(b.source)} equació, ${M_(rowHTML(norm[b.source]))}, la ${LET(b.v)} té coeficient 1 o −1: aïlla-la (Equació equivalent) i després substitueix-la a l’altra.`;
+ const d=reductionData(norm);
+ return `Prova la reducció: multiplica la primera equació per ${fmt(R(d.m1))} i la segona per ${fmt(R(d.m2))} i suma-les. Escriu-ho com a Sistema equivalent: conserva la primera i canvia la segona pel resultat.`;
+}
+
+// ---------- Pantalla ----------
+function paperBookHTML(P){
+ const tag={start:'Sistema inicial',system:'Sistema equivalent',eq:'Equació equivalent',sol:'Solució'};
+ return `<div class="paper-book"><span class="guide-caption">La llibreta</span>${P.entries.map((en,i)=>{
+  const body=en.kind==='eq'?`<span class="paper-eq">${texBlock(`${en.tex[0]} = ${en.tex[1]}`)}</span>`:en.kind==='sol'?`<span class="paper-eq">${texBlock(en.tex)}</span>`:systemBox(en.tex,en.html);
+  return `${i?'<div class="paper-arrow" aria-hidden="true">⇔</div>':''}<div class="paper-entry ${en.kind}${i===P.entries.length-1?' last':''}"><span class="paper-tag">${tag[en.kind]}</span><div class="paper-math">${body}</div></div>`;
+ }).join('')}</div>`;
+}
+function paperToolsHTML(P){
+ if(P.done)return '';
+ const field=(id,label,val)=>`<div class="paper-field"><label for="${id}">${label}</label><input id="${id}" class="paper-input" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" value="${(val||'').replace(/"/g,'&quot;')}"></div>`;
+ let editor='';
+ if(P.phase==='example')editor=`<div class="paper-editor"><p class="paper-editor-title">Una solució del sistema</p>${field('pex','x =','')}${field('pey','y =','')}<div id="paper-preview" class="paper-preview"></div><div class="paper-editor-actions"><button id="paper-add" class="primary" type="button">Comprova</button></div></div>`;
+ else if(P.editor==='system')editor=`<div class="paper-editor"><p class="paper-editor-title">Nou sistema equivalent <small>Canvia una equació i conserva l’altra.</small></p>${field('pe1','Equació 1',P.draft?.[0]??P.texts[0])}${field('pe2','Equació 2',P.draft?.[1]??P.texts[1])}<div id="paper-preview" class="paper-preview"></div><div class="paper-editor-actions"><button id="paper-add" class="primary" type="button">Afegeix a la llibreta</button><button id="paper-cancel" class="secondary" type="button">Cancel·la</button></div></div>`;
+ else if(P.editor==='eq')editor=`<div class="paper-editor"><p class="paper-editor-title">Nova equació equivalent</p>${field('pe1','Equació',P.draft?.[0]??'')}<div id="paper-preview" class="paper-preview"></div><div class="paper-editor-actions"><button id="paper-add" class="primary" type="button">Afegeix a la llibreta</button><button id="paper-cancel" class="secondary" type="button">Cancel·la</button></div></div>`;
+ const actions=P.phase==='example'?'':`<div class="paper-actions" role="group" aria-label="Què vols afegir?"><button type="button" class="paper-btn" data-paper="system" aria-pressed="${P.editor==='system'}">＋ Sistema equivalent</button><button type="button" class="paper-btn" data-paper="eq" aria-pressed="${P.editor==='eq'}">＋ Equació equivalent</button><span class="paper-concl-label">Conclusió:</span><button type="button" class="paper-btn concl" data-paper="none">No té solució</button><button type="button" class="paper-btn concl" data-paper="infinite">Infinites solucions</button></div>`;
+ return actions+editor;
+}
+function renderPaper(focus=true){
+ const P=state.paper;
+ $('prompt').innerHTML=P.done?'Sistema acabat!':P.phase==='example'?'Té infinites solucions. Escriu-ne una qualsevol.':'Resol el sistema al paper. A cada pas, afegeix a la llibreta un sistema o una equació equivalent.';
+ $('chart').hidden=true;$('expression').hidden=false;$('expression').className='expression';$('expression').innerHTML=paperBookHTML(P);
+ const h=state.mode==='practice'&&!P.done?paperHint(P):'';$('hint').hidden=!h;$('hint').innerHTML=h?`<span class="hint-title">💡 Pista</span>${h}`:'';
+ $('answers').className='paper-tools';$('answers').innerHTML=paperToolsHTML(P);
+ italicVars($('game'));
+ if(P.editor||P.phase==='example'){paperPreview();const f=$('answers').querySelector('.paper-input');if(f&&focus){f.focus({preventScroll:true});const n=f.value.length;f.setSelectionRange(n,n);kpOpen(f);}}
+ else kpClose();
+ const last=$('expression').querySelector('.paper-entry.last');if(last&&P.entries.length>1)last.scrollIntoView({block:'nearest'});
+}
+function paperPreview(){
+ const P=state.paper,box=$('paper-preview');if(!box)return;
+ let tex;
+ if(P.phase==='example')tex=`x = ${lenientSides($('pex').value)[0]},\\quad y = ${lenientSides($('pey').value)[0]}`;
+ else if(P.editor==='system')tex=previewSystemTex([$('pe1').value,$('pe2').value]);
+ else tex=previewEqTex($('pe1').value);
+ box.innerHTML=texBlock(tex);
+}
+function startPaper(){
+ state.paper=newPaper(curStage());state.q=null;state.locked=false;
+ const pts=state.mode==='points';
+ $('question-number').textContent=`Sistema ${state.systems} · Paper`+(pts?' · +20 punts en acabar':'');
+ $('question-category').textContent=STAGES[state.paper.stage];
+ $('feedback').hidden=true;$('next').hidden=true;
+ paintHud();renderPaper(false);$('prompt').focus({preventScroll:true});
+}
+function paperFail(msg,penalise=true){
+ const P=state.paper,pts=state.mode==='points';
+ if(penalise){state.answered++;state.streak=0;state.bonusStreak=0;P.failed=true;registerActivity();}
+ let title='No és equivalent. Revisa-ho i torna-ho a provar.';
+ if(!penalise)title='Revisa-ho abans d’afegir-ho';
+ else if(pts){if(state.shield>0){state.shield--;title='No és equivalent, però l’escut 🛡 t’ha protegit: no perds cap vida.';}else{state.lives--;title=state.lives===0?'No és equivalent. S’han acabat les vides.':`No és equivalent. Et ${state.lives===1?'queda 1 vida':`queden ${state.lives} vides`}.`;}}
+ paintHud();
+ if(pts&&state.lives===0){state.locked=true;P.done=true;kpClose();renderPaper(false);showFeedback('bad',title,`<p>${msg}</p>${paperSolutionText(P)}`);return;}
+ showFeedback(penalise?'bad':'neutral',title,`<p>${msg}</p>`,true);
+}
+function paperAccept(msg){
+ const P=state.paper;registerActivity();
+ state.answered++;state.right++;state.streak++;state.best=Math.max(state.best,state.streak);
+ if(!P.failed){state.firstTry++;state.bonusStreak++;}else state.bonusStreak=0;
+ P.failed=false;P.editor=null;P.draft=null;
+ paintHud();renderPaper(false);
+ if(paperFinished(P))return;
+ showFeedback('','✓ Equivalent',`<p>${msg}</p>`,true);
+ if(state.bonusStreak>=BONUS_GOAL){state.bonusStreak=0;offerBonus();}
+}
+function paperSolutionText(P){
+ if(P.kind==='unique')return `<p class="system-done">La solució és <strong class="math">x = ${fmt(P.solution.x)}, y = ${fmt(P.solution.y)}</strong>.</p>`;
+ return P.kind==='none'?'<p class="system-done">El sistema no té solució: les rectes són paral·leles.</p>':'<p class="system-done">El sistema té infinites solucions: les dues equacions representen la mateixa recta.</p>';
+}
+function paperComplete(title,body){
+ const P=state.paper,pts=state.mode==='points';
+ P.done=true;state.locked=true;kpClose();
+ if(pts){state.score+=20;save(state.score);if(state.score>=100&&!state.completed){state.completed=true;body+='<p><strong>🏆 Categoria completada!</strong> El sistema següent serà de nivell difícil.</p>';}}
+ paintHud();renderPaper(false);
+ showFeedback('',title+(pts?' +20 punts':''),body);
+ if(state.bonusStreak>=BONUS_GOAL){state.bonusStreak=0;offerBonus();}
+}
+// Acaba sola quan ja es coneixen x i y.
+function paperFinished(P){
+ if(P.kind!=='unique')return false;
+ const all=[...P.cur,...P.since],xs=all.find(r=>!zero(r.a)&&zero(r.b)),ys=all.find(r=>zero(r.a)&&!zero(r.b));
+ if(!xs||!ys)return false;
+ P.entries.push({kind:'sol',tex:`x = ${fmtTex(P.solution.x)},\\quad y = ${fmtTex(P.solution.y)}`});
+ paperComplete('🎉 Sistema resolt!',`<p>Has trobat les dues incògnites amb ${P.entries.length-2} ${P.entries.length-2===1?'pas':'passos'}.</p>${paperSolutionText(P)}`);
+ return true;
+}
+function paperSubmit(){
+ const P=state.paper;if(!P||P.done)return;
+ if(P.phase==='example'){
+  let x,y;try{x=parseNumber($('pex').value);y=parseNumber($('pey').value);}catch(e){paperFail(e.message,false);return;}
+  const r=P.cur.find(q=>!zero(q.a)||!zero(q.b));
+  if(P.cur.every(q=>eq(rowValue(q,{x,y}),q.c))){P.entries.push({kind:'sol',tex:`x = ${fmtTex(x)},\\quad y = ${fmtTex(y)}`});registerActivity();state.answered++;state.right++;if(!P.failed){state.firstTry++;state.bonusStreak++;}paperComplete('🎉 Molt bé!',`<p>${M_(`x = ${fmt(x)}, y = ${fmt(y)}`)} compleix les dues equacions. N’hi ha infinites més: totes les parelles de la recta ${M_(rowHTML(normalize(r)))}.</p>`);}
+  else paperFail(`Amb ${M_(`x = ${fmt(x)}`)} i ${M_(`y = ${fmt(y)}`)}, l’equació ${M_(rowHTML(normalize(r)))} no es compleix: el primer membre val ${M_(fmt(rowValue(r,{x,y})))}, i no ${M_(fmt(r.c))}.`);
+  return;
+ }
+ if(P.editor==='eq'){
+  const src=$('pe1').value;P.draft=[src];let e;
+  try{e=parseEquation(src);}catch(err){paperFail(err.message,false);return;}
+  if(!inSpan(e.row,P.cur)){paperFail(diagnoseEq(e.row,P));return;}
+  if([...P.cur,...P.since].some(r=>sameEq(e.row,r))&&P.entries.some(en=>en.kind==='eq'&&en.text===e.text)){paperFail('Aquesta equació ja és a la llibreta. Fes un pas nou.',false);return;}
+  P.entries.push({kind:'eq',tex:e.tex,row:e.row,text:e.text});P.since.push(e.row);
+  paperAccept(isContradiction(e.row)?'Has arribat a una igualtat impossible. Ja pots treure’n una conclusió.':isZeroRow(e.row)?'Has arribat a 0 = 0. Pensa què vol dir.':'L’equació és equivalent i s’ha afegit a la llibreta.');
+  return;
+ }
+ if(P.editor==='system'){
+  const srcs=[$('pe1').value,$('pe2').value];P.draft=srcs;const es=[];
+  for(let i=0;i<2;i++){try{es.push(parseEquation(srcs[i]));}catch(err){paperFail(`Equació ${i+1}: ${lc(err.message)}`,false);return;}}
+  const rows=es.map(x=>x.row);
+  for(let i=0;i<2;i++)if(!inSpan(rows[i],P.cur)){paperFail(`Equació ${i+1}: ${lc(diagnoseEq(rows[i],P))}`);return;}
+  if(rankRows(rows)<rankRows(P.cur)){paperFail('Amb aquest sistema perds informació: les dues equacions diuen el mateix. Conserva una equació del sistema anterior i canvia només l’altra.');return;}
+  if(es.every((x,i)=>x.text===String(P.texts[i]).trim())){paperFail('És el mateix sistema que ja tens. Canvia alguna equació.',false);return;}
+  const refs=[...P.cur,...P.since];
+  if(!rows.some(e=>refs.some(r=>sameEq(e,r)))&&!rows.some(isContradiction)&&!rows.some(isZeroRow)){paperFail('Fes un pas cada vegada: una de les dues equacions ha de ser la mateixa que tenies (o una de les que ja has escrit a la llibreta, encara que la reescriguis).',false);return;}
+  P.cur=rows;P.since=[];P.texts=es.map(x=>x.text);
+  P.entries.push({kind:'system',tex:es.map(x=>x.tex),rows,html:rows.map(rowHTML)});
+  const contra=rows.some(isContradiction);
+  paperAccept(contra?'Has arribat a una igualtat impossible. Ja pots treure’n una conclusió.':rows.some(isZeroRow)?'Has arribat a 0 = 0. Pensa què vol dir.':'El sistema és equivalent i s’ha afegit a la llibreta.');
+ }
+}
+function paperConclude(kind){
+ const P=state.paper;if(!P||P.done)return;
+ const rowsAll=P.entries.flatMap(en=>en.kind==='eq'?[en.row]:en.rows||[]);
+ if(kind==='none'){
+  if(!rowsAll.some(isContradiction)){paperFail('Abans de concloure-ho, demostra-ho a la llibreta: combina les equacions fins a arribar a una igualtat impossible, com 0 = 5.',false);return;}
+  registerActivity();state.answered++;state.right++;
+  paperComplete('✅ Correcte: no té solució.','<p>Has arribat a una igualtat impossible: cap parella (x, y) compleix les dues equacions alhora. Les rectes són paral·leles.</p>');return;
+ }
+ const evidence=rowsAll.some(isZeroRow)||P.entries.some(en=>(en.kind==='system'||en.kind==='start')&&rankRows(en.rows)===1);
+ if(!evidence){paperFail('Abans de concloure-ho, demostra-ho a la llibreta: arriba a 0 = 0, o mostra que una equació és múltiple de l’altra.',false);return;}
+ if(P.kind!=='infinite'){paperFail('Aquest sistema no té infinites solucions. 0 = 0 sempre és cert: surt, per exemple, si restes una equació d’ella mateixa, però això no aporta res. Combina les dues equacions.');return;}
+ registerActivity();state.answered++;state.right++;if(!P.failed){state.firstTry++;state.bonusStreak++;}
+ P.failed=false;P.phase='example';P.editor=null;
+ showFeedback('','✅ Correcte: té infinites solucions.','<p>Les dues equacions representen la mateixa recta. Per acabar, escriu-ne una solució qualsevol.</p>',true);
+ renderPaper();
+}
+
+// ---------- Teclat flotant ----------
+var kpTarget=null;
+function kpOpen(field){kpTarget=field;$('keypad').hidden=false;document.body.classList.add('keypad-open');$('kp-switch').hidden=!$('pe2')&&!$('pey');kpUpdate();
+ requestAnimationFrame(()=>{const fb=field.getBoundingClientRect(),kb=$('keypad').getBoundingClientRect();if(kb.left<fb.right&&fb.bottom>kb.top-10)window.scrollBy({top:fb.bottom-kb.top+24,behavior:'smooth'});});}
+function kpClose(){$('keypad').hidden=true;document.body.classList.remove('keypad-open');kpTarget=null;}
+function kpUpdate(){
+ if(!kpTarget)return;
+ const raw=kpTarget.value,cur=document.createElement('b');
+ $('keypad-caret').replaceChildren(raw.slice(0,kpTarget.selectionEnd),cur,raw.slice(kpTarget.selectionEnd));
+ $('keypad-field').textContent=kpTarget.labels?.[0]?.textContent||'';
+ $('keypad-display').innerHTML=texBlock(kpTarget.id==='pex'||kpTarget.id==='pey'?lenientSides(raw)[0]:previewEqTex(raw));
+ paperPreview();
+}
+function kpInsert(field,text,back=0){
+ const {selectionStart:s,selectionEnd:e}=field;field.setRangeText(text,s,e,'end');
+ if(back)field.setSelectionRange(field.selectionEnd-back,field.selectionEnd-back);
+}
+function kpKey(key){
+ const f=kpTarget;if(!f)return;
+ const {selectionStart:s,selectionEnd:e,value:v}=f;
+ if(key==='enter'){paperSubmit();return;}
+ if(key==='left')f.setSelectionRange(Math.max(0,s===e?s-1:s),Math.max(0,s===e?s-1:s));
+ else if(key==='right')f.setSelectionRange(Math.min(v.length,s===e?e+1:e),Math.min(v.length,s===e?e+1:e));
+ else if(key==='delete'){if(s===e&&s>0&&v[s-1]==='('&&v[s]===')')f.setRangeText('',s-1,s+1,'end');else f.setRangeText('',s===e?Math.max(0,s-1):s,e,'end');}
+ else if(key==='clear')f.value='';
+ else if(key==='switch'){const ids=$('pex')?['pex','pey']:['pe1','pe2'];const o=$(ids[f.id===ids[0]?1:0]);if(o){o.focus();o.setSelectionRange(o.value.length,o.value.length);kpTarget=o;}}
+ else if(key==='(')kpInsert(f,'()',1);
+ else if(key===')'){if(v[e]===')')f.setSelectionRange(e+1,e+1);else kpInsert(f,')');}
+ else if(key==='frac')kpInsert(f,'()/()',4);
+ else kpInsert(f,key);
+ kpUpdate();
+}
+
+// ---------- Esdeveniments del bloc Paper ----------
+$('answers').addEventListener('click',e=>{
+ const b=e.target.closest('[data-paper]');
+ if(b&&state?.paper&&!state.paper.done){
+  const P=state.paper,k=b.dataset.paper;
+  if(k==='system'||k==='eq'){P.editor=P.editor===k?null:k;P.draft=null;$('feedback').hidden=true;renderPaper();}
+  else paperConclude(k);
+  return;
+ }
+ if(e.target.closest('#paper-add'))paperSubmit();
+ if(e.target.closest('#paper-cancel')&&state?.paper){state.paper.editor=null;state.paper.draft=null;$('feedback').hidden=true;renderPaper();}
+});
+$('answers').addEventListener('focusin',e=>{if(e.target.classList?.contains('paper-input'))kpOpen(e.target);});
+$('answers').addEventListener('input',e=>{if(e.target.classList?.contains('paper-input')){kpTarget=e.target;kpUpdate();}});
+['keyup','click','select'].forEach(ev=>$('answers').addEventListener(ev,e=>{if(e.target.classList?.contains('paper-input')&&kpTarget===e.target)kpUpdate();}));
+$('answers').addEventListener('keydown',e=>{if(e.target.classList?.contains('paper-input')&&e.key==='Enter'){e.preventDefault();e.stopPropagation();paperSubmit();}},true);
+$('keypad').addEventListener('pointerdown',e=>{if(e.target.closest('[data-key]'))e.preventDefault();});
+$('keypad').addEventListener('click',e=>{const k=e.target.closest('[data-key]')?.dataset.key;if(k)kpKey(k);});
+$('keypad-close').addEventListener('click',kpClose);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&kpTarget)kpClose();});
 
 </script>
 </body>
