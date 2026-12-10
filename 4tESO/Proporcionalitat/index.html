@@ -1,0 +1,1878 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proporcionalitat · 4t ESO</title>
+<style>
+:root{--bg:#101d35;--panel:#fff;--border:#dbe2ec;--ink:#142039;--muted:#52617a;--accent:#2055cb;--cyan:#65e3e0;--gold:#986014;--bad:#a52a3a;--good:#167743;--soft:#f7f9fd;--blau-clar:#edf3ff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:9px 15px;min-height:44px}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{cursor:default;opacity:.6}
+button.primary{background:var(--accent);border-color:var(--accent);color:white;font-weight:700}
+:focus-visible{outline:3px solid #e3a748;outline-offset:2px}
+[hidden]{display:none!important}
+main{max-width:1100px;margin:auto;padding:clamp(14px,3vw,32px)}
+body.amb-teclat main{padding-bottom:min(420px,72dvh)}
+.top{color:white;display:flex;align-items:center;gap:16px;margin:0 0 22px}
+.top h1{font-size:clamp(1.85rem,5vw,2.9rem);letter-spacing:-.035em;margin:2px 0;line-height:1.1}
+.eyebrow{color:var(--cyan);letter-spacing:.09em;margin:0;font-weight:700;font-size:.8rem}
+.top .muted{color:#c5d4ed;margin:4px 0 0}
+.mark{display:grid;place-items:center;background:var(--cyan);color:var(--bg);width:48px;height:48px;flex:none;border-radius:14px;transform:rotate(-5deg);font-size:22px;font-weight:850}
+.profile-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.nota{background:#203350;color:white;border:1px solid #3b5274;border-radius:14px;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nota strong{font-size:1.6rem;color:var(--cyan)}
+.nota small{color:#c5d4ed;max-width:56ch;line-height:1.35}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:12px}
+.tile{text-align:left;display:grid;gap:4px;background:white;border:2px solid transparent;border-radius:14px;padding:16px;box-shadow:0 3px 0 #ffffff20;transition:transform .15s}
+.tile:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 4px 0 #65e3e080;background:var(--blau-clar)}
+.tile strong{font-size:1.1rem}
+.tile small{color:var(--muted)}
+.tile small:last-of-type{color:var(--accent);font-weight:700}
+.tile.repte{background:var(--blau-clar);border-color:#dbe7ff}
+.tile.done{border-color:#9be3c1;background:#effbf5}
+.tile .ico{font-size:24px}
+progress{display:block;width:100%;height:10px;accent-color:var(--accent);margin:4px 0 0}
+.guia{margin:22px 0 0;color:#c5d4ed;font-size:.92rem}
+.guia summary{cursor:pointer;color:white;font-weight:700}
+.guia ol{margin:10px 0 0;padding-left:22px}.guia li{margin:4px 0}
+.game-hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.game-hud>div{background:#203350;color:white;border:1px solid #3b5274;border-radius:14px;padding:10px 14px}
+.game-hud small{display:block;color:#c5d4ed}
+.game-hud strong{font-size:clamp(1rem,3vw,1.45rem)}
+#hud-vides{color:#ff9ca7;letter-spacing:3px}
+.panel{background:white;border-radius:22px;padding:clamp(14px,3vw,28px);box-shadow:0 6px 0 #ffffff16}
+.bar{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#comptador{margin-left:auto;color:var(--accent);background:#e9effb;border-radius:18px;padding:4px 12px;font-weight:700}
+.passos{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:0;list-style:none}
+.passos li{font-size:13px;padding:3px 10px;border-radius:20px;background:var(--soft);color:var(--muted);border:1px solid var(--border)}
+.passos li.actiu{background:var(--accent);color:white;border-color:var(--accent)}
+.passos li.fet{color:var(--good);border-color:#9be3c1;background:#effbf5}
+.enunciat{font-size:clamp(1.05rem,2.6vw,1.25rem);line-height:1.55;margin:0 0 16px;padding:14px 18px;background:var(--blau-clar);border-radius:14px;border-left:5px solid var(--accent)}
+.bloc{border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:var(--soft)}
+.bloc h3{margin:0 0 8px;font-size:1rem;color:var(--accent)}
+.bloc .ajuda{color:var(--muted);font-size:.92rem;margin:-2px 0 10px}
+.opcions{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.opcio{min-height:58px;font-weight:700;background:white;border-width:2px}
+.etiqueta{display:inline-block;padding:3px 12px;border-radius:20px;font-weight:700;font-size:.92rem;background:white;border:1px solid var(--border)}
+.etiqueta.ok{color:var(--good);border-color:#9be3c1}
+.etiqueta.ko{color:var(--bad);border-color:#f0b7bf}
+.missatge{margin:10px 0 0;padding:10px 14px;border-radius:12px;font-size:.95rem}
+.missatge.ok{background:#effbf5;color:#14532d;border:1px solid #9be3c1}
+.missatge.ko{background:#fdecee;color:#7a1d2b;border:1px solid #f0b7bf}
+.missatge.info{background:#fff4db;color:#60410a;border:1px solid #ead49d}
+.pool{display:flex;gap:8px;flex-wrap:wrap;min-height:48px;padding:8px;border:2px dashed #b8c9ef;border-radius:14px;margin-bottom:12px;background:white}
+.pool:empty::before{content:"Tots els noms col·locats";color:var(--muted);font-size:.9rem;align-self:center;padding-left:6px}
+.xip{display:inline-flex;align-items:center;padding:8px 14px;border-radius:12px;background:var(--accent);color:white;font-weight:700;font-size:.95rem;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border:2px solid transparent}
+.xip.sel{border-color:#e3a748;box-shadow:0 0 0 3px #e3a74855}
+.fantasma{position:fixed;z-index:100;pointer-events:none;opacity:.92;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 10px 30px #0006}
+.taula-wrap{overflow-x:auto;padding-bottom:4px}
+table.taula{border-collapse:separate;border-spacing:6px;margin:0 auto}
+table.taula th.fila{font-size:13px;text-align:right;color:var(--muted);font-weight:600;padding-right:6px;line-height:1.25;white-space:nowrap}
+table.taula th.fila b{color:var(--ink);font-size:14px}
+.slot-h{min-width:130px;height:52px;border:2px dashed #b8c9ef;border-radius:12px;text-align:center;vertical-align:middle;color:var(--muted);font-size:13px;font-weight:500;padding:4px;background:white}
+.slot-h.ple{border-style:solid;border-color:transparent;padding:0;background:transparent}
+.slot-h.ple .xip{width:100%;justify-content:center;min-height:48px;font-size:14px;padding:6px 8px;line-height:1.2;text-align:center}
+.cel{width:100%;min-width:130px;height:54px;border-radius:12px;border:2px solid #b7c3d6;background:white;color:var(--ink);font-size:22px;font-weight:700;padding:0}
+.cel.actiu{border-color:#e3a748;box-shadow:0 0 0 3px #e3a74866}
+.cel.err{border-color:var(--bad);background:#fdecee}
+.cel.bo{border-color:#4caf7d}
+.taula.triable .col-p{cursor:pointer}
+.taula.triable .col-p:hover .cel{border-color:var(--accent)}
+.taula .col-p.usada .cel{background:#e7efff}
+.equacio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;min-height:120px;padding:14px;border:2px dashed #b8c9ef;border-radius:16px;background:white}
+.equacio .costat{display:flex;align-items:center;gap:8px;min-height:96px;min-width:110px;justify-content:center;border-radius:12px;padding:4px 8px;flex-wrap:wrap}
+.equacio .costat.buit{border:2px dashed #cfd8e6;color:var(--muted);font-size:13px;padding:8px 12px;text-align:center}
+.equacio .igual{font-size:34px;font-weight:700;color:var(--accent)}
+.equacio .per{font-size:26px;color:var(--muted)}
+.fr{position:relative;display:inline-grid;justify-items:center;background:var(--blau-clar);color:var(--ink);border-radius:12px;padding:20px 14px 8px;min-width:76px;font-size:22px;font-weight:700;border:2px solid #cddbf7;cursor:pointer;user-select:none}
+.fr .d{border-bottom:3px solid var(--ink);padding:0 6px 2px;width:100%;text-align:center}
+.fr .n{padding-top:2px}
+.fr .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;padding:1px 9px;border-radius:10px;color:white;background:var(--accent)}
+.fr .tag.i{background:#b4471f}
+.fr .treu{position:absolute;top:-10px;right:-10px;width:24px;height:24px;min-height:0;border-radius:50%;border:0;background:#52617a;color:white;font-size:14px;line-height:24px;padding:0}
+.fr.err{border-color:var(--bad);background:#fdecee}
+.fr.fixa{cursor:default}
+.fr.x .d{color:var(--accent)}
+.resposta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:22px;font-weight:700}
+.resposta .cel{width:180px;min-width:0}
+.resposta .unitat{color:var(--muted);font-size:18px}
+.pregunta-final{margin:0 0 10px;font-weight:600}
+.solucio{font-size:.95rem;color:var(--muted);margin-top:10px}
+.eq-mini{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:700;flex-wrap:wrap}
+.mini{display:inline-grid;justify-items:center;line-height:1.1;font-size:15px}
+.mini span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.seguent{display:flex;justify-content:flex-end;gap:10px;margin-top:12px;flex-wrap:wrap}
+#teclat{position:fixed;z-index:30;right:max(12px,calc((100vw - 1100px)/2));bottom:max(12px,env(safe-area-inset-bottom));width:min(350px,calc(100vw - 24px));background:white;border:1px solid var(--border);border-radius:18px;box-shadow:0 12px 40px #0006;padding:12px}
+#teclat .graella{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#teclat .graella button{height:54px;font-size:22px;font-weight:700;padding:0}
+#teclat .graella button:active{background:#dfe9ff}
+#teclat .ok{background:var(--accent);border-color:var(--accent);color:white;grid-row:span 2;height:auto!important}
+#teclat .x{color:var(--accent);font-style:italic}
+#teclat .info{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted);margin:0 0 8px;gap:8px}
+#teclat .info button{min-height:0;font-size:.85rem;padding:4px 10px}
+.nivells{display:inline-flex;background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:3px;gap:3px}
+.nivells button{min-height:36px;padding:4px 12px;border:0;background:transparent;border-radius:11px;font-weight:600;font-size:.9rem;position:relative}
+.nivells button[aria-pressed="true"]{background:var(--accent);color:white}
+.nivells button.pendent{outline:2px dashed #e3a748;outline-offset:-2px}
+.nivells-menu{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 2px}
+.nivells-menu .nivells{background:#203350;border-color:#3b5274}
+.nivells-menu .nivells button{color:white}
+.nivells-menu small{color:#c5d4ed}
+.rendir{display:flex;justify-content:flex-end;margin:-8px 0 12px}
+.rendir button{min-height:36px;font-size:.88rem;padding:5px 12px;color:var(--muted);background:white}
+.rendir button:hover{color:var(--bad);border-color:var(--bad)}
+ol.expl{list-style:none;counter-reset:pas;padding:0;margin:12px 0 0}
+ol.expl>li{counter-increment:pas;position:relative;padding:2px 0 10px 44px;line-height:1.45}
+ol.expl>li::before{content:counter(pas);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent);color:white;font-weight:700;display:grid;place-items:center}
+ol.expl ul{margin:4px 0 0;padding-left:18px}
+table.mini-taula{border-collapse:collapse;margin:8px 0;font-size:1rem}
+table.mini-taula td,table.mini-taula th{border:1px solid #b7c3d6;padding:4px 12px;text-align:center;background:white}
+table.mini-taula th{background:var(--blau-clar);font-size:.85rem}
+table.mini-taula td.lab{border:0;background:transparent;color:var(--muted);font-size:.8rem;text-align:right}
+table.mini-taula td.x{color:var(--bad);font-weight:700}
+.b-d{color:var(--good);font-weight:700}.b-i{color:#b4471f;font-weight:700}
+.fitxa{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:46px;padding:4px 12px;border-radius:12px;background:var(--accent);color:white;font-weight:700;font-size:1.15rem;cursor:pointer;user-select:none}
+.fitxa .mini{font-size:1rem}
+.fitxa.total{background:#203350}
+.fitxa.sel{outline:3px solid #e3a748}
+.fitxa.fixa{cursor:default}
+.equacio.rep{min-height:80px}
+.equacio.rep .costat.buit{min-height:46px;display:inline-flex;align-items:center}
+.opcio-mal{border-color:var(--bad)!important;color:var(--bad);text-decoration:line-through;opacity:.7}
+.opcio-bona{border-color:#4caf7d!important;color:var(--good);opacity:1!important}
+table.taula.prop td.dada{min-width:70px;height:54px;text-align:center;font-size:20px;font-weight:700;background:#e3e9f3;border:2px solid transparent;border-radius:12px;color:#3a4a66}
+table.taula.prop td.dada.nova{color:var(--good);border-color:#9be3c1}
+table.taula.prop .cel{min-width:70px}
+table.mini-taula.parts .cel{width:110px;min-width:0;height:44px;font-size:18px}
+details.resolucio{margin-top:10px}details.resolucio summary{cursor:pointer;color:var(--accent);font-weight:700}
+.final{text-align:center}
+.final .gran{font-size:64px;font-weight:800;color:var(--accent);line-height:1}
+.final p{color:var(--muted)}
+.final .botons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+#carregant{color:#c5d4ed;padding:40px 0}
+@keyframes sacseja{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.sacseja{animation:sacseja .4s}
+@media (max-width:560px){
+  table.taula.prop td.dada,table.taula.prop .cel{min-width:0;font-size:16px}
+  table.taula.prop th.fila{width:70px;white-space:normal}
+  .game-hud{gap:6px}.game-hud>div{padding:8px 10px}
+  .enunciat{padding:12px 14px}
+  table.taula{width:100%;table-layout:fixed;border-spacing:4px}
+  table.taula th.fila{width:46px;font-size:12px;padding-right:2px}
+  table.taula th.fila .sub{display:none}
+  .slot-h,.cel{min-width:0}
+  .slot-h{height:58px;font-size:11px}
+  .slot-h.ple .xip{font-size:12px;padding:4px;min-height:54px;word-break:break-word;hyphens:auto}
+  .cel{font-size:19px;height:50px}
+  .resposta .cel{width:150px}
+  .fr{font-size:19px;min-width:62px;padding:18px 10px 6px}
+  #teclat{left:0;right:0;bottom:0;width:auto;border-radius:18px 18px 0 0;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.sacseja{animation:none}.tile{transition:none}}
+</style>
+<script src="https://pepmvila.github.io/jocs-comu/puntuacions.js"></script>
+</head>
+<body>
+<main>
+<header class="top"><div class="mark" aria-hidden="true">∝</div><div><p class="eyebrow">LABORATORI DE MATEMÀTIQUES · 4t ESO</p><h1>Proporcionalitat</h1><p class="muted">Arriba a 100 punts a cada bloc per dominar-lo. Després, posa’t a prova amb el repte final.</p></div></header>
+
+<p id="carregant">Carregant el joc…</p>
+
+<section id="home" hidden aria-label="Tria un bloc">
+  <div class="profile-bar"><div id="pt-jugador"></div><div class="nota" id="nota"></div></div>
+  <div class="nivells-menu"><div class="nivells" id="nivells-menu"></div><small id="nivell-desc"></small></div>
+  <div class="grid" id="menu"></div>
+  <details class="guia">
+    <summary>Com es juga?</summary>
+    <ol>
+      <li><b>Tipus.</b> Decideix si el problema és proporcional i, si ho és, si és directa, inversa o composta.</li>
+      <li><b>Taula.</b> Col·loca els noms de les columnes i escriu-hi els nombres. A la fila de dalt va la situació on falta la dada (la <i>x</i>); a la de baix, la que coneixes sencera.</li>
+      <li><b>Equació.</b> Toca les columnes per convertir-les en fraccions. Si hi tornes a tocar, la fracció es gira: <b>D</b> directa, <b>I</b> inversa.</li>
+      <li><b>Taules i repartiments.</b> Als blocs de taules decideixes si és directa o inversa, calcules la constant, tries la fórmula i completes la taula. Als repartiments construeixes l’equació, calcules la x i el que li toca a cadascú.</li>
+      <li><b>Resultat.</b> Calcula la <i>x</i> amb la calculadora i respon el que et pregunten (compte amb els «quants més»!).</li>
+    </ol>
+    <p>Hi ha tres nivells. Com més difícil, més trampes hi ha (unitats diferents, «quants més», ordre canviat…), però cada problema val més punts: ×1 a Fàcil, ×1,5 a Mitjà i ×2 a Difícil. Pots canviar de nivell quan vulguis: el canvi s’aplica a l’exercici següent. Si només jugues en Fàcil, cada apartat arriba com a màxim a 90 punts, i la nota màxima és un 9.</p>
+    <p>Si no saps fer un problema, toca «No sé fer-ho»: perds punts (o una vida al repte), però veus com es resol pas a pas.</p>
+    <p>Als blocs, els punts s’acumulen d’una partida a l’altra fins a 100. Si t’equivoques de tipus, en perds. Al repte final tens 10 problemes de tot el tema (almenys una directa, una inversa, una composta, una no proporcional, una taula i un repartiment) i 3 vides, i compta la teva millor ronda.</p>
+  </details>
+</section>
+
+<section id="play" hidden>
+  <div class="game-hud">
+    <div><small id="hud-l1">Domini</small><strong id="hud-1"></strong></div>
+    <div><small id="hud-l2">Aquest problema</small><strong id="hud-2"></strong></div>
+    <div><small>Encerts seguits</small><strong id="hud-3"></strong></div>
+  </div>
+  <div class="panel">
+    <div class="bar"><button id="btn-enrere" type="button">← Blocs</button><div class="nivells" id="nivells-joc"></div><span id="comptador"></span></div>
+    <p class="missatge info" id="avis-nivell" hidden></p>
+    <ol class="passos" id="passos"></ol>
+    <div class="enunciat" id="enunciat"></div>
+    <div class="rendir"><button type="button" id="btn-nose"></button></div>
+    <div id="blocs"></div>
+  </div>
+</section>
+
+<section id="end" hidden><div class="panel final" id="final"></div></section>
+</main>
+
+<div id="teclat" hidden>
+  <div class="info"><span id="teclat-info">Escriu el nombre</span><button type="button" id="teclat-tanca">Amaga ▾</button></div>
+  <div class="graella">
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="del" aria-label="Esborra">⌫</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="ok" class="ok" aria-label="D'acord">OK</button>
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+    <button data-k=",">,</button><button data-k="0">0</button><button data-k="x" class="x" id="tecla-x">x</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* =========================================================
+   Utilitats
+   ========================================================= */
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const P = a => a[Math.floor(Math.random() * a.length)];
+const r4 = n => +(+n).toFixed(4);
+const bo = (x, d = 2) => x > 0 && Math.abs(x * 10 ** d - Math.round(x * 10 ** d)) < 1e-6;
+const f = n => String(r4(n)).replace('.', ',');
+const X = 'x';
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const pl = (k, s, p) => k === 1 ? s : p;
+const n1 = (k, g = 'm') => k === 1 ? (g === 'f' ? 'una' : 'un') : k;
+// «d'1 L», «d'11 kg», però «de 2 L»
+const deN = x => /^(1|11)(,|$)/.test(f(x)) ? "d'" + f(x) : 'de ' + f(x);
+const NOMS = ['la Marta', 'en Pau', 'la Júlia', 'en Marc', "l'Aina", 'en Biel', 'la Laia', 'en Jan', "l'Òscar", 'la Núria', "l'Ernest", 'la Carla'];
+const llegeixNum = s => { if (s == null || s === '' || s === 'x') return NaN; const t = String(s).replace(',', '.'); return /^\d*\.?\d+$|^\d+\.$/.test(t) ? parseFloat(t) : NaN; };
+const igual = (a, b) => Math.abs(a - b) < 1e-6;
+const $ = s => document.querySelector(s);
+const i3 = cs => cs.length === 1 ? cs[0] : cs.slice(0, -1).join(', ') + ' i ' + cs[cs.length - 1];
+
+const col = (nom, v1, v2, rel) => ({nom, v1: v1 === X ? X : r4(v1), v2: r4(v2), rel});
+const prop = (tipus, text, cols, x, ux, extra = {}) => ({tipus, text, cols, x: r4(x), ux, ...extra});
+const noProp = (text, expl) => ({tipus: 'N', text, expl});
+
+/* =========================================================
+   Generadors amb variants
+   Fila 1 = la situació amb la x · Fila 2 = la situació coneguda
+   Cada magnitud que canvia es pot donar com a nombre, com «k més», «k menys»,
+   «el doble», «el triple» o «la meitat». La pregunta pot demanar el total
+   o la diferència («quants dies més…»).
+   ========================================================= */
+/* Nivells de dificultat: com més difícil, més trampes i més punts per problema */
+const DIFICULTATS = {
+  facil: {nom: 'Fàcil', mult: 1, pN: .1, pDifM: 0, pUnit: 0, permesos: ['num', 'doble', 'triple', 'meitat'], wNum: 5, especials: false, pEsp: 0,
+    desc: 'Sense «quants més», sense canvis d’unitats i amb pocs problemes no proporcionals. Compte: en Fàcil cada apartat arriba com a màxim a 90 punts (nota màxima: 9).'},
+  mitja: {nom: 'Mitjà', mult: 1.5, pN: .2, pDifM: 1, pUnit: .25, permesos: null, wNum: 5, especials: true, pEsp: .1,
+    desc: 'Hi apareixen «quants més», «3 obrers menys» i algun canvi d’unitats.'},
+  dificil: {nom: 'Difícil', mult: 2, pN: .3, pDifM: 1.6, pUnit: .55, permesos: null, wNum: 2.5, especials: true, pEsp: .3,
+    desc: 'Moltes trampes: unitats diferents, preguntes amb «més» o «menys», ordre canviat…'}
+};
+let DIF = DIFICULTATS.mitja;   // nivell amb què es generen els problemes
+
+const PESOS = {set: 2, igual: 1.3};
+function triaVariant(conds) {
+  let ks = Object.keys(conds);
+  if (DIF.permesos) { const f = ks.filter(k => DIF.permesos.includes(k)); ks = f.length ? f : ks.includes('num') ? ['num'] : ks; }
+  const w = ks.map(k => k === 'num' ? DIF.wNum : PESOS[k] || 1);
+  let r = Math.random() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < ks.length; i++) { r -= w[i]; if (r <= 0) return ks[i]; }
+  return ks[0];
+}
+// Calcula el nou valor d'una magnitud a partir de la variant triada
+function nouValor(spec, a, kind) {
+  let b, k;
+  if (kind === 'num') b = spec.b ? spec.b(a) : a;
+  else if (kind === 'mes' || kind === 'menys') { k = spec.k ? spec.k() : R(...(spec.kR || [1, 4])); b = kind === 'mes' ? a + k : a - k; }
+  else if (kind === 'doble') b = 2 * a;
+  else if (kind === 'triple') b = 3 * a;
+  else if (kind === 'meitat') b = a / 2;
+  else if (kind === 'igual') b = a;
+  else if (kind === 'set') { k = R(2, 4); b = 7 * k; }
+  b = r4(b);
+  const ok = b > 0 && (kind === 'igual' || !igual(b, a)) && (spec.intB === false || Number.isInteger(b)) && !(spec.bMax && b > spec.bMax);
+  return ok ? {b, k} : null;
+}
+const horesText = h => h === 1 ? '1 hora' : h === 0.5 ? 'mitja hora' : h === 0.25 ? 'un quart d’hora' : h === 0.75 ? 'tres quarts d’hora' : h === 1.5 ? 'una hora i mitja' : f(h) + ' hores';
+
+// Regla de tres simple
+// T.alt (opcional) defineix les trampes d'unitats: A = la dada coneguda de la magnitud que canvia,
+// B = la dada nova, Y = la dada coneguda de la columna de la x. Cada una diu la dada en una altra unitat.
+function simple(T) {
+  return () => {
+    let costat = null;
+    if (T.alt && Math.random() < DIF.pUnit) costat = P(Object.keys(T.alt));
+    const A = costat === 'A' ? T.alt.A : null, B = costat === 'B' ? T.alt.B : null, Y = costat === 'Y' ? T.alt.Y : null;
+    const a = r4(A && A.a ? A.a() : T.a()), y = r4(T.y(a));
+    if (!bo(y, T.decY ?? 2)) return null;
+    if (Y && Y.ok && !Y.ok(y)) return null;
+    const kind = B ? 'num' : triaVariant(T.cond);
+    let v;
+    if (B) { const b = r4(B.b(a)); v = b > 0 && !igual(b, a) ? {b} : null; }
+    else v = nouValor(T, a, kind);
+    if (!v) return null;
+    const x = T.rel === 'D' ? y * v.b / a : y * a / v.b;
+    if (!bo(x, T.dec ?? 2) || (T.xMax && x > T.xMax)) return null;
+    const c = B ? B.cond(v.b) : T.cond[kind](kind === 'num' ? v.b : v.k);
+    const dif = T.qd && !igual(x, y) && Math.random() < Math.min(.8, (T.pDif ?? .3) * DIF.pDifM);
+    if (dif && !bo(Math.abs(x - y), 2)) return null;
+    const mm = x > y ? 'més' : 'menys';
+    const base = A ? A.base(a, y) : Y ? Y.base(a, y) : T.base(a, y);
+    const extra = dif ? {final: {pregunta: T.fq(mm), valor: r4(Math.abs(x - y)), unitat: T.fu || T.ux}} : {};
+    if (costat) extra.unitats = (A || B || Y).nota(A ? a : B ? v.b : y);
+    return prop(T.rel, base + ' ' + (dif ? T.qd(c, mm) : T.q(c)), [col(T.colA, v.b, a, T.rel), col(T.colX, X, y, 'X')], x, T.ux, extra);
+  };
+}
+
+// Regla de tres composta
+// c.alt a una columna: la dada nova d'aquella magnitud en una altra unitat. T.altY: la dada coneguda de la x.
+function comp(T) {
+  return () => {
+    const as = T.cols.map(c => r4(c.a()));
+    const y = r4(T.y(as));
+    if (!bo(y, T.decY ?? 2)) return null;
+    const kinds = T.cols.map(c => triaVariant(c.cond));
+    if (kinds.filter(k => k === 'igual').length > 1) return null;
+    const vs = T.cols.map((c, i) => nouValor(c, as[i], kinds[i]));
+    if (vs.some(v => !v)) return null;
+    let x = y;
+    T.cols.forEach((c, i) => { x *= c.rel === 'D' ? vs[i].b / as[i] : as[i] / vs[i].b; });
+    if (!bo(x, T.dec ?? 2) || (T.xMax && x > T.xMax)) return null;
+    const cs = T.cols.map((c, i) => c.cond[kinds[i]](kinds[i] === 'num' ? vs[i].b : vs[i].k));
+    let base = T.base(as, y), unitats = null;
+    if (Math.random() < DIF.pUnit) {
+      const opcions = T.cols.map((c, i) => i).filter(i => T.cols[i].alt && kinds[i] === 'num' && T.cols[i].alt.ok(vs[i].b));
+      if (T.altY && T.altY.ok(y)) opcions.push('Y');
+      if (opcions.length) {
+        const o = P(opcions);
+        if (o === 'Y') { base = T.altY.base(as, y); unitats = T.altY.nota(y); }
+        else { cs[o] = T.cols[o].alt.cond(vs[o].b); unitats = T.cols[o].alt.nota(vs[o].b); }
+      }
+    }
+    const dif = T.qd && !igual(x, y) && Math.random() < Math.min(.8, (T.pDif ?? .25) * DIF.pDifM);
+    if (dif && !bo(Math.abs(x - y), 2)) return null;
+    const mm = x > y ? 'més' : 'menys';
+    const cols = T.cols.map((c, i) => col(c.nom, vs[i].b, as[i], c.rel)).concat(col(T.colX, X, y, 'X'));
+    const extra = dif ? {final: {pregunta: T.fq(mm), valor: r4(Math.abs(x - y)), unitat: T.fu || T.ux}} : {};
+    if (unitats) extra.unitats = unitats;
+    const canvien = cols.filter(c => c.rel !== 'X' && c.v1 !== c.v2);
+    if (canvien.length === 1) {
+      extra.acceptat = ['C', canvien[0].rel];
+      extra.nota = `Només canvia «${canvien[0].nom}»: les altres fraccions valen 1, i per això també era correcte dir que és ${canvien[0].rel === 'D' ? 'directa' : 'inversa'}.`;
+    }
+    return prop('C', base + ' ' + (dif ? T.qd(cs, mm) : T.q(cs)), cols, x, T.ux, extra);
+  };
+}
+
+// Frases habituals per al temps
+const TEMPS = (unitat, u1) => ({
+  num: b => unitat === 'hores' ? `en ${horesText(b)}` : `en ${f(b)} ${pl(b, u1, unitat)}`,
+  doble: () => 'en el doble de temps', triple: () => 'en el triple de temps', meitat: () => 'en la meitat de temps'
+});
+const fem = n => n.startsWith('la ') || ["l'Aina", "l'Núria"].includes(n);
+
+const DIRECTES = {
+  fruita: simple({rel: 'D', colA: 'Massa (kg)', colX: 'Preu (€)', ux: '€', intB: false,
+    a: () => P([2, 3, 4, 5, 1.5, 2.5]), y: a => a * P([0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.8]), b: () => P([1, 2, 3, 4, 5, 6, 7, 8, 1.5, 2.5, 3.5, 0.5]),
+    base: (a, y) => `${f(a)} kg de ${P(['pomes', 'taronges', 'peres', 'tomàquets', 'maduixes', 'plàtans'])} costen ${f(y)} €.`,
+    alt: {A: {a: () => P([0.5, 0.75, 1.5, 2.5]), base: (a, y) => `${r4(a * 1000)} g de ${P(['pomes', 'taronges', 'peres', 'cireres', 'maduixes'])} costen ${f(y)} €.`, nota: a => `${r4(a * 1000)} g = ${f(a)} kg`},
+      B: {b: () => P([0.25, 0.5, 0.75, 1.25, 1.5]), cond: b => `${r4(b * 1000)} g`, nota: b => `${r4(b * 1000)} g = ${f(b)} kg`}},
+    cond: {num: b => `${f(b)} kg`, doble: () => 'el doble', triple: () => 'el triple', meitat: () => 'la meitat'},
+    q: c => /^1 kg$/.test(c) ? `Quant costarà ${c}?` : /kg$|g$/.test(c) ? `Quant costaran ${c}?` : `Quant costarà comprar-ne ${c}?`, qd: (c, mm) => `Quant ${mm} pagarem si en comprem ${c}?`, fq: mm => `Quant ${mm} pagarem?`}),
+  entrades: simple({rel: 'D', colA: 'Entrades', colX: 'Preu (€)', ux: '€',
+    a: () => R(3, 9), y: a => a * P([6.5, 7.5, 8, 9.5, 12, 5.75]), b: () => R(2, 15), kR: [1, 5],
+    base: (a, y) => `${a} entrades ${P(['de cinema', 'de teatre', 'per a un concert', 'per a un museu'])} costen ${f(y)} €.`,
+    cond: {num: b => `${b} entrades`, mes: k => `si en comprem ${n1(k, 'f')} més`, menys: k => `si en comprem ${n1(k, 'f')} menys`, doble: () => 'el doble', triple: () => 'el triple'},
+    q: c => /entrades$/.test(c) ? `Quant costaran ${c}?` : c.startsWith('si') ? `Quant costaran ${c}?` : `Quant costarà comprar-ne ${c}?`, qd: (c, mm) => `Quant ${mm} pagarem ${c.startsWith('si') ? c : 'si en comprem ' + c}?`, fq: mm => `Quant ${mm} pagarem?`}),
+  consum: simple({rel: 'D', colA: 'Distància (km)', colX: 'Benzina (L)', ux: 'L',
+    a: () => 100, y: () => P([4.8, 5.2, 5.6, 6.4, 7.5, 6.8]), b: () => P([150, 250, 350, 420, 600, 80, 1200, 50, 900]),
+    base: (a, y) => `Un cotxe consumeix ${f(y)} litres de benzina cada 100 km.`,
+    cond: {num: b => `en un viatge de ${b} km`}, q: c => `Quants litres gastarà ${c}?`}),
+  ampolles: simple({rel: 'D', colA: 'Temps (min)', colX: 'Ampolles', ux: 'ampolles',
+    a: () => P([15, 20, 25, 30, 45]), y: a => a * P([4, 6, 8, 12]), b: () => P([5, 10, 35, 40, 50, 60, 75, 90]),
+    base: (a, y) => `Una màquina omple ${y} ampolles en ${a} minuts.`, cond: TEMPS('minuts', 'minut'),
+    alt: {A: {a: () => P([60, 90, 120]), base: (a, y) => `Una màquina omple ${y} ampolles en ${horesText(a / 60)}.`, nota: a => `${horesText(a / 60)} = ${a} minuts`}, B: {b: () => P([30, 60, 90, 120, 150, 180]), cond: b => `en ${horesText(b / 60)}`, nota: b => `${horesText(b / 60)} = ${b} minuts`}},
+    
+    q: c => `Quantes ampolles omplirà ${c}?`, qd: (c, mm) => `Quantes ampolles ${mm} omplirà ${c}?`, fq: mm => `Quantes ampolles ${mm} omplirà?`, dec: 0}),
+  recepta: simple({rel: 'D', colA: 'Persones', colX: 'Farina (g)', ux: 'g',
+    a: () => P([4, 6, 8]), y: () => P([200, 240, 300, 360, 450, 480]), b: () => R(2, 16), kR: [1, 4], dec: 1,
+    base: (a, y) => `Una recepta de pastís per a ${a} persones porta ${y} g de farina.`,
+    alt: {Y: {base: (a, y) => `Una recepta de pastís per a ${a} persones porta ${f(y / 1000)} kg de farina.`, nota: y => `${f(y / 1000)} kg = ${y} g`}},
+    cond: {num: b => `per a ${b} persones`, mes: k => `si som ${n1(k, 'f')} ${pl(k, 'persona', 'persones')} més`, menys: k => `si som ${n1(k, 'f')} ${pl(k, 'persona', 'persones')} menys`, doble: () => 'per al doble de persones', triple: () => 'per al triple de persones', meitat: () => 'per a la meitat de persones'},
+    q: c => `Quanta farina caldrà ${c}?`, qd: (c, mm) => `Quanta farina ${mm} caldrà ${c}?`, fq: mm => `Quanta farina ${mm} caldrà?`}),
+  copies: simple({rel: 'D', colA: 'Temps (min)', colX: 'Còpies', ux: 'còpies',
+    a: () => P([2, 3, 4, 5]), y: a => a * P([12, 15, 18, 20, 25]), b: () => R(1, 15), dec: 0,
+    base: (a, y) => `Una impressora fa ${y} còpies en ${a} minuts.`, cond: TEMPS('minuts', 'minut'),
+    alt: {A: {a: () => P([60, 90, 120]), base: (a, y) => `Una impressora fa ${y} còpies en ${horesText(a / 60)}.`, nota: a => `${horesText(a / 60)} = ${a} minuts`}, B: {b: () => P([30, 60, 90, 120, 150, 180]), cond: b => `en ${horesText(b / 60)}`, nota: b => `${horesText(b / 60)} = ${b} minuts`}},
+    
+    q: c => `Quantes còpies farà ${c}?`, qd: (c, mm) => `Quantes còpies ${mm} farà ${c}?`, fq: mm => `Quantes còpies ${mm} farà?`}),
+  maduixes: simple({rel: 'D', colA: 'Temps (h)', colX: 'Maduixes (kg)', ux: 'kg',
+    a: () => P([2, 3, 4, 5]), y: a => a * P([6, 8, 9, 12]), b: () => R(1, 9), kR: [1, 3],
+    base: (a, y) => `${cap(P(NOMS))} cull ${y} kg de maduixes en ${a} hores.`,
+    alt: {B: {b: () => P([0.5, 1.5, 2.5, 0.75, 1.25]), cond: b => `si treballa ${r4(b * 60)} minuts`, nota: b => `${r4(b * 60)} minuts = ${f(b)} h`}},
+    
+    cond: {num: b => `en ${b} ${pl(b, 'hora', 'hores')}`, mes: k => `si treballa ${n1(k, 'f')} ${pl(k, 'hora', 'hores')} més`, menys: k => `si treballa ${n1(k, 'f')} ${pl(k, 'hora', 'hores')} menys`, doble: () => "si treballa el doble d'hores", meitat: () => "si treballa la meitat d'hores"},
+    q: c => `Quants kg collirà ${c}?`, qd: (c, mm) => `Quants kg ${mm} collirà ${c}?`, fq: mm => `Quants kg ${mm} collirà?`}),
+  ciclista: simple({rel: 'D', colA: 'Temps (h)', colX: 'Distància (km)', ux: 'km', intB: false,
+    a: () => P([2, 3, 4, 1.5]), y: a => a * P([15, 18, 20, 24]), b: () => P([1, 2, 2.5, 3, 4, 5, 6, 0.5]),
+    base: (a, y) => `Una ciclista recorre ${f(y)} km en ${f(a)} hores.`, cond: TEMPS('hores', 'hora'),
+    alt: {B: {b: () => P([0.5, 1.5, 2.5, 0.75, 1.25]), cond: b => `en ${r4(b * 60)} minuts`, nota: b => `${r4(b * 60)} minuts = ${f(b)} h`}},
+    
+    q: c => `Quants km farà ${c} si manté el mateix ritme?`, qd: (c, mm) => `Quants km ${mm} farà ${c}?`, fq: mm => `Quants km ${mm} farà?`}),
+  sou: simple({rel: 'D', colA: 'Temps (h)', colX: 'Sou (€)', ux: '€',
+    a: () => R(3, 10), y: a => a * P([7.5, 8, 9.5, 10, 12]), b: () => R(2, 40), kR: [1, 6],
+    base: (a, y) => `${cap(P(NOMS))} cobra ${f(y)} € per ${a} hores de feina.`,
+    alt: {B: {b: () => P([0.5, 1.5, 2.5, 0.75, 1.25]), cond: b => `per ${r4(b * 60)} minuts de feina`, nota: b => `${r4(b * 60)} minuts = ${f(b)} h`}},
+    
+    cond: {num: b => `per ${b} hores`, mes: k => `si treballa ${n1(k, 'f')} ${pl(k, 'hora', 'hores')} més`, menys: k => `si treballa ${n1(k, 'f')} ${pl(k, 'hora', 'hores')} menys`, doble: () => "si treballa el doble d'hores", meitat: () => "si treballa la meitat d'hores"},
+    q: c => `Quant cobrarà ${c}?`, qd: (c, mm) => `Quant ${mm} cobrarà ${c}?`, fq: mm => `Quant ${mm} cobrarà?`}),
+  pintura: simple({rel: 'D', colA: 'Superfície (m²)', colX: 'Pintura (L)', ux: 'L',
+    a: () => P([20, 24, 30, 40, 48, 50, 60]), y: a => a * P([0.1, 0.125, 0.2, 0.25]), b: () => P([10, 12, 15, 36, 45, 70, 80, 90, 100, 120]),
+    base: (a, y) => `Per pintar ${a} m² de paret calen ${f(y)} litres de pintura.`,
+    cond: {num: b => `per pintar ${b} m²`, doble: () => 'per pintar el doble de paret', meitat: () => 'per pintar la meitat de paret', triple: () => 'per pintar el triple de paret'},
+    q: c => `Quants litres caldran ${c}?`, qd: (c, mm) => `Quants litres ${mm} caldran ${c}?`, fq: mm => `Quants litres ${mm} caldran?`}),
+  galetes: simple({rel: 'D', colA: 'Ous', colX: 'Galetes', ux: 'galetes',
+    a: () => R(2, 6), y: a => a * P([12, 15, 18]), b: () => R(1, 12), kR: [1, 4], dec: 0,
+    base: (a, y) => `Amb ${a} ous es poden fer ${y} galetes.`,
+    cond: {num: b => `amb ${b} ${pl(b, 'ou', 'ous')}`, mes: k => `amb ${n1(k, 'm')} ${pl(k, 'ou', 'ous')} més`, menys: k => `amb ${n1(k, 'm')} ${pl(k, 'ou', 'ous')} menys`, doble: () => "amb el doble d'ous", meitat: () => "amb la meitat d'ous", triple: () => "amb el triple d'ous"},
+    q: c => `Quantes galetes es poden fer ${c}?`, qd: (c, mm) => `Quantes galetes ${mm} es poden fer ${c}?`, fq: mm => `Quantes galetes ${mm} es poden fer?`}),
+  fotocopies: simple({rel: 'D', colA: 'Fotocòpies', colX: 'Preu (€)', ux: '€',
+    a: () => P([20, 25, 40, 50, 60, 80, 100]), y: a => a * P([0.05, 0.08, 0.1, 0.12, 0.15]), b: () => P([10, 30, 45, 75, 120, 150, 200, 250]),
+    base: (a, y) => `Fer ${a} fotocòpies costa ${f(y)} €.`,
+    cond: {num: b => `fer-ne ${b}`, doble: () => 'fer-ne el doble', meitat: () => 'fer-ne la meitat', triple: () => 'fer-ne el triple'},
+    q: c => `Quant costarà ${c}?`, qd: (c, mm) => `Quant ${mm} costarà ${c}?`, fq: mm => `Quant ${mm} costarà?`}),
+  aixeta: simple({rel: 'D', colA: 'Temps (min)', colX: 'Aigua (L)', ux: 'L',
+    a: () => P([2, 3, 4, 5, 6]), y: a => a * P([8, 10, 12, 15]), b: () => R(1, 30),
+    base: (a, y) => `Una aixeta aboca ${y} litres d'aigua en ${a} minuts.`, cond: TEMPS('minuts', 'minut'),
+    alt: {A: {a: () => P([60, 90, 120]), base: (a, y) => `Una aixeta aboca ${y} litres d'aigua en ${horesText(a / 60)}.`, nota: a => `${horesText(a / 60)} = ${a} minuts`}, B: {b: () => P([30, 60, 90, 120, 150, 180]), cond: b => `en ${horesText(b / 60)}`, nota: b => `${horesText(b / 60)} = ${b} minuts`}},
+    
+    q: c => `Quants litres abocarà ${c}?`, qd: (c, mm) => `Quants litres ${mm} abocarà ${c}?`, fq: mm => `Quants litres ${mm} abocarà?`}),
+  cinta: simple({rel: 'D', colA: 'Longitud (cm)', colX: 'Preu (€)', ux: '€',
+    a: () => P([50, 80, 120, 150, 200, 250]), y: a => a / 100 * P([2, 2.4, 3, 3.5, 4]), b: () => P([30, 40, 60, 75, 90, 100, 180, 300]),
+    base: (a, y) => `${a} cm de ${P(['cinta', 'roba', 'corda'])} costen ${f(y)} €.`,
+    cond: {num: b => `${b} cm`, doble: () => 'el doble', meitat: () => 'la meitat'},
+    q: c => /m$/.test(c) ? `Quant costaran ${c}?` : `Quant costarà comprar-ne ${c}?`, qd: (c, mm) => `Quant ${mm} pagarem si en comprem ${c}?`, fq: mm => `Quant ${mm} pagarem?`,
+    alt: {A: {a: () => P([50, 150, 200, 250]), base: (a, y) => `${f(a / 100)} m de ${P(['cinta', 'roba', 'corda'])} costen ${f(y)} €.`, nota: a => `${f(a / 100)} m = ${a} cm`},
+      B: {b: () => P([100, 150, 300, 50, 250]), cond: b => `${f(b / 100)} m`, nota: b => `${f(b / 100)} m = ${b} cm`}}}),
+  // Ordre canviat: la pregunta va primer
+  formatge() {
+    const a = P([0.8, 1.2, 1.5, 0.6, 2]), pkg = P([12, 15, 18, 22, 24]), b = P([2.5, 0.5, 1.8, 3, 0.4, 1]);
+    if (a === b || !bo(a * pkg) || !bo(b * pkg)) return null;
+    let n1 = P(NOMS), n2; do n2 = P(NOMS); while (n2 === n1);
+    return prop('D', `Quant pagarà ${n1} per ${f(b)} kg de formatge, si ${n2} n'ha comprat ${f(a)} kg del mateix formatge i ha pagat ${f(a * pkg)} €?`, [col('Massa (kg)', b, a, 'D'), col('Preu (€)', X, a * pkg, 'X')], b * pkg, '€');
+  },
+  // Trampa d'unitats: el temps en hores i la columna en minuts
+  ampollesHores() {
+    const rate = P([4, 6, 8, 12]), t = P([15, 20, 25, 30, 45]), h = P([1, 2, 1.5, 3]);
+    return prop('D', `Una màquina omple ${rate * t} ampolles en ${t} minuts. Quantes ampolles omplirà en ${horesText(h)}?`, [col('Temps (min)', h * 60, t, 'D'), col('Ampolles', X, rate * t, 'X')], rate * h * 60, 'ampolles', {unitats: `${horesText(h)} = ${h * 60} minuts`});
+  },
+  goteig() {
+    const q = P([0.2, 0.25, 0.5, 0.3]), t = P([10, 15, 20, 30]), h = P([1, 2, 3, 5, 24]), x = q * h * 60 / t;
+    if (!bo(x)) return null;
+    return prop('D', `Una aixeta que goteja perd ${f(q)} litres cada ${t} minuts. Quants litres perdrà en ${h === 24 ? 'un dia sencer' : h === 1 ? 'una hora' : h + ' hores'}?`, [col('Temps (min)', h * 60, t, 'D'), col('Aigua (L)', X, q, 'X')], x, 'L', {unitats: `${h === 24 ? '1 dia = 24 hores' : horesText(h)} = ${h * 60} minuts`});
+  }
+};
+
+const MENYS_ESPATLLA = (si = true) => k => `${si ? 'si ' : ''}se n'${k === 1 ? 'espatlla una' : 'espatllen ' + k}`;
+const INVERSES = {
+  obrers: simple({rel: 'I', colA: 'Obrers', colX: 'Dies', ux: 'dies', dec: 1,
+    a: () => R(3, 12), y: () => R(6, 30), b: () => R(2, 15), kR: [1, 4],
+    base: (a, y) => `${a} obrers fan una obra en ${y} dies.`,
+    cond: {num: b => `amb ${b} obrers`, mes: k => `amb ${n1(k, 'm')} ${pl(k, 'obrer', 'obrers')} més`, menys: k => `si ${k} ${k === 1 ? 'obrer es posa malalt' : 'obrers es posen malalts'}`, doble: () => "amb el doble d'obrers", meitat: () => "amb la meitat d'obrers", triple: () => "amb el triple d'obrers"},
+    q: c => `Quants dies tardaran ${c}?`, qd: (c, mm) => `Quants dies ${mm} tardaran ${c}?`, fq: mm => `Quants dies ${mm} tardaran?`}),
+  obrersCalen: simple({rel: 'I', colA: 'Dies', colX: 'Obrers', ux: 'obrers', dec: 0, pDif: .4,
+    a: () => R(8, 30), y: () => R(3, 12), b: () => R(4, 40), kR: [1, 6],
+    base: (a, y) => `${y} obrers fan una obra en ${a} dies.`,
+    cond: {num: b => `en ${b} dies`, menys: k => `${n1(k, 'm')} ${pl(k, 'dia', 'dies')} abans`, mes: k => `${n1(k, 'm')} ${pl(k, 'dia', 'dies')} més tard`, doble: () => 'en el doble de temps', meitat: () => 'en la meitat de temps'},
+    q: c => `Quants obrers calen per acabar-la ${c}?`, qd: (c, mm) => `Quants obrers ${mm} calen per acabar-la ${c}?`, fq: mm => `Quants obrers ${mm} calen?`}),
+  pinso: simple({rel: 'I', colA: 'Gossos', colX: 'Dies', ux: 'dies', dec: 0,
+    a: () => R(6, 15), y: () => P([20, 24, 30, 36, 40, 45, 60]), b: () => R(3, 20), kR: [1, 5],
+    base: (a, y) => `A la protectora, un sac de pinso alimenta ${a} gossos durant ${y} dies.`,
+    cond: {num: b => `si hi ha ${b} gossos`, menys: k => k === 1 ? "si se'n dona un en adopció" : `si se'n donen ${k} en adopció`, mes: k => k === 1 ? 'si n’arriba un més' : `si n'arriben ${k} més`, doble: () => 'si hi ha el doble de gossos', meitat: () => 'si hi ha la meitat de gossos'},
+    q: c => `Quants dies durarà el pinso ${c}?`, qd: (c, mm) => `Quants dies ${mm} durarà el pinso ${c}?`, fq: mm => `Quants dies ${mm} durarà el pinso?`}),
+  tren: simple({rel: 'I', colA: 'Velocitat (km/h)', colX: 'Temps (h)', ux: 'h',
+    a: () => P([60, 80, 90, 100, 120]), y: () => P([1.5, 2, 2.5, 3, 4]), b: () => P([40, 50, 60, 75, 80, 90, 100, 120, 150]), k: () => P([10, 20, 30, 40]),
+    base: (a, y) => `Un tren que va a ${a} km/h tarda ${f(y)} hores a fer un recorregut.`,
+    alt: {Y: {base: (a, y) => `Un tren que va a ${a} km/h tarda ${r4(y * 60)} minuts a fer un recorregut.`, nota: y => `${r4(y * 60)} minuts = ${f(y)} h`}},
+    cond: {num: b => `si va a ${b} km/h`, mes: k => `si va ${k} km/h més ràpid`, menys: k => `si va ${k} km/h més a poc a poc`, doble: () => 'si va al doble de velocitat', meitat: () => 'si va a la meitat de velocitat'},
+    q: c => `Quant tardarà ${c}?`, qd: (c, mm) => `Quant temps ${mm} tardarà ${c}?`, fq: mm => `Quant temps ${mm} tardarà?`}),
+  caramels: simple({rel: 'I', colA: 'Alumnes', colX: 'Caramels per alumne', ux: 'caramels', dec: 0,
+    a: () => R(20, 30), y: () => R(8, 20), b: () => R(15, 32), kR: [2, 6],
+    base: (a, y) => `Si repartim una bossa de caramels entre ${a} alumnes, en toquen ${y} a cadascun.`,
+    cond: {num: b => `si són ${b} alumnes`, menys: k => `si en falten ${k}`, mes: k => `si arriben ${k} alumnes més`, doble: () => "si hi ha el doble d'alumnes", meitat: () => "si només hi ha la meitat d'alumnes"},
+    q: c => `Quants caramels tocaran a cadascun ${c}?`, qd: (c, mm) => `Quants caramels ${mm} tocaran a cadascun ${c}?`, fq: mm => `Quants caramels ${mm} tocaran a cadascun?`}),
+  autocar: simple({rel: 'I', colA: 'Alumnes', colX: 'Preu per alumne (€)', ux: '€', pDif: .45,
+    a: () => R(20, 40), y: () => R(12, 25), b: () => R(15, 50), kR: [2, 10],
+    base: (a, y) => `L'autocar d'una excursió té un preu fix. Si hi van ${a} alumnes, cadascun paga ${y} €.`,
+    cond: {num: b => `si hi van ${b} alumnes`, mes: k => `si s'hi apunten ${k} alumnes més`, menys: k => `si ${k} alumnes no hi poden anar`, doble: () => "si hi va el doble d'alumnes"},
+    q: c => `Quant pagarà cada alumne ${c}?`,
+    qd: (c, mm) => mm === 'menys' ? `Quant s'estalviarà cada alumne ${c}?` : `Quant més haurà de pagar cada alumne ${c}?`,
+    fq: mm => mm === 'menys' ? "Quant s'estalviarà cada alumne?" : 'Quant més haurà de pagar cada alumne?'}),
+  aixetes: simple({rel: 'I', colA: 'Aixetes', colX: 'Temps (h)', ux: 'h',
+    a: () => R(2, 6), y: () => R(4, 15), b: () => R(1, 12), kR: [1, 3],
+    base: (a, y) => `${a} aixetes iguals omplen una piscina en ${y} hores.`,
+    alt: {Y: {base: (a, y) => `${a} aixetes iguals omplen una piscina en ${y * 60} minuts.`, nota: y => `${y * 60} minuts = ${y} h`}},
+    cond: {num: b => b === 1 ? 'amb una sola aixeta' : `amb ${b} aixetes`, mes: k => `amb ${n1(k, 'f')} ${pl(k, 'aixeta', 'aixetes')} més`, menys: MENYS_ESPATLLA(), doble: () => "amb el doble d'aixetes", triple: () => "amb el triple d'aixetes", meitat: () => "amb la meitat d'aixetes"},
+    q: c => `Quant tardaran a omplir-la ${c}?`, qd: (c, mm) => `Quant temps ${mm} tardaran a omplir-la ${c}?`, fq: mm => `Quant temps ${mm} tardaran?`}),
+  llibre: simple({rel: 'I', colA: 'Pàgines per dia', colX: 'Dies', ux: 'dies', dec: 0,
+    a: () => P([10, 15, 20, 25, 30]), y: () => R(8, 24), b: () => P([5, 12, 16, 20, 30, 40, 50, 60]), k: () => P([5, 10]),
+    base: (a, y) => `Si llegeixo ${a} pàgines cada dia, acabo un llibre en ${y} dies.`,
+    cond: {num: b => `si en llegeixo ${b} cada dia`, mes: k => `si en llegeixo ${k} més cada dia`, menys: k => `si en llegeixo ${k} menys cada dia`, doble: () => 'si en llegeixo el doble cada dia', meitat: () => 'si en llegeixo la meitat cada dia'},
+    q: c => `Quants dies tardaré ${c}?`, qd: (c, mm) => `Quants dies ${mm} tardaré ${c}?`, fq: mm => `Quants dies ${mm} tardaré?`}),
+  excursionistes: simple({rel: 'I', colA: 'Persones', colX: 'Dies', ux: 'dies', dec: 1,
+    a: () => R(4, 12), y: () => R(6, 15), b: () => R(3, 16), kR: [1, 4],
+    base: (a, y) => `Amb el menjar que porten, ${a} excursionistes tenen per a ${y} dies.`,
+    cond: {num: b => `si són ${b}`, mes: k => k === 1 ? "si s'hi afegeix un amic més" : `si s'hi afegeixen ${k} amics més`, menys: k => k === 1 ? "si un se'n torna a casa" : `si ${k} se'n tornen a casa`, doble: () => 'si són el doble'},
+    q: c => `Per a quants dies tindran menjar ${c}?`, qd: (c, mm) => `Quants dies ${mm} els durarà el menjar ${c}?`, fq: mm => `Quants dies ${mm} els durarà el menjar?`}),
+  pintors: simple({rel: 'I', colA: 'Dies', colX: 'Pintors', ux: 'pintors', dec: 0, pDif: .4,
+    a: () => R(6, 24), y: () => R(2, 8), b: () => R(3, 30), kR: [1, 6],
+    base: (a, y) => `${y} pintors pinten una casa en ${a} dies.`,
+    cond: {num: b => `en ${b} dies`, menys: k => `${n1(k, 'm')} ${pl(k, 'dia', 'dies')} abans`, mes: k => `${n1(k, 'm')} ${pl(k, 'dia', 'dies')} més tard`, doble: () => 'en el doble de temps', meitat: () => 'en la meitat de temps'},
+    q: c => `Quants pintors calen per pintar-la ${c}?`, qd: (c, mm) => `Quants pintors ${mm} calen per pintar-la ${c}?`, fq: mm => `Quants pintors ${mm} calen?`}),
+  maquines: simple({rel: 'I', colA: 'Màquines', colX: 'Temps (h)', ux: 'h',
+    a: () => R(2, 8), y: () => R(3, 12), b: () => R(1, 12), kR: [1, 3],
+    base: (a, y) => `${a} màquines iguals fan una comanda en ${y} hores.`,
+    alt: {Y: {base: (a, y) => `${a} màquines iguals fan una comanda en ${y * 60} minuts.`, nota: y => `${y * 60} minuts = ${y} h`}},
+    cond: {num: b => b === 1 ? 'amb una sola màquina' : `amb ${b} màquines`, mes: k => `amb ${n1(k, 'f')} ${pl(k, 'màquina', 'màquines')} més`, menys: MENYS_ESPATLLA(), doble: () => 'amb el doble de màquines', meitat: () => 'amb la meitat de màquines'},
+    q: c => `Quant temps tardaran ${c}?`, qd: (c, mm) => `Quant temps ${mm} tardaran ${c}?`, fq: mm => `Quant temps ${mm} tardaran?`}),
+  envasos: simple({rel: 'I', colA: 'Capacitat (L)', colX: 'Ampolles', ux: 'ampolles', dec: 0, intB: false,
+    a: () => P([0.5, 0.75, 1, 1.5, 2]), y: () => R(20, 120), b: () => P([0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 5]),
+    base: (a, y) => `Per envasar l'oli d'un dipòsit calen ${y} ampolles ${deN(a)} L.`,
+    alt: {A: {a: () => P([0.5, 0.75, 1.5]), base: (a, y) => `Per envasar l'oli d'un dipòsit calen ${y} ampolles de ${r4(a * 1000)} mL.`, nota: a => `${r4(a * 1000)} mL = ${f(a)} L`},
+      B: {b: () => P([0.25, 0.5, 0.75, 1.5]), cond: b => `si fem servir ampolles de ${r4(b * 1000)} mL`, nota: b => `${r4(b * 1000)} mL = ${f(b)} L`}},
+    cond: {num: b => `si fem servir ampolles ${deN(b)} L`, doble: () => 'si les ampolles tenen el doble de capacitat', meitat: () => 'si les ampolles tenen la meitat de capacitat'},
+    q: c => `Quantes ampolles caldran ${c}?`, qd: (c, mm) => `Quantes ampolles ${mm} caldran ${c}?`, fq: mm => `Quantes ampolles ${mm} caldran?`}),
+  grups: simple({rel: 'I', colA: 'Alumnes per grup', colX: 'Grups', ux: 'grups', dec: 0,
+    a: () => R(3, 6), y: () => R(4, 10), b: () => R(2, 12), kR: [1, 3],
+    base: (a, y) => `Si fem grups de ${a} alumnes, en surten ${y}.`,
+    cond: {num: b => `si fem grups de ${b}`, mes: k => `si cada grup té ${n1(k, 'm')} ${pl(k, 'alumne', 'alumnes')} més`, menys: k => `si cada grup té ${n1(k, 'm')} ${pl(k, 'alumne', 'alumnes')} menys`, doble: () => 'si els grups són el doble de grans', meitat: () => 'si els grups són la meitat de grans'},
+    q: c => `Quants grups en sortiran ${c}?`, qd: (c, mm) => `Quants grups ${mm} en sortiran ${c}?`, fq: mm => `Quants grups ${mm} en sortiran?`}),
+  bici: simple({rel: 'I', colA: 'Velocitat (km/h)', colX: 'Temps (min)', ux: 'min', dec: 1,
+    a: () => P([12, 15, 16, 18, 20]), y: () => P([20, 24, 30, 36, 40, 45]), b: () => P([10, 12, 15, 18, 20, 24, 25, 30]), k: () => P([2, 3, 4, 5]),
+    base: (a, y) => { const n = P(NOMS); return `${cap(n)} va a l'institut en bicicleta a ${a} km/h i tarda ${y} minuts.`; },
+    alt: {Y: {ok: y => bo(y / 60, 2), base: (a, y) => `${cap(P(NOMS))} va a l'institut en bicicleta a ${a} km/h i tarda ${horesText(r4(y / 60))}.`, nota: y => `${horesText(r4(y / 60))} = ${y} minuts`}},
+    cond: {num: b => `si va a ${b} km/h`, mes: k => `si va ${k} km/h més ràpid`, menys: k => `si va ${k} km/h més a poc a poc`, doble: () => 'si va al doble de velocitat', meitat: () => 'si va a la meitat de velocitat'},
+    q: c => `Quants minuts tardarà ${c}?`, qd: (c, mm) => `Quants minuts ${mm} tardarà ${c}?`, fq: mm => `Quants minuts ${mm} tardarà?`})
+};
+
+const NO_PROP = {
+  alcada() { const a = R(8, 12), h = P([1.3, 1.35, 1.4, 1.45]), b = a * P([2, 3]); return noProp(`Un nen de ${a} anys fa ${f(h)} m. Quant farà quan tingui ${b} anys?`, `L'alçada no creix igual que l'edat. Amb una regla de tres sortiria ${f(+(h * b / a).toFixed(2))} m, que és absurd.`); },
+  ous() { const n = R(1, 3), t = P([8, 10, 12]), m = R(4, 8); return noProp(`${n === 1 ? 'Un ou tarda' : n + ' ous tarden'} ${t} minuts a coure's en una olla d'aigua bullent. Quant tardaran ${m} ous a la mateixa olla?`, `Es couen tots alhora: tarden ${t} minuts igualment.`); },
+  camises() { const n = R(2, 4), t = P([2, 3]); return noProp(`Al sol, ${n} camises esteses s'assequen en ${t} hores. Quant tardaran a assecar-se ${2 * n} camises?`, `S'assequen totes alhora: tarden ${t} hores igualment.`); },
+  taxi() { const b = P([2.5, 3, 3.5]), r = P([1.1, 1.2, 1.5]), d = R(3, 8), c1 = b + r * d; return noProp(`Un taxi cobra ${f(b)} € per pujar-hi i ${f(r)} € per cada km. Un viatge de ${d} km costa ${f(c1)} €. Quant costarà un viatge de ${2 * d} km?`, `Per culpa dels ${f(b)} € fixos no és proporcional: costa ${f(b + r * 2 * d)} €, no ${f(2 * c1)} €.`); },
+  gimnas() { const q = P([20, 25, 30]), m = P([25, 30, 35]), n = R(2, 4); return noProp(`Un gimnàs cobra ${q} € de matrícula i ${m} € cada mes. ${n} mesos costen ${q + n * m} €. Quant costaran ${2 * n} mesos?`, `La matrícula només es paga una vegada: costen ${q + 2 * n * m} €, no ${2 * (q + n * m)} €.`); },
+  edats() { const g = R(3, 6), p = 3 * g, n = P(NOMS); return noProp(`${cap(n)} té ${p} anys i el seu germà petit en té ${g}: ${fem(n) ? 'ella' : 'ell'} en té el triple. Quants anys tindrà el germà quan ${n} en tingui ${2 * p}?`, `La diferència d'edat sempre és de ${p - g} anys: en tindrà ${p + g}, no ${2 * g}.`); },
+  peli() { const n = R(3, 6), t = P([1.5, 2]); return noProp(`${n} amics tarden ${f(t)} hores a veure una pel·lícula. Quant tardaran ${2 * n} amics a veure la mateixa pel·lícula?`, `La pel·lícula dura el mateix tant si la miren ${n} persones com ${2 * n}.`); },
+  campanades() { const t = P([4, 6, 8]); return noProp(`Un campanar fa 3 campanades en ${t} segons, comptant des de la primera fins a l'última. Quant tarda a fer 6 campanades?`, `El temps és proporcional als intervals entre campanades, no a les campanades: amb 3 n'hi ha 2 i amb 6 n'hi ha 5. Tarda ${f(5 * t / 2)} s, no ${2 * t} s.`); },
+  pizza() { const d = P([25, 30]), p = P([8, 10, 12]); return noProp(`Una pizza de ${d} cm de diàmetre costa ${p} €. Si el preu depèn de la quantitat de pizza, quant hauria de costar una de ${2 * d} cm de diàmetre?`, `La quantitat de pizza depèn de l'àrea, no del diàmetre. Amb el doble de diàmetre hi ha 4 vegades més pizza: ${4 * p} €, no ${2 * p} €.`); },
+  atleta() { const s = P([11, 12, 13]); return noProp(`Una atleta corre 100 m en ${s} segons. Quant tardarà a córrer una marató de 42 km?`, `Ningú pot mantenir el ritme d'un esprint durant 42 km: en aquest cas el temps no és proporcional a la distància.`); },
+  futbol() { return noProp(`Un partit de futbol amb 22 jugadors dura 90 minuts. Quant duraria un partit amb 11 jugadors?`, `La durada d'un partit no depèn del nombre de jugadors.`); },
+  bebe() { const p = P([3.2, 3.4, 3.5]), m = P([4, 5]); return noProp(`Un nadó pesa ${f(p)} kg en néixer i el doble als ${m} mesos. Quant pesarà quan tingui 10 anys?`, `El pes no creix sempre al mateix ritme: amb una regla de tres sortirien quilos absurds.`); },
+  vagons() { const t = P([2, 3]); return noProp(`Un tren de 4 vagons tarda ${t} hores a anar de Barcelona a València. Quant tardarà un tren de 8 vagons?`, `El temps depèn de la distància i de la velocitat, no dels vagons.`); },
+  forn() { const t = P([12, 15]); return noProp(`En un forn es cou una pizza en ${t} minuts. Quant tardaran a coure's 3 pizzes si hi caben totes alhora?`, `Es couen alhora: tarden ${t} minuts.`); }
+};
+
+const C_OBRERS = {num: b => `hi treballen ${b} obrers`, mes: k => `hi treballen ${n1(k, 'm')} ${pl(k, 'obrer', 'obrers')} més`, menys: k => `hi treballen ${n1(k, 'm')} ${pl(k, 'obrer', 'obrers')} menys`, doble: () => "hi treballa el doble d'obrers", meitat: () => "hi treballa la meitat d'obrers", igual: () => 'hi treballen els mateixos obrers'};
+const C_HORES = (verb = 'fan') => ({num: b => `${verb} ${b} hores al dia`, mes: k => `${verb} ${n1(k, 'f')} ${pl(k, 'hora', 'hores')} més al dia`, menys: k => `${verb} ${n1(k, 'f')} ${pl(k, 'hora', 'hores')} menys al dia`, doble: () => `${verb} el doble d'hores al dia`, meitat: () => `${verb} la meitat d'hores al dia`, igual: () => `${verb} les mateixes hores`});
+const COMPOSTES = {
+  obrersHores: comp({colX: 'Dies', ux: 'dies', dec: 1, y: () => R(8, 20),
+    cols: [{nom: 'Obrers', rel: 'I', a: () => R(4, 10), b: () => R(3, 14), kR: [1, 4], cond: C_OBRERS},
+      {nom: 'Hores al dia', rel: 'I', a: () => P([6, 7, 8]), b: () => P([4, 5, 6, 8, 9, 10]), kR: [1, 2], cond: C_HORES()}],
+    base: (as, y) => `${as[0]} obrers treballant ${as[1]} hores al dia tarden ${y} dies a construir un mur.`,
+    q: cs => `Quants dies tardarien si ${i3(cs)}?`, qd: (cs, mm) => `Quants dies ${mm} tardarien si ${i3(cs)}?`, fq: mm => `Quants dies ${mm} tardarien?`}),
+  obrersCalen: comp({colX: 'Obrers', ux: 'obrers', dec: 0, y: () => R(4, 12), pDif: .35,
+    cols: [{nom: 'Dies', rel: 'I', a: () => R(10, 20), b: () => R(5, 30), kR: [1, 5], cond: {num: b => `acabar en ${b} dies`, menys: k => `acabar ${n1(k, 'm')} ${pl(k, 'dia', 'dies')} abans`, mes: k => `acabar ${n1(k, 'm')} ${pl(k, 'dia', 'dies')} més tard`, meitat: () => 'acabar en la meitat de temps', igual: () => 'acabar en els mateixos dies'}},
+      {nom: 'Hores al dia', rel: 'I', a: () => P([6, 8]), b: () => P([4, 5, 6, 8, 10]), kR: [1, 2], cond: C_HORES('treballar')}],
+    base: (as, y) => `${y} obrers treballant ${as[1]} hores al dia fan una obra en ${as[0]} dies.`,
+    q: cs => `Quants obrers caldran per ${i3(cs)}?`, qd: (cs, mm) => `Quants obrers ${mm} caldran per ${i3(cs)}?`, fq: mm => `Quants obrers ${mm} caldran?`}),
+  vaques: comp({colX: 'Farratge (kg)', ux: 'kg', y: as => as[0] * as[1] * P([2, 2.5, 3, 4]),
+    cols: [{nom: 'Vaques', rel: 'D', a: () => R(4, 12), b: () => R(3, 20), kR: [1, 5], cond: {num: b => `hi ha ${b} vaques`, mes: k => `arriben ${n1(k, 'f')} ${pl(k, 'vaca', 'vaques')} més`, menys: k => k === 1 ? "se'n ven una" : `se'n venen ${k}`, doble: () => 'hi ha el doble de vaques', igual: () => 'hi ha les mateixes vaques'}},
+      {nom: 'Dies', rel: 'D', a: () => R(5, 20), b: () => R(3, 30), cond: {num: b => `les alimentem durant ${b} dies`, doble: () => 'les alimentem el doble de dies', meitat: () => 'les alimentem la meitat de dies'}}],
+    base: (as, y) => `${as[0]} vaques mengen ${f(y)} kg de farratge en ${as[1]} dies.`,
+    q: cs => `Quant farratge caldrà si ${i3(cs)}?`, qd: (cs, mm) => `Quant farratge ${mm} caldrà si ${i3(cs)}?`, fq: mm => `Quant farratge ${mm} caldrà?`}),
+  impressores: comp({colX: 'Temps (h)', ux: 'h', y: () => R(2, 6),
+    cols: [{nom: 'Impressores', rel: 'I', a: () => R(2, 5), b: () => R(1, 8), kR: [1, 3], cond: {num: b => b === 1 ? 'només hi ha una impressora' : `hi ha ${b} impressores`, mes: k => k === 1 ? "n'afegim una més" : `n'afegim ${k} més`, menys: MENYS_ESPATLLA(false), doble: () => "hi ha el doble d'impressores", igual: () => 'hi ha les mateixes impressores'}},
+      {nom: 'Fulls', rel: 'D', a: () => P([600, 900, 1200, 1800]), b: () => P([300, 1500, 2000, 2400, 3000, 3600]), alt: {ok: b => b % 500 === 0, cond: b => `han d'imprimir ${b / 500} paquets de 500 fulls`, nota: b => `${b / 500} paquets de 500 fulls = ${b} fulls`}, cond: {num: b => `han d'imprimir ${b} fulls`, doble: () => "han d'imprimir el doble de fulls", meitat: () => "han d'imprimir la meitat de fulls", igual: () => "han d'imprimir els mateixos fulls"}}],
+    altY: {ok: () => true, base: (as, y) => `${as[0]} impressores iguals imprimeixen ${as[1]} fulls en ${y * 60} minuts.`, nota: y => `${y * 60} minuts = ${y} h`},
+    base: (as, y) => `${as[0]} impressores iguals imprimeixen ${as[1]} fulls en ${y} hores.`,
+    q: cs => `Quant temps tardaran si ${i3(cs)}?`, qd: (cs, mm) => `Quant temps ${mm} tardaran si ${i3(cs)}?`, fq: mm => `Quant temps ${mm} tardaran?`}),
+  carretera: comp({colX: 'Obrers', ux: 'obrers', dec: 0, y: () => R(4, 12), pDif: .4,
+    cols: [{nom: 'Metres', rel: 'D', a: () => P([120, 150, 200, 240, 300]), b: () => P([100, 180, 250, 360, 400, 450, 600]), cond: {num: b => `fer ${b} m`, doble: () => 'fer el doble de metres', meitat: () => 'fer la meitat de metres', igual: () => 'fer els mateixos metres'},
+        alt: {ok: b => bo(b / 1000, 3), cond: b => `fer ${f(b / 1000)} km`, nota: b => `${f(b / 1000)} km = ${b} m`}},
+      {nom: 'Dies', rel: 'I', a: () => R(4, 10), b: () => R(3, 15), kR: [1, 3], cond: {num: b => `en ${b} dies`, menys: k => `${n1(k, 'm')} ${pl(k, 'dia', 'dies')} abans`, mes: k => `${n1(k, 'm')} ${pl(k, 'dia', 'dies')} més tard`, doble: () => 'en el doble de temps', meitat: () => 'en la meitat de temps'}}],
+    base: (as, y) => `${y} obrers fan ${as[0]} m de carretera en ${as[1]} dies.`,
+    q: cs => `Quants obrers caldrien per ${cs[0]} ${cs[1]}?`, qd: (cs, mm) => `Quants obrers ${mm} caldrien per ${cs[0]} ${cs[1]}?`, fq: mm => `Quants obrers ${mm} caldrien?`}),
+  familia: comp({colX: 'Diners (€)', ux: '€', y: as => as[0] * as[1] * P([4, 4.5, 5, 6]),
+    cols: [{nom: 'Persones', rel: 'D', a: () => R(3, 5), b: () => R(2, 7), kR: [1, 2], cond: {num: b => `una família de ${b} persones`, mes: k => `una família amb ${n1(k, 'f')} ${pl(k, 'persona', 'persones')} més`, doble: () => 'una família el doble de gran', igual: () => 'la mateixa família'}},
+      {nom: 'Dies', rel: 'D', a: () => P([7, 10, 14]), b: () => R(3, 30), cond: {num: b => `en ${b} dies`, set: s => `en ${s} setmanes`, doble: () => 'en el doble de dies'}}],
+    base: (as, y) => `Una família de ${as[0]} persones gasta ${f(y)} € en menjar en ${as[1]} dies.`,
+    q: cs => `Quant gastaria ${cs[0]} ${cs[1]}?`, qd: (cs, mm) => `Quant ${mm} gastaria ${cs[0]} ${cs[1]}?`, fq: mm => `Quant ${mm} gastaria?`}),
+  camio: comp({colX: 'Dies', ux: 'dies', dec: 1, y: () => R(3, 6),
+    cols: [{nom: 'Velocitat (km/h)', rel: 'I', a: () => P([70, 80, 90]), b: () => P([60, 75, 90, 100, 120]), k: () => P([10, 20]), cond: {num: b => `a ${b} km/h`, mes: k => `${k} km/h més ràpid`, menys: k => `${k} km/h més a poc a poc`, igual: () => 'a la mateixa velocitat'}},
+      {nom: 'Hores al dia', rel: 'I', a: () => P([5, 6, 8]), b: () => P([4, 6, 8, 9, 10]), kR: [1, 2], cond: {num: b => `durant ${b} hores al dia`, mes: k => `durant ${n1(k, 'f')} ${pl(k, 'hora', 'hores')} més al dia`, menys: k => `durant ${n1(k, 'f')} ${pl(k, 'hora', 'hores')} menys al dia`, doble: () => "durant el doble d'hores al dia", igual: () => 'durant les mateixes hores al dia'}}],
+    base: (as, y) => `Un camió que circula a ${as[0]} km/h durant ${as[1]} hores al dia tarda ${y} dies a fer un recorregut.`,
+    q: cs => `Quants dies tardaria si circulés ${i3(cs)}?`, qd: (cs, mm) => `Quants dies ${mm} tardaria si circulés ${i3(cs)}?`, fq: mm => `Quants dies ${mm} tardaria?`}),
+  maquines: comp({colX: 'Peces', ux: 'peces', dec: 0, y: as => as[0] * as[1] * as[2] * P([10, 20, 25]),
+    cols: [{nom: 'Màquines', rel: 'D', a: () => R(2, 6), b: () => R(1, 8), kR: [1, 3], cond: {num: b => b === 1 ? 'només hi ha una màquina' : `hi ha ${b} màquines`, mes: k => k === 1 ? "s'afegeix una màquina" : `s'afegeixen ${k} màquines`, menys: MENYS_ESPATLLA(false), igual: () => 'hi ha les mateixes màquines'}},
+      {nom: 'Hores al dia', rel: 'D', a: () => P([6, 8]), b: () => P([4, 5, 6, 8, 10]), kR: [1, 2], cond: C_HORES('treballen')},
+      {nom: 'Dies', rel: 'D', a: () => R(3, 6), b: () => R(2, 10), cond: {num: b => `ho fan durant ${b} dies`, doble: () => 'ho fan el doble de dies', igual: () => 'ho fan els mateixos dies'}}],
+    base: (as, y) => `${as[0]} màquines treballant ${as[1]} hores al dia fabriquen ${y} peces en ${as[2]} dies.`,
+    q: cs => `Quantes peces fabricaran si ${i3(cs)}?`, qd: (cs, mm) => `Quantes peces ${mm} fabricaran si ${i3(cs)}?`, fq: mm => `Quantes peces ${mm} fabricaran?`}),
+  aspersors: comp({colX: 'Hores al dia', ux: 'hores al dia', xMax: 24, y: () => R(3, 5),
+    cols: [{nom: 'Aspersors', rel: 'I', a: () => R(5, 9), b: () => R(3, 12), kR: [1, 3], cond: {num: b => `hi ha ${b} aspersors`, menys: k => k === 1 ? "s'espatlla un aspersor" : `s'espatllen ${k} aspersors`, mes: k => k === 1 ? "s'afegeix un aspersor" : `s'afegeixen ${k} aspersors`, igual: () => 'hi ha els mateixos aspersors'}},
+      {nom: 'Dies', rel: 'I', a: () => R(4, 7), b: () => R(3, 10), kR: [1, 2], cond: {num: b => `volen acabar en ${b} dies`, menys: k => `volen acabar ${n1(k, 'm')} ${pl(k, 'dia', 'dies')} abans`, mes: k => `poden acabar ${n1(k, 'm')} ${pl(k, 'dia', 'dies')} més tard`, igual: () => 'volen acabar en els mateixos dies'}}],
+    base: (as, y) => `Per regar un camp, ${as[0]} aspersors funcionant ${y} hores al dia necessiten ${as[1]} dies.`,
+    q: cs => `Quantes hores al dia hauran de funcionar si ${i3(cs)}?`, qd: (cs, mm) => `Quantes hores ${mm} al dia hauran de funcionar si ${i3(cs)}?`, fq: mm => `Quantes hores ${mm} al dia hauran de funcionar?`}),
+  viatge: comp({colX: 'Diners (€)', ux: '€', y: as => as[0] * as[1] * P([20, 25, 30]),
+    cols: [{nom: 'Alumnes', rel: 'D', a: () => R(16, 28), b: () => R(12, 30), kR: [2, 6], cond: {num: b => `hi van ${b} alumnes`, mes: k => `hi van ${k} alumnes més`, menys: k => `hi van ${k} alumnes menys`, igual: () => 'hi van els mateixos alumnes'}},
+      {nom: 'Nits', rel: 'D', a: () => R(2, 4), b: () => R(1, 6), kR: [1, 2], cond: {num: b => `s'hi estan ${n1(b, 'f')} ${pl(b, 'nit', 'nits')}`, mes: k => `s'hi estan ${n1(k, 'f')} ${pl(k, 'nit', 'nits')} més`, menys: k => `s'hi estan ${n1(k, 'f')} ${pl(k, 'nit', 'nits')} menys`, igual: () => "s'hi estan les mateixes nits"}}],
+    base: (as, y) => `L'any passat, ${as[0]} alumnes van gastar ${y} € d'allotjament en un viatge de ${as[1]} nits.`,
+    q: cs => `Quant gastaran enguany si ${i3(cs)}?`, qd: (cs, mm) => `Quant ${mm} gastaran enguany si ${i3(cs)}?`, fq: mm => `Quant ${mm} gastaran?`}),
+  forners: comp({colX: 'Temps (h)', ux: 'h', y: () => R(2, 5),
+    cols: [{nom: 'Forners', rel: 'I', a: () => R(2, 5), b: () => R(1, 8), kR: [1, 2], cond: {num: b => b === 1 ? 'només hi ha un forner' : `hi ha ${b} forners`, mes: k => `n'hi ha ${n1(k)} més`, menys: k => `n'hi ha ${n1(k)} menys`, doble: () => 'hi ha el doble de forners', igual: () => 'hi ha els mateixos forners'}},
+      {nom: 'Barres', rel: 'D', a: () => P([120, 150, 180, 200, 240]), b: () => P([100, 150, 225, 300, 360, 400]), cond: {num: b => `han de fer ${b} barres`, doble: () => 'han de fer el doble de barres', meitat: () => 'han de fer la meitat de barres', igual: () => 'han de fer les mateixes barres'}}],
+    altY: {ok: () => true, base: (as, y) => `${as[0]} forners fan ${as[1]} barres de pa en ${y * 60} minuts.`, nota: y => `${y * 60} minuts = ${y} h`},
+    base: (as, y) => `${as[0]} forners fan ${as[1]} barres de pa en ${y} hores.`,
+    q: cs => `Quant temps tardaran si ${i3(cs)}?`, qd: (cs, mm) => `Quant temps ${mm} tardaran si ${i3(cs)}?`, fq: mm => `Quant temps ${mm} tardaran?`}),
+  pintors: comp({colX: 'Dies', ux: 'dies', dec: 1, y: () => R(4, 8),
+    cols: [{nom: 'Pintors', rel: 'I', a: () => R(3, 6), b: () => R(2, 8), kR: [1, 2], cond: {num: b => `hi ha ${b} pintors`, mes: k => `hi ha ${n1(k, 'm')} ${pl(k, 'pintor', 'pintors')} més`, menys: k => `hi ha ${n1(k, 'm')} ${pl(k, 'pintor', 'pintors')} menys`, igual: () => 'són els mateixos pintors'}},
+      {nom: 'Hores al dia', rel: 'I', a: () => P([6, 8]), b: () => P([4, 5, 6, 10]), kR: [1, 2], cond: C_HORES('treballen')},
+      {nom: 'Pisos', rel: 'D', a: () => R(2, 4), b: () => R(1, 8), cond: {num: b => `han de pintar ${n1(b)} ${pl(b, 'pis', 'pisos')}`, doble: () => 'han de pintar el doble de pisos', igual: () => 'han de pintar els mateixos pisos'}}],
+    base: (as, y) => `${as[0]} pintors treballant ${as[1]} hores al dia pinten ${as[2]} pisos en ${y} dies.`,
+    q: cs => `Quants dies tardaran si ${i3(cs)}?`, qd: (cs, mm) => `Quants dies ${mm} tardaran si ${i3(cs)}?`, fq: mm => `Quants dies ${mm} tardaran?`}),
+  gallines: comp({colX: 'Ous', ux: 'ous', dec: 0, decY: 0, y: as => as[0] * as[1] * P([0.8, 0.9]),
+    cols: [{nom: 'Gallines', rel: 'D', a: () => P([10, 20, 30, 40]), b: () => P([10, 15, 20, 25, 30, 50, 60]), cond: {num: b => `hi ha ${b} gallines`, igual: () => 'hi ha les mateixes gallines', doble: () => 'hi ha el doble de gallines', meitat: () => 'hi ha la meitat de gallines'}},
+      {nom: 'Dies', rel: 'D', a: () => R(4, 8), b: () => R(2, 15), cond: {num: b => `en ${b} dies`, doble: () => 'en el doble de dies'}}],
+    base: (as, y) => `En una granja, ${as[0]} gallines ponen ${y} ous en ${as[1]} dies.`,
+    q: cs => `Quants ous es recolliran ${cs[1]} si ${cs[0]}?`, qd: (cs, mm) => `Quants ous ${mm} es recolliran ${cs[1]} si ${cs[0]}?`, fq: mm => `Quants ous ${mm} es recolliran?`}),
+  diposits: comp({colX: 'Temps (h)', ux: 'h', y: () => R(2, 8),
+    cols: [{nom: 'Aixetes', rel: 'I', a: () => R(2, 5), b: () => R(1, 8), kR: [1, 2], cond: {num: b => b === 1 ? 'només hi ha una aixeta' : `hi ha ${b} aixetes`, mes: k => `obrim ${n1(k, 'f')} ${pl(k, 'aixeta', 'aixetes')} més`, menys: MENYS_ESPATLLA(false), igual: () => 'hi ha les mateixes aixetes'}},
+      {nom: 'Dipòsits', rel: 'D', a: () => R(2, 6), b: () => R(1, 10), cond: {num: b => `han d'omplir ${n1(b)} ${pl(b, 'dipòsit', 'dipòsits')}`, doble: () => "han d'omplir el doble de dipòsits", igual: () => "han d'omplir els mateixos dipòsits"}}],
+    altY: {ok: () => true, base: (as, y) => `${as[0]} aixetes iguals omplen ${as[1]} dipòsits en ${y * 60} minuts.`, nota: y => `${y * 60} minuts = ${y} h`},
+    base: (as, y) => `${as[0]} aixetes iguals omplen ${as[1]} dipòsits en ${y} hores.`,
+    q: cs => `Quant temps tardaran si ${i3(cs)}?`, qd: (cs, mm) => `Quant temps ${mm} tardaran si ${i3(cs)}?`, fq: mm => `Quant temps ${mm} tardaran?`}),
+  // Ordre canviat: la pregunta va primer
+  cavalls() {
+    const c = R(5, 12), d = R(4, 10), r = P([25, 30, 40]), c2 = R(8, 30), d2 = R(5, 15);
+    if (c2 === c || d2 === d) return null;
+    return prop('C', `Quants litres d'aigua beuran ${c2} cavalls en ${d2} dies, si ${c} cavalls en beuen ${c * d * r} L en ${d} dies?`, [col('Cavalls', c2, c, 'D'), col('Dies', d2, d, 'D'), col('Aigua (L)', X, c * d * r, 'X')], c2 * d2 * r, 'L');
+  }
+};
+
+const NO_PROP_COMP = {
+  tovalloles() { const n = R(6, 12), e = R(2, 3), t = P([2, 3]); return noProp(`Al sol, ${n} tovalloles esteses en ${e} estenedors s'assequen en ${t} hores. Quant tardaran a assecar-se ${2 * n} tovalloles en ${2 * e} estenedors?`, `Les tovalloles s'assequen totes alhora: tarden ${t} hores igualment.`); },
+  platja() { const n = R(4, 8), t = P([1.5, 2, 2.5]); return noProp(`${n} amics en 2 cotxes tarden ${f(t)} hores a arribar a la platja. Quant tardaran ${2 * n} amics en 4 cotxes?`, `El temps depèn de la distància i de la velocitat, no de quants amics o cotxes hi van.`); },
+  banda() { const n = R(5, 9), t = P([3, 4, 5]); return noProp(`Una banda de ${n} músics toca una cançó de ${t} minuts. Quant duraria la mateixa cançó tocada per ${2 * n} músics en un escenari el doble de gran?`, `La durada de la cançó no depèn dels músics ni de l'escenari: dura ${t} minuts.`); },
+  rentadores() { const t = P([45, 50, 60]); return noProp(`2 rentadores iguals fan una rentada cadascuna en ${t} minuts. Quant tardaran 4 rentadores a fer una rentada cadascuna?`, `Cada rentadora fa la seva rentada alhora que les altres: tarden ${t} minuts.`); }
+};
+
+/* =========================================================
+   Blocs i puntuació
+   ========================================================= */
+const DOMINI = 100;           // punts per dominar un bloc
+const MAX_FACIL = 90;         // jugant només en Fàcil, cada apartat arriba com a màxim a 90 (nota màxima: 9)
+const PROBLEMES_REPTE = 10;   // problemes del repte final
+const VIDES = 3;
+// Problemes amb trampes especials (ordre canviat, canvis d'unitats fixos): només als nivells mitjà i difícil
+for (const k of ['formatge', 'ampollesHores', 'goteig']) DIRECTES[k].especial = true;
+COMPOSTES.cavalls.especial = true;
+
+const BLOCS = [
+  {id: 'directes', nom: 'Directes', ico: '📈', desc: 'Regles de tres simples directes', punts: 10, pools: [DIRECTES], pN: .2, nPools: [NO_PROP]},
+  {id: 'inverses', nom: 'Inverses', ico: '📉', desc: 'Regles de tres simples inverses', punts: 10, pools: [INVERSES], pN: .2, nPools: [NO_PROP]},
+  {id: 'simples', nom: 'Directes i inverses', ico: '🔀', desc: 'Barreja de simples directes i inverses', punts: 10, pools: [DIRECTES, INVERSES], pN: .2, nPools: [NO_PROP]},
+  {id: 'compostes', nom: 'Compostes', ico: '🧩', desc: 'Regles de tres compostes', punts: 20, pools: [COMPOSTES], pN: .15, nPools: [NO_PROP_COMP, NO_PROP]},
+  {id: 'taules', nom: 'Taules de proporcionalitat', ico: '📊', desc: 'Directa o inversa, constant i completar la taula', punts: 15, kind: 'taula'},
+  {id: 'repartiments', nom: 'Repartiments proporcionals', ico: '🍰', desc: 'Repartiments directes i inversos amb equacions', punts: 20, kind: 'repart'},
+  {id: 'repte', nom: 'Repte final', ico: '🎯', desc: `${PROBLEMES_REPTE} problemes de tot el tema · ${VIDES} vides`, punts: 10, repte: true, pools: [DIRECTES, INVERSES, COMPOSTES, COMPOSTES], pN: .2, nPools: [NO_PROP, NO_PROP_COMP]}
+];
+
+// Repte final: un problema de cada tipus i la resta a l'atzar, en ordre barrejat
+const TIPUS_REPTE = {D: 'directa', I: 'inversa', C: 'composta', N: 'no proporcional', T: 'taula', R: 'repartiment'};
+function plaRepte() {
+  const pla = Object.keys(TIPUS_REPTE);
+  while (pla.length < PROBLEMES_REPTE) pla.push(P(['D', 'I', 'C', 'C', 'T', 'R']));
+  return pla.sort(() => Math.random() - .5);
+}
+function nouProblemaRepte(tipus, recents, nivell) {
+  if (tipus === 'T') return nouProblema(BLOCS.find(b => b.kind === 'taula'), recents, nivell);
+  if (tipus === 'R') return nouProblema(BLOCS.find(b => b.kind === 'repart'), recents, nivell);
+  const pool = {D: DIRECTES, I: INVERSES, C: COMPOSTES}[tipus];
+  return nouProblema({id: 'repte', pools: [pool || DIRECTES], forceN: tipus === 'N', nPools: [NO_PROP, NO_PROP_COMP]}, recents, nivell);
+}
+
+function nouProblema(bloc, recents, nivell = 'mitja') {
+  DIF = DIFICULTATS[nivell];
+  if (bloc.kind) {
+    const pool = bloc.kind === 'taula' ? TAULES : REPARTIMENTS, gen = bloc.kind === 'taula' ? genTaula : genRepart;
+    let claus = Object.keys(pool);
+    if (bloc.kind === 'repart') {
+      const pI = DIF === DIFICULTATS.facil ? 0 : DIF === DIFICULTATS.dificil ? .5 : .35;
+      const rel = Math.random() < pI ? 'I' : 'D';
+      claus = claus.filter(k => pool[k].rel === rel);
+    }
+    for (let intent = 0; intent < 60; intent++) {
+      const clau = P(claus);
+      if (recents.includes(bloc.kind[0] + '-' + clau) && intent < 40) continue;
+      for (let i = 0; i < 400; i++) { const pr = gen(clau); if (pr) return pr; }
+    }
+    throw new Error('No s’ha pogut generar cap problema');
+  }
+  for (let intent = 0; intent < 60; intent++) {
+    const esN = bloc.forceN !== undefined ? bloc.forceN : Math.random() < DIF.pN * (bloc.id === 'compostes' ? .75 : 1);
+    const pool = P(esN ? bloc.nPools : bloc.pools);
+    const totes = Object.keys(pool).filter(k => DIF.especials || !pool[k].especial);
+    const esp = totes.filter(k => pool[k].especial);
+    const clau = esp.length && Math.random() < DIF.pEsp ? P(esp) : P(totes);
+    const id = (pool === DIRECTES ? 'd-' : pool === INVERSES ? 'i-' : pool === COMPOSTES ? 'c-' : 'n-') + clau;
+    if (recents.includes(id) && intent < 50) continue;
+    for (let i = 0; i < 400; i++) {
+      const p = pool[clau]();
+      if (p) { p.id = id; return p; }
+    }
+  }
+  throw new Error('No s’ha pogut generar cap problema');
+}
+
+// El full es queda el màxim de cada categoria i, per tant, no pot baixar. Els punts perduts per errors
+// es guarden com a «deute» en aquest navegador: el domini que es mostra és rècord − deute,
+// i cada encert primer paga el deute i després suma punts nous al full (com al joc dels enters).
+const JOC = 'proporcionalitat-4eso';
+const clauDeute = id => JOC + ':deute:' + (Puntuacions.jugador()?.correu || 'convidat') + ':' + id;
+const deute = id => { try { return Math.max(0, Number(localStorage.getItem(clauDeute(id))) || 0); } catch { return 0; } };
+const posaDeute = (id, v) => { try { v > 0 ? localStorage.setItem(clauDeute(id), String(v)) : localStorage.removeItem(clauDeute(id)); } catch {} };
+const record = id => Puntuacions.record(id) || 0;
+const dominat = id => record(id) >= DOMINI;
+const domini = id => Math.min(DOMINI, Math.max(dominat(id) ? DOMINI : 0, record(id) - deute(id)));
+function guanyaDomini(id, punts) {
+  const d = deute(id), pagat = Math.min(d, punts), nous = punts - pagat;
+  posaDeute(id, d - pagat);
+  const sostre = S.nivellProb === 'facil' ? MAX_FACIL : DOMINI;
+  if (nous > 0 && record(id) < sostre) Puntuacions.desa(id, Math.min(sostre, record(id) + nous), S.partida);
+  if (S.nivellProb === 'facil' && domini(id) >= MAX_FACIL && !dominat(id)) S.topeFacil = true;
+  if (dominat(id)) posaDeute(id, 0);
+}
+function perdDomini(id, punts) {
+  const perduts = Math.min(punts, domini(id) - (dominat(id) ? DOMINI : 0));
+  if (perduts > 0) posaDeute(id, deute(id) + perduts);
+  return Math.max(0, perduts);
+}
+// Nota de la pràctica: mitjana de totes les categories, cadascuna fins a 100 (com els trofeus del perfil)
+const nota = () => BLOCS.reduce((s, b) => s + Math.min(DOMINI, record(b.id)), 0) / BLOCS.length / 10;
+
+/* =========================================================
+   TAULES DE PROPORCIONALITAT
+   Passos: directa o inversa → constant → com es passa d'una magnitud a l'altra (test) → completar la taula
+   ========================================================= */
+const curt = nom => nom.replace(/\s*\(.*\)$/, '');
+const TAULES = {
+  fruita: {rel: 'D', A: 'Massa (kg)', B: 'Preu (€)', as: [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10], k: [1.2, 1.5, 1.8, 2.5, 0.8, 2.4],
+    frase: () => `El preu d'unes ${P(['pomes', 'peres', 'taronges', 'cireres', 'maduixes'])} depèn dels quilos que en comprem.`},
+  cotxe: {rel: 'D', A: 'Temps (h)', B: 'Distància (km)', as: [0.5, 1, 1.5, 2, 2.5, 3, 4, 5], k: [60, 80, 90, 100, 120],
+    frase: () => 'Un cotxe circula sempre a la mateixa velocitat.'},
+  recepta: {rel: 'D', A: 'Persones', B: 'Farina (g)', as: [2, 3, 4, 5, 6, 8, 10, 12], k: [40, 50, 60, 75, 125],
+    frase: () => 'La farina que porta una coca depèn del nombre de persones que en menjaran.'},
+  sou: {rel: 'D', A: 'Hores treballades', B: 'Sou (€)', as: [1, 2, 3, 4, 5, 6, 8, 10, 20], k: [7.5, 8, 9, 10, 12],
+    frase: () => `${cap(P(NOMS))} cobra el mateix per cada hora que treballa.`},
+  aixeta: {rel: 'D', A: 'Temps (min)', B: 'Aigua (L)', as: [1, 2, 4, 5, 10, 15, 20, 30], k: [6, 8, 12, 15, 2.5],
+    frase: () => 'Una aixeta sempre aboca la mateixa quantitat d’aigua cada minut.'},
+  fotocopies: {rel: 'D', A: 'Còpies', B: 'Preu (€)', as: [10, 20, 25, 40, 50, 100, 200], k: [0.05, 0.04, 0.1, 0.08, 0.12],
+    frase: () => 'A la copisteria, cada fotocòpia costa el mateix.'},
+  mapa: {rel: 'D', A: 'Distància al mapa (cm)', B: 'Distància real (km)', as: [1, 2, 3, 4, 5, 7.5, 10, 12], k: [2, 5, 10, 25],
+    frase: () => 'En un mapa, les distàncies estan dibuixades a escala.'},
+  obrers: {rel: 'I', A: 'Obrers', B: 'Dies', as: [1, 2, 3, 4, 5, 6, 8, 10, 12], k: [60, 120, 240, 360],
+    frase: () => 'Uns obrers que treballen al mateix ritme han d’aixecar una paret.'},
+  velocitat: {rel: 'I', A: 'Velocitat (km/h)', B: 'Temps (h)', as: [40, 50, 60, 75, 80, 100, 120, 150], k: [240, 300, 600, 360, 450],
+    frase: () => 'Un viatge sempre té la mateixa distància, però el podem fer a velocitats diferents.'},
+  aixetes: {rel: 'I', A: 'Aixetes', B: 'Temps (h)', as: [1, 2, 3, 4, 5, 6, 8], k: [24, 48, 60, 120],
+    frase: () => 'Volem omplir una piscina amb aixetes iguals.'},
+  grups: {rel: 'I', A: 'Alumnes per grup', B: 'Grups', as: [2, 3, 4, 5, 6, 8, 10, 12], k: [24, 48, 60, 120],
+    frase: () => 'Els alumnes d’un curs es reparteixen en grups iguals.'},
+  caramels: {rel: 'I', A: 'Amics', B: 'Caramels per amic', as: [1, 2, 3, 4, 5, 6, 8, 10], k: [60, 120, 240, 360],
+    frase: () => 'Repartim una bossa de caramels a parts iguals entre uns amics.'},
+  rectangle: {rel: 'I', A: 'Base (cm)', B: 'Altura (cm)', as: [1, 2, 3, 4, 5, 6, 8, 10, 12], k: [24, 36, 48, 60, 72, 120],
+    frase: () => 'Dibuixem rectangles que tenen tots la mateixa àrea.'},
+  pinso: {rel: 'I', A: 'Gossos', B: 'Dies que dura el pinso', as: [1, 2, 3, 4, 5, 6, 8, 10], k: [120, 180, 240],
+    frase: () => 'Un sac de pinso dura més o menys dies segons quants gossos se’l mengen.'}
+};
+
+function genTaula(clau) {
+  const T = TAULES[clau], facil = DIF === DIFICULTATS.facil, dificil = DIF === DIFICULTATS.dificil;
+  const n = facil ? 5 : R(5, 6);
+  const as = [...T.as].sort(() => Math.random() - .5).slice(0, n).sort((a, b) => a - b);
+  const k = P(T.k);
+  const bs = as.map(a => r4(T.rel === 'D' ? a * k : k / a));
+  if (bs.some(b => !bo(b, facil ? 0 : dificil ? 2 : 1))) return null;
+  const generic = dificil && Math.random() < .35;
+  const plens = [...as.keys()].sort(() => Math.random() - .5).slice(0, 2);
+  const amagat = [];
+  as.forEach((_, c) => { if (!plens.includes(c)) amagat.push({r: Math.random() < (facil ? .8 : .6) ? 1 : 0, c}); });
+  const A = generic ? 'A' : T.A, B = generic ? 'B' : T.B;
+  const text = generic
+    ? 'Les magnituds A i B d’aquesta taula són proporcionals. Mira bé els nombres: són directament o inversament proporcionals? Calcula la constant i completa la taula.'
+    : T.frase() + ' Són directament o inversament proporcionals? Calcula la constant i completa la taula.';
+  return {kind: 'taula', tipus: T.rel, text, A, B, as, bs, k: r4(k), amagat, plens, dir: facil ? 'AB' : P(['AB', 'AB', 'BA']), id: 't-' + clau};
+}
+
+// Opcions del test: la bona i tres que s'hi assemblen
+function opcionsTest(p) {
+  const a = curt(p.A), b = curt(p.B);
+  const [de, cap_] = p.dir === 'AB' ? [a, b] : [b, a];
+  let bona, males;
+  if (p.tipus === 'D') {
+    if (p.dir === 'AB') { bona = `${de} · k`; males = [`${de} ÷ k`, `k ÷ ${de}`, `${de} + k`]; }
+    else { bona = `${de} ÷ k`; males = [`${de} · k`, `k ÷ ${de}`, `${de} − k`]; }
+  } else { bona = `k ÷ ${de}`; males = [`${de} · k`, `${de} ÷ k`, `k − ${de}`]; }
+  return {pregunta: `Com calcules «${cap_}» a partir de «${de}»?`, desti: cap_, opcions: [bona, ...males].sort(() => Math.random() - .5), bona};
+}
+
+/* =========================================================
+   REPARTIMENTS PROPORCIONALS
+   Passos: escriure l'equació (amb fitxes) → valor de x → minitaula amb el que toca a cadascú
+   ========================================================= */
+const REPARTIMENTS = {
+  edats: {rel: 'D', mag: 'Edat (anys)', u: '€', reserva: r => `Abans de repartir-los, l'àvia en guarda ${r} € per fer-los un regal a tots.`, a: () => R(4, 16), x: [5, 10, 12, 15, 20, 25],
+    text: (q, T) => `${cap(q.llista)} són ${q.totesNoies ? 'germanes' : 'germans'} i tenen ${q.vals('anys')}. La seva àvia els vol repartir ${T} € de manera directament proporcional a les seves edats. Quant li toca a cadascú?`},
+  negoci: {rel: 'D', mag: 'Diners invertits (€)', u: '€', reserva: r => `Abans de repartir-los, en reserven ${r} € per pagar el lloguer del local.`, a: () => P([200, 300, 400, 500, 600, 800]), x: [0.5, 1.5, 2, 2.5, 3],
+    text: (q, T) => `${cap(q.llista)} munten un petit negoci i hi posen ${q.vals('€')}. Al final de l'any han guanyat ${T} €, que es reparteixen de manera proporcional als diners que hi ha posat cadascú. Quant guanya cadascú?`},
+  hores: {rel: 'D', mag: 'Hores treballades', u: '€', a: () => R(2, 12), x: [8, 10, 12, 15],
+    text: (q, T) => `Per pintar un pis, ${q.llista} hi han treballat ${q.vals('hores')}. Cobren ${T} € en total i se'ls reparteixen de manera proporcional a les hores que ha treballat cadascú. Quant cobra cadascú?`},
+  benzina: {rel: 'D', mag: 'Quilòmetres', u: '€', a: () => 10 * R(2, 12), x: [0.1, 0.15, 0.2, 0.12],
+    text: (q, T) => `${cap(q.llista)} comparteixen cotxe i fan ${q.vals('km')}. La benzina ha costat ${T} € i la paguen de manera proporcional als quilòmetres que ha fet cadascú. Quant ha de pagar cadascú?`},
+  punts: {rel: 'D', mag: 'Punts', u: 'cromos', a: () => R(3, 15), x: [2, 3, 4, 5],
+    text: (q, T) => `En un concurs, ${q.llista} han aconseguit ${q.vals('punts')}. Es reparteixen ${T} cromos de manera proporcional als punts. Quants cromos li toquen a cadascú?`},
+  loteria: {rel: 'D', mag: 'Diners aportats (€)', u: '€', reserva: r => `Abans de repartir-lo, en guarden ${r} € per fer un sopar de celebració.`, a: () => P([5, 10, 15, 20, 25, 30]), x: [40, 50, 100, 120, 250],
+    text: (q, T) => `${cap(q.llista)} juguen junts a la loteria i hi posen ${q.vals('€')}. Els toca un premi de ${T} €, que es reparteixen de manera proporcional al que ha posat cadascú. Quant cobra cadascú?`},
+  faltes: {rel: 'I', mag: 'Faltes', u: '€', reserva: r => `D'aquest premi, ${r} € es destinen a la festa de final de curs.`, a: () => R(2, 6), m: [5, 10, 20],
+    text: (q, T) => `Un premi de ${T} € es reparteix entre ${q.llista} de manera inversament proporcional a les faltes d'assistència que han tingut: ${q.vals('faltes')}. Quant li toca a cadascú?`},
+  cursa: {rel: 'I', mag: 'Temps (min)', u: '€', reserva: r => `D'aquest premi, ${r} € són per comprar les medalles.`, a: () => P([10, 12, 15, 20, 30, 40, 60]), m: [10, 20, 50, 100],
+    text: (q, T) => `En una cursa, ${q.llista} han tardat ${q.vals('minuts')}. Es reparteixen un premi de ${T} € de manera inversament proporcional al temps que ha tardat cadascú (qui va més ràpid, en cobra més). Quant cobra cadascú?`},
+  errors: {rel: 'I', mag: 'Errors', u: 'punts', a: () => R(2, 6), m: [2, 3, 5, 10],
+    text: (q, T) => `En un concurs de preguntes, es reparteixen ${T} punts entre ${q.llista} de manera inversament proporcional als errors que han fet: ${q.vals('errors')}. Quants punts li toquen a cadascú?`},
+  petits: {rel: 'I', mag: 'Edat (anys)', u: 'caramels', a: () => R(2, 12), m: [1, 2, 3, 4],
+    text: (q, T) => `Un avi reparteix ${T} caramels entre ${q.llista}, de manera inversament proporcional a les seves edats (els més petits en reben més). Tenen ${q.vals('anys')}. Quants caramels li toquen a cadascú?`}
+};
+const mcd = (a, b) => b ? mcd(b, a % b) : a;
+const mcm = (a, b) => a / mcd(a, b) * b;
+
+function genRepart(clau) {
+  const T = REPARTIMENTS[clau];
+  const facil = DIF === DIFICULTATS.facil, dificil = DIF === DIFICULTATS.dificil;
+  const n = facil ? R(2, 3) : dificil ? R(3, 4) : 3;
+  const as = [];
+  for (let i = 0; i < 30 && as.length < n; i++) { const a = T.a(); if (!as.includes(a)) as.push(a); }
+  if (as.length < n) return null;
+  let x, parts;
+  if (T.rel === 'D') { x = P(T.x); parts = as.map(a => r4(a * x)); }
+  else { x = as.reduce(mcm, 1) * P(T.m); parts = as.map(a => r4(x / a)); if (x > 5000) return null; }
+  if (parts.some(v => !bo(v, 2))) return null;
+  const total = r4(parts.reduce((s, v) => s + v, 0));
+  if (T.u !== '€' && !Number.isInteger(total)) return null;
+  const noms = [...NOMS].sort(() => Math.random() - .5).slice(0, n);
+  const unitats = {anys: ['any', 'anys'], hores: ['hora', 'hores'], minuts: ['minut', 'minuts'], faltes: ['falta', 'faltes'], errors: ['error', 'errors'], punts: ['punt', 'punts'], km: ['km', 'km'], '€': ['€', '€']};
+  const q = {
+    llista: i3(noms), totesNoies: noms.every(fem),
+    vals: u => i3(as.map(a => `${f(a)} ${pl(a, ...unitats[u])}`)) + ' respectivament'
+  };
+  // Trampa (difícil): una part del total es reserva abans de repartir
+  let reserva = 0, text = T.text(q, f(total));
+  if (dificil && T.reserva && Math.random() < .4) {
+    reserva = P([20, 30, 50, 100]);
+    const t = T.text(q, f(total + reserva)), i = t.lastIndexOf('. ') + 2;
+    text = t.slice(0, i) + T.reserva(reserva) + ' ' + t.slice(i);
+  }
+  // Fitxes per construir l'equació: les bones i les que s'hi assemblen
+  const terme = (a, inv) => ({id: (inv ? 'i' : 'd') + a, a, inv, html: inv ? `<span class="mini"><span>x</span><span>${f(a)}</span></span>` : `${f(a)}x`});
+  const bones = as.map(a => terme(a, T.rel === 'I'));
+  const males = as.map(a => terme(a, T.rel !== 'I')).slice(0, facil ? 1 : n);
+  const fitxes = [...bones, ...males].sort(() => Math.random() - .5);
+  const sumaA = r4(as.reduce((s, a) => s + a, 0));
+  const totals = [...new Set([total, sumaA, ...(reserva ? [r4(total + reserva)] : [])])].sort(() => Math.random() - .5);
+  return {kind: 'repart', tipus: T.rel, text, noms, as, x: r4(x), parts, total, reserva, u: T.u, mag: T.mag, fitxes, bones: bones.map(t => t.id), totals, id: 'r-' + clau};
+}
+
+/* ---------- pintar les taules i els repartiments ---------- */
+function pintaEspecial() {
+  const p = S.prob;
+  const passos = p.kind === 'taula' ? [['tipus', 'Tipus'], ['k', 'Constant'], ['test', 'Com es calcula'], ['omple', 'Completa']]
+    : [['equacio', 'Equació'], ['x', 'Valor de x'], ['parts', 'Repartiment']];
+  const ordre = passos.map(x => x[0]).concat('fet');
+  const o = ordre.indexOf(S.pas);
+  $('#passos').innerHTML = S.rendit || (S.tipusMal && S.bloc.repte) ? '' : passos.map(([id, nom], i) => `<li class="${o === i ? 'actiu' : o > i ? 'fet' : ''}">${o > i ? '✓ ' : ''}${nom}</li>`).join('');
+  $('#enunciat').innerHTML = p.text;
+  const nose = $('#btn-nose');
+  nose.hidden = S.pas === 'fet';
+  nose.textContent = '🤷 No sé fer-ho · ' + (S.bloc.repte ? 'perdo una vida' : `perdo ${Math.round(valorProblema() / 2)} punts`);
+  let h = '';
+  if (!S.rendit && !(S.tipusMal && S.bloc.repte)) h += p.kind === 'taula' ? blocsTaulaProp(o) : blocsRepart(o);
+  if (S.pas === 'fet') h += blocFet();
+  $('#blocs').innerHTML = h;
+}
+
+function taulaPropHtml(o = {}) {
+  const p = S.prob, edit = o.edit;
+  const valor = (r, c) => {
+    const am = p.amagat.some(m => m.r === r && m.c === c);
+    const real = r === 0 ? p.as[c] : p.bs[c];
+    if (!am) return `<td class="dada">${f(real)}</td>`;
+    if (o.solucio) return `<td class="dada nova">${f(real)}</td>`;
+    const key = r + ',' + c, v = S.tcel[key] || '';
+    const act = S.target && S.target.t === 'tc' && S.target.key === key;
+    return `<td><button class="cel ${act ? 'actiu' : ''} ${S.errT.includes(key) ? 'err' : ''}" data-tc="${key}" ${edit ? '' : 'disabled'}>${v || '&nbsp;'}</button></td>`;
+  };
+  return `<div class="taula-wrap"><table class="taula prop">
+    <tr><th class="fila"><b>${curt(p.A)}</b></th>${p.as.map((_, c) => valor(0, c)).join('')}</tr>
+    <tr><th class="fila"><b>${curt(p.B)}</b></th>${p.bs.map((_, c) => valor(1, c)).join('')}</tr></table></div>`;
+}
+
+function blocsTaulaProp(o) {
+  const p = S.prob;
+  let h = '';
+  // 1. Tipus
+  if (S.pas === 'tipus') {
+    h += `<div class="bloc"><h3>1. Directa o inversa?</h3><p class="ajuda">Fixa’t en el context o en els nombres de les columnes que ja estan completes.</p>${taulaPropHtml()}
+      <div class="opcions">${['D', 'I'].map(t => `<button class="opcio" data-tipus="${t}">${NOMS_TIPUS[t]}</button>`).join('')}</div></div>`;
+    return h;
+  }
+  h += `<div class="bloc"><h3>1. Tipus</h3><span class="etiqueta ${S.tipusMal ? 'ko' : 'ok'}">${S.tipusMal ? '✗ Has triat: ' + NOMS_TIPUS[S.tipusTriat] + ' · És: ' + NOMS_TIPUS[p.tipus] : '✓ ' + NOMS_TIPUS[p.tipus]}</span>${msgHtml('tipus')}</div>`;
+  // 2. Constant
+  const a = curt(p.A), b = curt(p.B);
+  const formula = p.tipus === 'D' ? `k = ${b} ÷ ${a}` : `k = ${a} · ${b}`;
+  h += `<div class="bloc"><h3>2. La constant de proporcionalitat</h3>`;
+  if (S.pas === 'k') h += `<p class="ajuda">${p.tipus === 'D' ? 'Com que és directa, el <b>quocient</b> és sempre el mateix' : 'Com que és inversa, el <b>producte</b> és sempre el mateix'}: <b>${formula}</b>. Calcula-la amb una columna completa.</p>`;
+  h += `${S.pas === 'k' ? taulaPropHtml() : ''}<div class="resposta"><span>k =</span><button class="cel ${S.target && S.target.t === 'k' ? 'actiu' : ''} ${S.pas !== 'k' ? 'bo' : ''}" data-kk="1">${S.kval || '&nbsp;'}</button>
+    ${S.pas === 'k' ? '<button class="primary" id="btn-k">Comprova</button>' : ''}</div>${msgHtml('k')}</div>`;
+  if (o < 2) return h;
+  // 3. Test
+  const t = S.test;
+  h += `<div class="bloc"><h3>3. ${t.pregunta}</h3><div class="opcions">${t.opcions.map((op, i) => {
+    const mal = S.opcioMal.includes(i), bona = S.pas !== 'test' && op === t.bona;
+    return `<button class="opcio ${mal ? 'opcio-mal' : ''} ${bona ? 'opcio-bona' : ''}" data-opt="${i}" ${S.pas !== 'test' || mal ? 'disabled' : ''}>${t.desti} = ${op}</button>`;
+  }).join('')}</div>${msgHtml('test')}</div>`;
+  if (o < 3) return h;
+  // 4. Completar
+  h += `<div class="bloc"><h3>4. Completa la taula</h3>`;
+  if (S.pas === 'omple') h += `<p class="ajuda">Toca cada casella buida i escriu-hi el valor (k = ${f(p.k)}).</p>`;
+  h += taulaPropHtml({edit: S.pas === 'omple'});
+  if (S.pas === 'omple') h += `<div class="seguent"><button class="primary" id="btn-omple">Comprova la taula</button></div>`;
+  return h + msgHtml('omple') + `</div>`;
+}
+
+function equacioRepartHtml(edit) {
+  const p = S.prob;
+  const terme = id => p.fitxes.find(t => t.id === id);
+  const esq = S.req.terms.length
+    ? S.req.terms.map((id, i) => (i ? '<span class="per">+</span>' : '') + `<span class="fitxa ${edit ? '' : 'fixa'}" ${edit ? `data-treuterm="${id}"` : ''}>${terme(id).html}</span>`).join('')
+    : '<span class="costat buit">Toca els termes</span>';
+  const dre = S.req.total !== null ? `<span class="fitxa ${edit ? '' : 'fixa'}" ${edit ? 'data-treutot="1"' : ''}>${f(S.req.total)}</span>` : '<span class="costat buit">Total</span>';
+  return `<div class="equacio rep">${esq}<span class="igual">=</span>${dre}</div>`;
+}
+
+function blocsRepart(o) {
+  const p = S.prob;
+  let h = `<div class="bloc"><h3>1. Escriu l'equació</h3>`;
+  if (S.pas === 'equacio') {
+    h += `<p class="ajuda">Si el repartiment és <b>directe</b>, a cadascú li toca la seva dada per x (per exemple, 3x). Si és <b>invers</b>, x dividit per la seva dada (x/3). Toca els termes que calen i el total que es reparteix.</p>
+      <div class="pool">${p.fitxes.filter(t => !S.req.terms.includes(t.id)).map(t => `<span class="fitxa" data-term="${t.id}">${t.html}</span>`).join('')}</div>
+      <div class="pool">${p.totals.map(v => `<span class="fitxa total ${S.req.total === v ? 'sel' : ''}" data-tot="${v}">${f(v)}</span>`).join('')}</div>`;
+  }
+  h += equacioRepartHtml(S.pas === 'equacio');
+  if (S.pas === 'equacio') h += `<div class="seguent"><button class="primary" id="btn-req">Comprova l'equació</button></div>`;
+  h += msgHtml('equacio') + `</div>`;
+  if (o < 1) return h;
+  h += `<div class="bloc"><h3>2. Resol l'equació</h3>`;
+  if (S.pas === 'x') h += `<p class="ajuda">Ajunta els termes i aïlla la x. Pots fer servir la calculadora.</p>`;
+  h += `<div class="resposta"><span>x =</span><button class="cel ${S.target && S.target.t === 'rx' ? 'actiu' : ''} ${S.pas !== 'x' ? 'bo' : ''}" data-rx="1">${S.rx || '&nbsp;'}</button>
+    ${S.pas === 'x' ? '<button class="primary" id="btn-rx">Comprova</button>' : ''}</div>${msgHtml('x')}</div>`;
+  if (o < 2) return h;
+  h += `<div class="bloc"><h3>3. Quant li toca a cadascú?</h3>`;
+  if (S.pas === 'parts') h += `<p class="ajuda">Substitueix la x a la part de cadascú.</p>`;
+  h += `<div class="taula-wrap"><table class="mini-taula parts"><tr><th>Nom</th><th>${curt(p.mag)}</th><th>Part</th><th>Li toca (${p.u})</th></tr>` +
+    p.noms.map((nom, i) => {
+      const act = S.target && S.target.t === 'rp' && S.target.i === i;
+      return `<tr><td>${cap(nom.replace(/^(la|en|l')\s?/, ''))}</td><td>${f(p.as[i])}</td><td>${p.tipus === 'D' ? `${f(p.as[i])}x` : `<span class="mini"><span>x</span><span>${f(p.as[i])}</span></span>`}</td>
+        <td><button class="cel ${act ? 'actiu' : ''} ${S.errP.includes(i) ? 'err' : ''} ${S.pas !== 'parts' ? 'bo' : ''}" data-rp="${i}" ${S.pas === 'parts' ? '' : 'disabled'}>${S.rpart[i] || '&nbsp;'}</button></td></tr>`;
+    }).join('') + `</table></div>`;
+  if (S.pas === 'parts') h += `<div class="seguent"><button class="primary" id="btn-rp">Comprova</button></div>`;
+  return h + msgHtml('parts') + `</div>`;
+}
+
+/* ---------- lògica ---------- */
+function triaTipusTaula(t) {
+  const p = S.prob;
+  S.tipusTriat = t;
+  if (t !== p.tipus) {
+    S.tipusMal = true; S.ratxa = 0;
+    if (S.bloc.repte) { S.vides--; S.pas = 'fet'; pinta(); return; }
+    const perduts = perdDomini(S.bloc.id, Math.round(valorProblema() / 2));
+    S.msg = {bloc: 'tipus', tipus: 'ko', text: `És <b>${NOMS_TIPUS[p.tipus]}</b>: ${p.tipus === 'D' ? 'quan una magnitud es multiplica per un nombre, l’altra també' : 'quan una magnitud es multiplica per un nombre, l’altra es divideix pel mateix nombre'}. ${perduts ? `Perds ${perduts} punts de domini.` : ''} Acaba’l igualment per practicar.`};
+  } else S.msg = {bloc: 'tipus', tipus: 'ok', text: 'Correcte!'};
+  S.pas = 'k'; S.target = {t: 'k'};
+  pinta();
+}
+
+function comprovaK() {
+  const p = S.prob, v = llegeixNum(S.kval);
+  if (isNaN(v)) { S.msg = {bloc: 'k', tipus: 'ko', text: 'Escriu un nombre.'}; pinta(); return; }
+  if (Math.abs(v - p.k) <= Math.max(0.011, p.k * 0.002)) {
+    S.pas = 'test'; S.target = null; S.test = opcionsTest(p);
+    S.msg = {bloc: 'k', tipus: 'ok', text: `Correcte! k = ${f(p.k)}.`};
+    pinta(); $('#blocs .bloc:nth-child(3)')?.scrollIntoView({behavior: 'smooth', block: 'start'}); return;
+  }
+  penalitza(); S.intentsK++;
+  if (S.intentsK >= 3) {
+    S.kval = f(p.k); S.pas = 'test'; S.target = null; S.test = opcionsTest(p);
+    S.msg = {bloc: 'k', tipus: 'ko', text: `La constant era ${f(p.k)}: ${p.tipus === 'D' ? `${f(p.bs[p.plens[0]])} ÷ ${f(p.as[p.plens[0]])}` : `${f(p.as[p.plens[0]])} · ${f(p.bs[p.plens[0]])}`}.`};
+  } else S.msg = {bloc: 'k', tipus: 'ko', text: p.tipus === 'D' ? 'No és correcte. A la directa, la constant és el quocient de les dues magnituds.' : 'No és correcte. A la inversa, la constant és el producte de les dues magnituds.'};
+  pinta();
+}
+
+function triaOpcio(i) {
+  const t = S.test;
+  if (t.opcions[i] === t.bona) {
+    S.pas = 'omple'; S.msg = {bloc: 'test', tipus: 'ok', text: 'Correcte!'};
+    const m = S.prob.amagat[0]; S.target = {t: 'tc', key: m.r + ',' + m.c};
+    pinta(); $('#blocs .bloc:nth-child(4)')?.scrollIntoView({behavior: 'smooth', block: 'start'}); return;
+  }
+  penalitza(); S.opcioMal.push(i);
+  S.msg = {bloc: 'test', tipus: 'ko', text: 'No és aquesta. Prova-ho amb una columna completa: et dona el valor que hi ha a la taula?'};
+  pinta();
+}
+
+function comprovaOmple() {
+  const p = S.prob;
+  S.errT = p.amagat.filter(m => !igual(llegeixNum(S.tcel[m.r + ',' + m.c]), m.r === 0 ? p.as[m.c] : p.bs[m.c])).map(m => m.r + ',' + m.c);
+  if (!S.errT.length) { acabaProblema(); return; }
+  const buides = p.amagat.some(m => !S.tcel[m.r + ',' + m.c]);
+  if (!buides) penalitza();
+  S.msg = {bloc: 'omple', tipus: 'ko', text: buides ? 'Encara hi ha caselles buides.' : 'Hi ha caselles que no són correctes (en vermell).'};
+  pinta();
+}
+
+function comprovaReq() {
+  const p = S.prob;
+  const tria = [...S.req.terms].sort().join(), bona = [...p.bones].sort().join();
+  let text = null;
+  if (!S.req.terms.length) text = 'Toca els termes de l’equació.';
+  else if (S.req.total === null) text = 'Falta el total, a la dreta de l’igual.';
+  else if (tria !== bona) {
+    const malTipus = S.req.terms.some(id => !p.bones.includes(id));
+    text = malTipus ? `Revisa els termes: és un repartiment <b>${p.tipus === 'D' ? 'directament' : 'inversament'}</b> proporcional?` : 'Hi ha d’haver un terme per a cada persona.';
+  } else if (!igual(S.req.total, p.total)) text = p.reserva ? 'Revisa el total: abans de repartir n’han guardat una part.' : 'Revisa el total: què és el que es reparteix?';
+  if (text) { if (S.req.terms.length && S.req.total !== null) penalitza(); S.msg = {bloc: 'equacio', tipus: 'ko', text}; pinta(); return; }
+  S.pas = 'x'; S.target = {t: 'rx'};
+  S.msg = {bloc: 'equacio', tipus: 'ok', text: 'Equació correcta!'};
+  pinta(); $('#blocs .bloc:nth-child(2)')?.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function comprovaRx() {
+  const p = S.prob, v = llegeixNum(S.rx);
+  if (isNaN(v)) { S.msg = {bloc: 'x', tipus: 'ko', text: 'Escriu un nombre.'}; pinta(); return; }
+  if (Math.abs(v - p.x) <= Math.max(0.011, p.x * 0.002)) {
+    S.pas = 'parts'; S.target = {t: 'rp', i: 0};
+    S.msg = {bloc: 'x', tipus: 'ok', text: 'Correcte!'};
+    pinta(); $('#blocs .bloc:nth-child(3)')?.scrollIntoView({behavior: 'smooth', block: 'start'}); return;
+  }
+  penalitza(); S.intentsX++;
+  if (S.intentsX >= 3) { S.rx = f(p.x); S.pas = 'parts'; S.target = {t: 'rp', i: 0}; S.msg = {bloc: 'x', tipus: 'ko', text: `La x valia ${f(p.x)}.`}; }
+  else S.msg = {bloc: 'x', tipus: 'ko', text: p.tipus === 'D' ? 'No és correcte. Suma els coeficients de la x i divideix el total entre aquesta suma.' : 'No és correcte. Suma les fraccions (1/a + 1/b + …) i divideix el total entre aquesta suma.'};
+  pinta();
+}
+
+function comprovaParts() {
+  const p = S.prob;
+  S.errP = p.parts.map((v, i) => igual(llegeixNum(S.rpart[i]), v) || Math.abs(llegeixNum(S.rpart[i]) - v) <= 0.011 ? -1 : i).filter(i => i >= 0);
+  if (!S.errP.length) { acabaProblema(); return; }
+  const buides = p.parts.some((_, i) => !S.rpart[i]);
+  if (!buides) penalitza();
+  S.msg = {bloc: 'parts', tipus: 'ko', text: buides ? 'Encara hi ha caselles buides.' : 'Hi ha parts que no són correctes (en vermell).'};
+  pinta();
+}
+
+/* ---------- explicacions pas a pas ---------- */
+function explTaula() {
+  const p = S.prob, a = curt(p.A), b = curt(p.B);
+  const [c1, c2] = p.plens;
+  const op = p.tipus === 'D'
+    ? `${f(p.bs[c1])} ÷ ${f(p.as[c1])} = ${f(p.k)} i ${f(p.bs[c2])} ÷ ${f(p.as[c2])} = ${f(p.k)}: el <b>quocient</b> sempre és el mateix`
+    : `${f(p.as[c1])} · ${f(p.bs[c1])} = ${f(p.k)} i ${f(p.as[c2])} · ${f(p.bs[c2])} = ${f(p.k)}: el <b>producte</b> sempre és el mateix`;
+  const calc = p.amagat.map(m => {
+    const fila = m.r === 0 ? a : b, real = m.r === 0 ? p.as[m.c] : p.bs[m.c], altre = m.r === 0 ? p.bs[m.c] : p.as[m.c];
+    const expr = p.tipus === 'I' ? `${f(p.k)} ÷ ${f(altre)}` : m.r === 1 ? `${f(altre)} · ${f(p.k)}` : `${f(altre)} ÷ ${f(p.k)}`;
+    return `${fila} = ${expr} = <b>${f(real)}</b>`;
+  });
+  return `<ol class="expl" id="explicacio">
+    <li><b>Directa o inversa?</b> ${op}. Per tant, és <b>${p.tipus === 'D' ? 'directa' : 'inversa'}</b>.</li>
+    <li><b>La constant:</b> ${p.tipus === 'D' ? `k = ${b} ÷ ${a}` : `k = ${a} · ${b}`} = <b>${f(p.k)}</b>.</li>
+    <li><b>Com es passa d’una a l’altra:</b> ${p.tipus === 'D' ? `${b} = ${a} · k i ${a} = ${b} ÷ k` : `${b} = k ÷ ${a} i ${a} = k ÷ ${b}`}.</li>
+    <li><b>Completa la taula:</b><ul>${calc.map(c => `<li>${c}</li>`).join('')}</ul>${taulaPropHtml({solucio: true})}</li>
+  </ol>`;
+}
+
+function explRepart() {
+  const p = S.prob, D = p.tipus === 'D';
+  const termes = p.as.map(a => D ? `${f(a)}x` : `<span class="mini"><span>x</span><span>${f(a)}</span></span>`).join(' + ');
+  const suma = D ? r4(p.as.reduce((s, a) => s + a, 0)) : null;
+  const pas3 = D
+    ? `${f(suma)}x = ${f(p.total)} → x = ${f(p.total)} ÷ ${f(suma)} = <b>${f(p.x)}</b>`
+    : `x · (${p.as.map(a => `1/${f(a)}`).join(' + ')}) = ${f(p.total)} → x = ${f(p.total)} ÷ (${p.as.map(a => `1/${f(a)}`).join(' + ')}) = <b>${f(p.x)}</b>`;
+  return `<ol class="expl" id="explicacio">
+    <li><b>Directe o invers?</b> És un repartiment <b>${D ? 'directament' : 'inversament'}</b> proporcional: a cadascú li toca ${D ? 'la seva dada per x' : 'x dividit per la seva dada'}.${D ? '' : ' Qui té la dada més petita, en rep més.'}</li>
+    <li><b>L’equació:</b> la suma de totes les parts és el total${p.reserva ? ` (compte: ${f(p.total + p.reserva)} − ${p.reserva} = ${f(p.total)}, perquè la reserva no es reparteix)` : ''}: <span class="eq-mini">${termes} = ${f(p.total)}</span></li>
+    <li><b>Resol l’equació:</b> <span class="eq-mini">${pas3}</span></li>
+    <li><b>Calcula cada part:</b><ul>${p.noms.map((n, i) => `<li>${cap(n)}: ${D ? `${f(p.as[i])} · ${f(p.x)}` : `${f(p.x)} ÷ ${f(p.as[i])}`} = <b>${f(p.parts[i])} ${p.u}</b></li>`).join('')}</ul></li>
+    <li><b>Comprova:</b> ${p.parts.map(f).join(' + ')} = ${f(p.total)} ✓</li>
+  </ol>`;
+}
+
+/* =========================================================
+   Estat
+   ========================================================= */
+const NOMS_TIPUS = {N: 'No és proporcional', D: 'Directa', I: 'Inversa', C: 'Composta'};
+const clauNivell = () => JOC + ':nivell';
+const S = {nivell: 'mitja', nivellSeguent: null, nivellProb: 'mitja', bloc: null, partida: null, recents: [], num: 0, vides: VIDES, punts: 0, ratxa: 0, prob: null, pas: 'tipus', target: null, msg: null};
+
+/* ---------- Nivell de dificultat ---------- */
+function desaNivell() { try { localStorage.setItem(clauNivell(), S.nivell); } catch {} }
+function carregaNivell() { try { const n = localStorage.getItem(clauNivell()); if (DIFICULTATS[n]) S.nivell = n; } catch {} }
+function pintaNivells() {
+  const html = Object.entries(DIFICULTATS).map(([id, d]) =>
+    `<button type="button" data-nivell="${id}" aria-pressed="${S.nivell === id}" class="${S.nivellSeguent === id ? 'pendent' : ''}" title="${d.desc}">${d.nom} ×${f(d.mult)}</button>`).join('');
+  $('#nivells-menu').innerHTML = html; $('#nivells-joc').innerHTML = html;
+  $('#nivell-desc').textContent = DIFICULTATS[S.nivell].desc;
+}
+function triaNivell(n) {
+  const enCurs = !$('#play').hidden && S.prob && S.pas !== 'fet';
+  if (enCurs) {
+    S.nivellSeguent = n === S.nivell ? null : n;
+    const av = $('#avis-nivell');
+    av.hidden = !S.nivellSeguent;
+    av.textContent = S.nivellSeguent ? `El nivell ${DIFICULTATS[n].nom} s’aplicarà a l’exercici següent. Aquest l’acabes amb el nivell ${DIFICULTATS[S.nivellProb].nom}.` : '';
+  } else {
+    S.nivell = n; S.nivellSeguent = null; desaNivell();
+    $('#avis-nivell').hidden = true;
+    if (!$('#home').hidden) { pintaMenu(); return; }
+  }
+  pintaNivells();
+}
+
+function mostra(id) {
+  for (const s of ['home', 'play', 'end']) $('#' + s).hidden = s !== id;
+  tancaTeclat();
+  window.scrollTo(0, 0);
+}
+
+function pintaMenu() {
+  pintaNivells();
+  const n = nota();
+  $('#nota').innerHTML = `<strong>${n.toLocaleString('ca', {maximumFractionDigits: 1})}</strong><small>Nota de la pràctica: és la mitjana dels ${BLOCS.length} apartats. Per tenir un 10, domina els ${BLOCS.length - 1} blocs i fes 100 punts en una ronda del repte final. Si només jugues en Fàcil, la nota màxima és un 9.</small>`;
+  $('#menu').innerHTML = BLOCS.map(b => {
+    if (b.repte) {
+      const r = Math.min(DOMINI, record(b.id));
+      return `<button class="tile repte ${r >= DOMINI ? 'done' : ''}" data-bloc="${b.id}"><span class="ico">${b.ico}</span><strong>${b.nom}</strong><small>${b.desc}</small><progress max="100" value="${r}"></progress><small>Millor ronda: ${r} / 100${r >= DOMINI ? ' 🏆' : ''}</small></button>`;
+    }
+    const m = domini(b.id);
+    const sostreFacil = m >= MAX_FACIL && m < DOMINI ? ' · per arribar a 100, juga en Mitjà o Difícil' : '';
+    return `<button class="tile ${m >= DOMINI ? 'done' : ''}" data-bloc="${b.id}"><span class="ico">${b.ico}</span><strong>${b.nom}</strong><small>${b.desc}</small><progress max="100" value="${m}"></progress><small>${m >= DOMINI ? '✅ Dominat' : 'Domini: ' + m + ' / 100' + (sostreFacil || ' · ' + Math.round(b.punts * DIFICULTATS[S.nivell].mult) + ' punts per problema')}</small></button>`;
+  }).join('');
+  mostra('home');
+}
+
+function comença(id) {
+  S.bloc = BLOCS.find(b => b.id === id);
+  S.partida = Puntuacions.novaPartida();
+  S.recents = []; S.num = 0; S.ratxa = 0; S.vides = VIDES; S.punts = 0;
+  S.pla = S.bloc.repte ? plaRepte() : null;
+  // Als blocs es desa el domini actual: així la sessió queda registrada al full encara que no s'hi guanyi cap punt
+  if (!S.bloc.repte) Puntuacions.desa(id, record(id), S.partida);
+  $('#btn-enrere').textContent = S.bloc.repte ? 'Acaba i desa la ronda' : '← Blocs';
+  mostra('play');
+  seguent();
+}
+
+function surt() {
+  if (S.bloc.repte) { acabaRonda(); return; }
+  Puntuacions.desaAra();
+  pintaMenu();
+}
+
+function seguent() {
+  if (S.bloc.repte && (S.num >= PROBLEMES_REPTE || S.vides <= 0)) { acabaRonda(); return; }
+  if (S.nivellSeguent) { S.nivell = S.nivellSeguent; S.nivellSeguent = null; desaNivell(); }
+  S.nivellProb = S.nivell;
+  $('#avis-nivell').hidden = true;
+  pintaNivells();
+  const pend = S.bloc.repte ? null : llegeixPendent(S.bloc.id);
+  if (pend) S.nivellProb = pend.nivellProb;
+  const p = pend ? pend.prob : S.bloc.repte ? nouProblemaRepte(S.pla[S.num], S.recents, S.nivell) : nouProblema(S.bloc, S.recents, S.nivell);
+  S.recents = [p.id, ...S.recents].slice(0, 5);
+  const n = p.cols ? p.cols.length : 0;
+  Object.assign(S, {
+    prob: p, pas: p.kind === 'repart' ? 'equacio' : 'tipus', tipusTriat: null,
+    kval: '', intentsK: 0, test: null, opcioMal: [], tcel: {}, errT: [], req: {terms: [], total: null}, rx: '', intentsX: 0, rpart: [], errP: [], tipusMal: false, rendit: false, errors: 0, guanyats: 0,
+    capçal: Array(n).fill(null), cel: [Array(n).fill(''), Array(n).fill('')],
+    pool: p.cols ? p.cols.map((_, i) => i).sort(() => Math.random() - .5) : [],
+    sel: null, errTaula: null, eq: {L: null, R: []}, errEq: [], resp: '', resp2: '',
+    intentsResp: 0, intentsResp2: 0, target: null, msg: null, nouDomini: false, topeFacil: false, fX: 1, uX: null
+  });
+  if (pend) {
+    Object.assign(S, {tipusMal: pend.tipusMal, tipusTriat: pend.tipusTriat, errors: pend.errors || 0});
+    if (pend.tipusMal) { S.pas = p.kind === 'taula' ? 'k' : 'taula'; S.target = p.kind === 'taula' ? {t: 'k'} : {t: 'cel', r: 0, p: 0}; }
+    S.msg = {bloc: pend.tipusMal ? 'tipus' : '', tipus: 'info', text: 'Continues el problema que havies deixat a mitges.'};
+    $('#avis-nivell').hidden = false;
+    $('#avis-nivell').textContent = `Continues el problema que havies deixat a mitges (nivell ${DIFICULTATS[S.nivellProb].nom}).`;
+  }
+  S.num++;
+  tancaTeclat();
+  pinta();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function acabaRonda() {
+  Puntuacions.desa('repte', S.punts, S.partida);
+  Puntuacions.desaAra();
+  const r = Math.min(DOMINI, record('repte'));
+  $('#final').innerHTML = `<h2>${S.vides <= 0 ? 'T’has quedat sense vides' : 'Ronda acabada'}</h2>
+    <div class="gran">${S.punts}</div><p>punts en aquesta ronda</p>
+    <p>🎯 La teva millor ronda: <b>${r}</b> / 100${r >= DOMINI ? ' 🏆' : ''}</p>
+    <p>Nota de la pràctica: <b>${nota().toLocaleString('ca', {maximumFractionDigits: 1})}</b></p>
+    <div class="botons"><button class="primary" data-bloc="repte">Torna-hi</button><button id="btn-menu">← Blocs</button></div>`;
+  mostra('end');
+}
+
+/* =========================================================
+   Pintar
+   ========================================================= */
+// Al repte, un problema en Fàcil val 9: una ronda perfecta en Fàcil fa 90 punts
+const valorProblema = () => S.bloc.repte && S.nivellProb === 'facil' ? 9 : S.bloc.punts * DIFICULTATS[S.nivellProb].mult;
+const PASSOS = [['tipus', 'Tipus'], ['taula', 'Taula'], ['equacio', 'Equació'], ['calcula', 'Resultat']];
+const ORDRE = {tipus: 0, taula: 1, equacio: 2, calcula: 3, final: 3, fet: 4};
+
+function pintaHud() {
+  const b = S.bloc;
+  if (b.repte) {
+    $('#hud-l1').textContent = 'Punts de la ronda'; $('#hud-1').textContent = S.punts;
+    $('#hud-l2').textContent = 'Vides'; $('#hud-2').innerHTML = `<span id="hud-vides">${'❤'.repeat(Math.max(0, S.vides))}${'♡'.repeat(VIDES - Math.max(0, S.vides))}</span>`;
+    $('#comptador').textContent = `Problema ${S.num} de ${PROBLEMES_REPTE} · ${DIFICULTATS[S.nivellProb].nom}`;
+  } else {
+    $('#hud-l1').textContent = 'Domini'; $('#hud-1').textContent = domini(b.id) + ' / 100';
+    $('#hud-l2').textContent = 'Aquest problema';
+    $('#hud-2').textContent = S.pas === 'fet' ? '+' + S.guanyats : S.tipusMal ? '0 punts' : 'fins a ' + Math.round(puntsPossibles()) + ' punts';
+    $('#comptador').textContent = b.ico + ' ' + b.nom + ' · ' + DIFICULTATS[S.nivellProb].nom;
+  }
+  $('#hud-3').textContent = S.ratxa;
+}
+const puntsPossibles = () => {
+  const v = valorProblema();
+  if (S.prob.tipus === 'N') return S.bloc.repte ? v : v / 2;
+  return Math.max(v / 5, v - S.errors * v / 5);
+};
+
+function pinta() {
+  pintaHud();
+  desaPendent();
+  if (S.prob.kind) { pintaEspecial(); pintaTeclat(); return; }
+  const p = S.prob, o = ORDRE[S.pas];
+  const curt = p.tipus === 'N' || S.rendit || (S.tipusMal && S.bloc.repte);
+  $('#passos').innerHTML = PASSOS.map(([id, nom], i) => {
+    if ((curt && i > 0) || S.rendit) return '';
+    const cls = o === i ? 'actiu' : o > i ? 'fet' : '';
+    return `<li class="${cls}">${o > i ? '✓ ' : ''}${nom}</li>`;
+  }).join('');
+  $('#enunciat').innerHTML = p.text;
+  const nose = $('#btn-nose');
+  nose.hidden = S.pas === 'fet';
+  nose.textContent = '🤷 No sé fer-ho · ' + (S.bloc.repte ? 'perdo una vida' : `perdo ${Math.round(valorProblema() / 2)} punts`);
+  let h = blocTipus();
+  if (!curt && o >= 1) h += blocTaula();
+  if (!curt && o >= 2) h += blocEquacio();
+  if (!curt && o >= 3) h += blocCalcula();
+  if (S.pas === 'fet') h += blocFet();
+  $('#blocs').innerHTML = h;
+  pintaTeclat();
+}
+
+const msgHtml = bloc => S.msg && S.msg.bloc === bloc ? `<p class="missatge ${S.msg.tipus}">${S.msg.text}</p>` : '';
+
+function blocTipus() {
+  if (S.rendit) return '';
+  if (S.pas === 'tipus') {
+    return `<div class="bloc"><h3>1. Quin tipus de problema és?</h3>
+      <p class="ajuda">${S.bloc.repte ? 'Si t’equivoques, perds una vida.' : 'Si t’equivoques, perds punts de domini.'}</p>
+      <div class="opcions">${['N', 'D', 'I', 'C'].map(t => `<button class="opcio" data-tipus="${t}">${NOMS_TIPUS[t]}</button>`).join('')}</div></div>`;
+  }
+  const ok = !S.tipusMal;
+  return `<div class="bloc"><h3>1. Tipus</h3>
+    <span class="etiqueta ${ok ? 'ok' : 'ko'}">${ok ? '✓ ' + NOMS_TIPUS[S.tipusTriat] : '✗ Has triat: ' + NOMS_TIPUS[S.tipusTriat] + ' · És: ' + NOMS_TIPUS[S.prob.tipus]}</span>
+    ${msgHtml('tipus')}</div>`;
+}
+
+function blocTaula() {
+  const p = S.prob, n = p.cols.length, edit = S.pas === 'taula', tria = S.pas === 'equacio';
+  const err = S.errTaula || {cel: []};
+  const usades = new Set([S.eq.L, ...S.eq.R.map(r => r.p)].filter(v => v !== null));
+  let h = `<div class="bloc"><h3>2. La taula</h3>`;
+  if (edit) h += `<p class="ajuda">Arrossega (o toca) els noms fins a les caselles de dalt. Després toca cada casella i escriu-hi el nombre. A la fila de dalt va la situació on falta la dada: escriu-hi la <b>x</b>.</p>
+    <div class="pool" data-drop="pool">${S.pool.map(c => `<span class="xip ${S.sel === c ? 'sel' : ''}" data-xip="${c}">${curt(p.cols[c].nom)}</span>`).join('')}</div>`;
+  if (tria) h += `<p class="ajuda">Toca una columna per posar-la a l'equació (o arrossega-la pel nom).</p>`;
+  h += `<div class="taula-wrap"><table class="taula ${tria ? 'triable' : ''}"><thead><tr><th></th>`;
+  for (let i = 0; i < n; i++) {
+    const c = S.capçal[i];
+    h += `<th class="slot-h ${c !== null ? 'ple' : ''} ${tria ? 'col-p' : ''}" data-drop="cap" data-p="${i}" ${tria ? `data-colp="${i}"` : ''}>${c !== null ? `<span class="xip" data-xip="${c}" data-de="${i}" ${tria ? `data-arr="${i}"` : ''}>${curt(p.cols[c].nom)}</span>` : 'Deixa aquí un nom'}</th>`;
+  }
+  h += `</tr></thead><tbody>`;
+  const etiq = ['<b>Fila 1</b><span class="sub"><br>la pregunta (x)</span>', '<b>Fila 2</b><span class="sub"><br>el que coneixem</span>'];
+  for (let r = 0; r < 2; r++) {
+    h += `<tr><th class="fila">${etiq[r]}</th>`;
+    for (let i = 0; i < n; i++) {
+      const act = S.target && S.target.t === 'cel' && S.target.r === r && S.target.p === i;
+      h += `<td class="${tria ? 'col-p' : ''} ${usades.has(i) ? 'usada' : ''}" ${tria ? `data-colp="${i}"` : ''}><button class="cel ${act ? 'actiu' : ''} ${err.cel.includes(r + ',' + i) ? 'err' : ''}" data-cel="${r},${i}" ${edit ? '' : 'tabindex="-1"'}>${S.cel[r][i] || '&nbsp;'}</button></td>`;
+    }
+    h += `</tr>`;
+  }
+  h += `</tbody></table></div>`;
+  if (edit) h += `<div class="seguent"><button class="primary" id="btn-taula">Comprova la taula</button></div>`;
+  return h + msgHtml('taula') + `</div>`;
+}
+
+function fraccio(pos, o = {}) {
+  const c = S.prob.cols[S.capçal[pos]];
+  let dalt = S.cel[0][pos], baix = S.cel[1][pos];
+  if (o.gir) [dalt, baix] = [baix, dalt];
+  const esX = c.rel === 'X';
+  const tag = esX ? '' : `<span class="tag ${o.gir ? 'i' : ''}">${o.gir ? 'I' : 'D'}</span>`;
+  const treu = o.edit ? `<button class="treu" data-treu="${pos}" aria-label="Treu">×</button>` : '';
+  return `<span class="fr ${esX ? 'x' : ''} ${o.err ? 'err' : ''} ${o.edit ? '' : 'fixa'}" ${o.edit ? `data-fr="${pos}"` : ''} title="${c.nom}">${tag}<span class="d">${dalt}</span><span class="n">${baix}</span>${treu}</span>`;
+}
+
+function blocEquacio() {
+  const edit = S.pas === 'equacio';
+  let h = `<div class="bloc"><h3>3. L'equació</h3>`;
+  if (edit) h += `<p class="ajuda">A l'esquerra, la columna de la <b>x</b>. A la dreta, les altres. Toca una fracció per girar-la: <b>D</b> si és directa, <b>I</b> si és inversa.</p>`;
+  h += `<div class="equacio" data-drop="eq">`;
+  h += S.eq.L !== null ? `<div class="costat" data-drop="eqL">${fraccio(S.eq.L, {edit, err: S.errEq.includes('L')})}</div>` : `<div class="costat buit" data-drop="eqL">Columna<br>de la x</div>`;
+  h += `<span class="igual">=</span>`;
+  h += S.eq.R.length
+    ? `<div class="costat" data-drop="eqR">${S.eq.R.map((r, i) => (i ? '<span class="per">·</span>' : '') + fraccio(r.p, {gir: r.gir, edit, err: S.errEq.includes(r.p)})).join('')}</div>`
+    : `<div class="costat buit" data-drop="eqR">Les altres<br>columnes</div>`;
+  h += `</div>`;
+  if (edit) h += `<div class="seguent"><button class="primary" id="btn-eq">Comprova l'equació</button></div>`;
+  return h + msgHtml('equacio') + `</div>`;
+}
+
+function blocCalcula() {
+  const p = S.prob, editX = S.pas === 'calcula', editF = S.pas === 'final';
+  let h = `<div class="bloc"><h3>4. Resultat</h3>`;
+  if (editX) h += `<p class="ajuda">Calcula el valor de la x amb la calculadora. Si no és exacte, arrodoneix a les centèsimes.</p>`;
+  const act = S.target && S.target.t === 'resp';
+  h += `<div class="resposta"><span>x =</span><button class="cel ${act ? 'actiu' : ''} ${!editX ? 'bo' : ''}" data-resp="1">${S.resp || '&nbsp;'}</button><span class="unitat">${S.uX || p.ux}</span>`;
+  if (editX) h += `<button class="primary" id="btn-resp">Calcula el nombre</button>`;
+  h += `</div>` + msgHtml('calcula');
+  if (p.final && (S.pas === 'final' || S.pas === 'fet')) {
+    const act2 = S.target && S.target.t === 'resp2';
+    h += `<hr style="border:0;border-top:1px solid var(--border);margin:16px 0">
+      <p class="pregunta-final">Compte! La pregunta era: <b>${p.final.pregunta}</b></p>
+      <div class="resposta"><button class="cel ${act2 ? 'actiu' : ''} ${!editF ? 'bo' : ''}" data-resp="2">${S.resp2 || '&nbsp;'}</button><span class="unitat">${S.uX && p.final.unitat === p.ux ? S.uX : p.final.unitat}</span>
+      ${editF ? `<button class="primary" id="btn-resp2">Comprova</button>` : ''}</div>` + msgHtml('final');
+  }
+  return h + `</div>`;
+}
+
+function solucioHtml() {
+  const p = S.prob, xc = p.cols.find(c => c.rel === 'X');
+  const mini = (a, b) => `<span class="mini"><span>${a}</span><span>${b}</span></span>`;
+  const frs = p.cols.filter(c => c.rel !== 'X').map(c => c.rel === 'I' ? mini(f(c.v2), f(c.v1)) : mini(f(c.v1), f(c.v2))).join(' · ');
+  return `<div class="solucio">Solució: <span class="eq-mini">${mini('x', f(xc.v2))} = ${frs} → x = ${f(p.x)} ${p.ux}</span>${p.final ? `<br>Resposta: ${f(p.final.valor)} ${p.final.unitat}` : ''}${p.unitats ? `<br>Unitats: ${p.unitats}.` : ''}${p.nota ? `<br>${p.nota}` : ''}</div>`;
+}
+
+function blocFet() {
+  const p = S.prob, b = S.bloc;
+  let h = `<div class="bloc">`;
+  if (S.rendit) {
+    h += `<p class="missatge info">${b.repte ? 'Has perdut una vida' : `Has perdut ${Math.round(valorProblema() / 2)} punts de domini`}. Així es resol, pas a pas:</p>` + explicacioHtml();
+  } else if (p.tipus === 'N') {
+    h += !S.tipusMal ? `<p class="missatge ok">✓ Molt bé! No és proporcional. ${p.expl} <b>+${S.guanyats} punts</b></p>` : `<p class="missatge ko">✗ No és proporcional. ${p.expl}</p>`;
+  } else if (S.tipusMal && b.repte) {
+    h += `<p class="missatge ko">Has perdut una vida. Així es resol, pas a pas:</p>` + explicacioHtml();
+  } else if (S.tipusMal) {
+    h += `<p class="missatge info">Problema acabat. Aquest no suma punts perquè t'has equivocat de tipus.</p>` + (p.kind ? explicacioHtml() : solucioHtml());
+  } else if (p.kind) {
+    h += `<p class="missatge ok">✓ Problema resolt! <b>+${S.guanyats} punts</b></p><details class="resolucio"><summary>Veure la resolució pas a pas</summary>${explicacioHtml()}</details>`;
+  } else {
+    h += `<p class="missatge ok">✓ Problema resolt! <b>+${S.guanyats} punts</b></p>` + solucioHtml();
+  }
+  if (S.topeFacil) h += `<p class="missatge info">Has arribat a ${MAX_FACIL} punts, el màxim del nivell Fàcil. Per arribar a 100 i dominar el bloc, passa a Mitjà o Difícil.</p>`;
+  if (S.nouDomini) h += `<p class="missatge ok">🏆 Has dominat el bloc «${b.nom}»! Pots continuar practicant o provar un altre bloc.</p>`;
+  const final = b.repte && (S.num >= PROBLEMES_REPTE || S.vides <= 0);
+  h += `<div class="seguent">${final ? `<button class="primary" id="btn-seguent">Veure el resultat</button>` : `<button class="primary" id="btn-seguent">Següent problema →</button>`}</div></div>`;
+  return h;
+}
+
+/* =========================================================
+   Lògica dels passos
+   ========================================================= */
+const RAONS = {
+  N: 'les magnituds no són proporcionals.',
+  D: 'si una magnitud augmenta, l’altra també augmenta en la mateixa proporció.',
+  I: 'si una magnitud augmenta, l’altra disminueix en la mateixa proporció.',
+  C: 'hi ha més de dues magnituds que canvien.'
+};
+
+function triaTipus(t) {
+  const p = S.prob, b = S.bloc, acceptats = p.acceptat || [p.tipus];
+  S.tipusTriat = t;
+  if (acceptats.includes(t)) {
+    if (p.tipus === 'N') { acabaProblema(); return; }
+    S.pas = 'taula'; S.target = {t: 'cel', r: 0, p: 0};
+    S.msg = {bloc: 'tipus', tipus: 'ok', text: 'Correcte! Ara construeix la taula.'};
+  } else {
+    S.tipusMal = true; S.ratxa = 0;
+    if (b.repte) {
+      S.vides--;
+      S.guanyats = 0; S.pas = 'fet'; S.msg = null;
+      Puntuacions.desa('repte', S.punts, S.partida);
+    } else {
+      const perduts = perdDomini(b.id, valorProblema() / 2);
+      if (p.tipus === 'N') { S.pas = 'fet'; S.guanyats = 0; S.msg = null; }
+      else {
+        S.pas = 'taula'; S.target = {t: 'cel', r: 0, p: 0};
+        S.msg = {bloc: 'tipus', tipus: 'ko', text: `És <b>${NOMS_TIPUS[p.tipus]}</b>: ${RAONS[p.tipus]} ${perduts ? `Perds ${perduts} punts de domini.` : ''} Acaba'l igualment per practicar.`};
+      }
+    }
+  }
+  pinta();
+  if (S.pas === 'taula') $('#blocs .bloc:nth-child(2)')?.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+const penalitza = () => { S.errors++; };
+
+// «No sé fer-ho»: perd una vida (repte) o punts de domini (blocs) i mostra la resolució pas a pas
+const clauPendent = id => JOC + ':pendent:' + (Puntuacions.jugador()?.correu || 'convidat') + ':' + id;
+function desaPendent() {
+  if (!S.bloc || S.bloc.repte || !S.prob) return;
+  try {
+    if (S.pas === 'fet') localStorage.removeItem(clauPendent(S.bloc.id));
+    else localStorage.setItem(clauPendent(S.bloc.id), JSON.stringify({prob: S.prob, nivellProb: S.nivellProb, tipusMal: S.tipusMal, tipusTriat: S.tipusTriat, errors: S.errors}));
+  } catch {}
+}
+function llegeixPendent(id) { try { return JSON.parse(localStorage.getItem(clauPendent(id)) || 'null'); } catch { return null; } }
+
+function rendeix() {
+  if (S.pas === 'fet') return;
+  const b = S.bloc;
+  if (b.repte) { S.vides--; Puntuacions.desa('repte', S.punts, S.partida); }
+  else perdDomini(b.id, Math.round(valorProblema() / 2));
+  S.rendit = true; S.ratxa = 0; S.guanyats = 0;
+  S.pas = 'fet'; S.target = null; S.msg = null;
+  pinta();
+  $('#explicacio')?.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+// Explicació seguint els 8 passos de la infografia
+function explicacioHtml() {
+  const p = S.prob;
+  if (p.kind === 'taula') return explTaula();
+  if (p.kind === 'repart') return explRepart();
+  if (p.tipus === 'N') return `<ol class="expl" id="explicacio"><li><b>Llegeix tot el problema. És proporcional?</b> No: ${p.expl} Per tant, no es pot resoldre amb una regla de tres.</li></ol>`;
+  const xc = p.cols.find(c => c.rel === 'X'), altres = p.cols.filter(c => c.rel !== 'X');
+  const mini = (a, b) => `<span class="mini"><span>${a}</span><span>${b}</span></span>`;
+  const v = c => c === X ? 'x' : f(c);
+  const taula = `<table class="mini-taula"><tr><td class="lab"></td>${p.cols.map(c => `<th>${c.nom}</th>`).join('')}</tr>
+    <tr><td class="lab">fila 1</td>${p.cols.map(c => `<td class="${c.v1 === X ? 'x' : ''}">${v(c.v1)}</td>`).join('')}</tr>
+    <tr><td class="lab">fila 2</td>${p.cols.map(c => `<td>${f(c.v2)}</td>`).join('')}</tr></table>`;
+  const frac = c => c.rel === 'I' ? mini(f(c.v2), f(c.v1)) : mini(f(c.v1), f(c.v2));
+  const tipus = {D: 'directa', I: 'inversa', C: 'composta'}[p.tipus];
+  const relacions = altres.map(c => {
+    if (c.v1 === c.v2) return `<li>«${c.nom}» no canvia: la seva fracció val 1.</li>`;
+    return c.rel === 'D'
+      ? `<li>Si «${c.nom}» augmenta, «${xc.nom}» també augmenta → <span class="b-d">directa</span>: la fracció tal com està, ${mini(f(c.v1), f(c.v2))}</li>`
+      : `<li>Si «${c.nom}» augmenta, «${xc.nom}» disminueix → <span class="b-i">inversa</span>: la fracció girada, ${mini(f(c.v2), f(c.v1))}</li>`;
+  }).join('');
+  const preg = p.final
+    ? `Et pregunten: «${p.final.pregunta}» Cal restar: ${f(Math.max(p.x, xc.v2))} − ${f(Math.min(p.x, xc.v2))} = <b>${f(p.final.valor)} ${p.final.unitat}</b>.`
+    : `Et pregunten el total: <b>${f(p.x)} ${p.ux}</b>.`;
+  return `<ol class="expl" id="explicacio">
+    <li><b>Llegeix tot el problema.</b> És proporcional i és <b>${tipus}</b>: ${RAONS[p.tipus]}</li>
+    <li><b>La frase completa va a la fila 2:</b> ${altres.concat(xc).map(c => `${c.nom}: ${f(c.v2)}`).join(' · ')}.</li>
+    <li><b>La frase on falta una dada va a la fila 1, amb la x:</b> ${p.cols.map(c => `${c.nom}: ${v(c.v1)}`).join(' · ')}.${taula}</li>
+    <li><b>Comprova les unitats.</b> ${p.unitats ? `Compte! ${p.unitats}. Cada columna ha de tenir la mateixa unitat a les dues files.` : 'Cada columna ja té la mateixa unitat a les dues files.'}</li>
+    <li><b>Escriu primer la columna de la x:</b> ${mini('x', f(xc.v2))}</li>
+    <li><b>Per a cada altra columna, si augmenta, la x augmenta o disminueix?</b><ul>${relacions}</ul></li>
+    <li><b>El nombre que divideix la x passa multiplicant:</b> <span class="eq-mini">${mini('x', f(xc.v2))} = ${altres.map(frac).join(' · ')} → x = ${f(xc.v2)} · ${altres.map(frac).join(' · ')} = ${f(p.x)} ${p.ux}</span></li>
+    <li><b>Rellegeix la pregunta.</b> ${preg}</li>
+  </ol>`;
+}
+
+const ALT_UNITATS = {h: [{f: 60, u: 'min'}], min: [{f: 1 / 60, u: 'h'}], kg: [{f: 1000, u: 'g'}], g: [{f: 0.001, u: 'kg'}],
+  L: [{f: 1000, u: 'mL'}], mL: [{f: 0.001, u: 'L'}], cm: [{f: 0.01, u: 'm'}], km: [{f: 1000, u: 'm'}]};
+const ALT_NOMS = {Metres: [{f: 0.001, u: 'km'}], Fulls: [{f: 1 / 500, u: 'paquets'}]};
+function unitatsPossibles(nom) {
+  const u = (nom.match(/\(([^)]+)\)$/) || [])[1];
+  return [{f: 1, u: null}, ...(ALT_UNITATS[u] || ALT_NOMS[nom] || [])];
+}
+const quasi = (v, e, f) => Math.abs(v - e) <= (f === 1 ? 1e-6 : 0.0051 + Math.abs(e) * 1e-4);
+
+function comprovaTaula() {
+  const p = S.prob, n = p.cols.length, err = {cel: []};
+  if (S.capçal.some(c => c === null)) { S.msg = {bloc: 'taula', tipus: 'ko', text: 'Primer col·loca tots els noms a les caselles de dalt.'}; pinta(); return; }
+  let xBaix = false, buides = false, barreja = false;
+  S.fX = 1; S.uX = null;
+  for (let i = 0; i < n; i++) {
+    const c = p.cols[S.capçal[i]], v0 = S.cel[0][i], v1 = S.cel[1][i], n0 = llegeixNum(v0), n1v = llegeixNum(v1);
+    if (v0 === '' || v1 === '') buides = true;
+    if (v1 === 'x') xBaix = true;
+    const opcions = unitatsPossibles(c.nom);
+    if (c.rel === 'X') {
+      if (v0 !== 'x') err.cel.push('0,' + i);
+      const op = opcions.find(o => quasi(n1v, c.v2 * o.f, o.f));
+      if (!op) err.cel.push('1,' + i); else { S.fX = op.f; S.uX = op.u; }
+      continue;
+    }
+    if (opcions.some(o => quasi(n0, c.v1 * o.f, o.f) && quasi(n1v, c.v2 * o.f, o.f))) continue;
+    // Cada fila per separat: si totes dues tenen sentit però en unitats diferents, és la trampa de les unitats
+    const ok0 = opcions.find(o => quasi(n0, c.v1 * o.f, o.f)), ok1 = opcions.find(o => quasi(n1v, c.v2 * o.f, o.f));
+    if (ok0 && ok1) { barreja = true; err.cel.push((ok0.f === 1 ? 1 : 0) + ',' + i); }
+    else { if (!ok0) err.cel.push('0,' + i); if (!ok1) err.cel.push('1,' + i); }
+  }
+  if (!err.cel.length) {
+    S.errTaula = null; S.pas = 'equacio'; S.target = null;
+    S.msg = {bloc: 'taula', tipus: 'ok', text: 'Taula correcta! Ara escriu l’equació.'};
+    pinta();
+    $('#blocs .bloc:nth-child(3)')?.scrollIntoView({behavior: 'smooth', block: 'start'});
+    return;
+  }
+  S.errTaula = err;
+  if (!buides) penalitza();
+  let text = buides ? 'Encara hi ha caselles buides.' : 'Hi ha caselles que no són correctes (en vermell).';
+  if (barreja) text += ' Compte amb les unitats: les dues files d’una mateixa columna han d’anar en la mateixa unitat.';
+  else if (xBaix) text += ' Recorda: la x va a la fila de dalt.';
+  else if (!buides) text += ' Comprova que cada nombre és sota el nom que li correspon i a la fila bona. Vigila les unitats!';
+  S.msg = {bloc: 'taula', tipus: 'ko', text};
+  pinta();
+  $('#blocs .bloc:nth-child(2)')?.classList.add('sacseja');
+}
+
+function posaEq(pos, zona) {
+  const esX = S.prob.cols[S.capçal[pos]].rel === 'X';
+  const ja = S.eq.R.find(r => r.p === pos);
+  if (zona === 'tap') {
+    if (S.eq.L === pos) { S.msg = {bloc: 'equacio', tipus: 'info', text: 'La fracció de la x no es gira: la x sempre a dalt.'}; pinta(); return; }
+    if (ja) ja.gir = !ja.gir;
+    else if (esX) S.eq.L = pos;
+    else S.eq.R.push({p: pos, gir: false});
+  } else if (zona === 'eqL') {
+    S.eq.R = S.eq.R.filter(r => r.p !== pos);
+    S.eq.L = pos;
+  } else {
+    if (S.eq.L === pos) S.eq.L = null;
+    if (!ja) S.eq.R.push({p: pos, gir: false});
+  }
+  S.errEq = []; S.msg = null;
+  pinta();
+}
+
+function comprovaEq() {
+  const p = S.prob, n = p.cols.length;
+  const xPos = S.capçal.findIndex(c => p.cols[c].rel === 'X');
+  S.errEq = [];
+  let text = null;
+  if (S.eq.L === null) text = 'Posa a l’esquerra la columna que té la x.';
+  else if (S.eq.L !== xPos) { text = 'A l’esquerra hi va la columna que té la x.'; S.errEq.push('L'); }
+  else if (S.eq.R.some(r => r.p === xPos)) text = 'La columna de la x només va a l’esquerra.';
+  else if (S.eq.R.length < n - 1) text = 'Falta alguna columna a la dreta de l’igual.';
+  else {
+    const dolentes = S.eq.R.filter(r => {
+      const c = p.cols[S.capçal[r.p]];
+      return c.v1 !== c.v2 && (c.rel === 'D' ? r.gir : !r.gir);
+    });
+    if (dolentes.length) {
+      S.errEq = dolentes.map(r => r.p);
+      text = `Revisa ${dolentes.map(r => '«' + curt(p.cols[S.capçal[r.p]].nom) + '»').join(' i ')}: és directa o inversa respecte de «${curt(p.cols[S.capçal[xPos]].nom)}»?`;
+    }
+  }
+  if (text) { penalitza(); S.msg = {bloc: 'equacio', tipus: 'ko', text}; pinta(); $('#blocs .equacio')?.classList.add('sacseja'); return; }
+  S.pas = 'calcula'; S.target = {t: 'resp'};
+  const iguals = p.cols.filter(c => c.rel !== 'X' && c.v1 === c.v2);
+  S.msg = {bloc: 'equacio', tipus: 'ok', text: 'Equació correcta!' + (iguals.length ? ` La fracció de «${iguals[0].nom}» val 1, perquè no canvia.` : '')};
+  pinta();
+  $('#blocs .bloc:nth-child(4)')?.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function comprovaResp(quina) {
+  const p = S.prob, esFinal = quina === 2;
+  const fx = S.fX || 1, v = llegeixNum(esFinal ? S.resp2 : S.resp);
+  const bona = r4(esFinal ? p.final.valor * (p.final.unitat === p.ux ? fx : 1) : p.x * fx);
+  const bloc = esFinal ? 'final' : 'calcula';
+  if (isNaN(v)) { S.msg = {bloc, tipus: 'ko', text: 'Escriu un nombre.'}; pinta(); return; }
+  if (Math.abs(v - bona) <= Math.max(0.011, Math.abs(bona) * 0.002)) {
+    S.target = null;
+    if (!esFinal && p.final) { S.pas = 'final'; S.target = {t: 'resp2'}; S.msg = {bloc: 'calcula', tipus: 'ok', text: 'Correcte! Però llegeix bé la pregunta…'}; pinta(); return; }
+    acabaProblema();
+    return;
+  }
+  if (esFinal) S.intentsResp2++; else S.intentsResp++;
+  penalitza();
+  if ((esFinal ? S.intentsResp2 : S.intentsResp) >= 3) {
+    if (esFinal) S.resp2 = f(bona); else S.resp = f(bona);
+    S.errors = Math.max(S.errors, 99);
+    S.msg = {bloc, tipus: 'ko', text: `El resultat era ${f(bona)}. Revisa com l'has calculat.`};
+    if (!esFinal && p.final) { S.pas = 'final'; S.target = {t: 'resp2'}; pinta(); return; }
+    acabaProblema(true);
+    return;
+  }
+  S.msg = {bloc, tipus: 'ko', text: esFinal ? 'No és correcte. Fixa’t en què et pregunten i torna-ho a provar.' : 'No és correcte. Torna-ho a calcular amb la calculadora (arrodoneix a les centèsimes).'};
+  pinta();
+}
+
+function acabaProblema(mantenirMissatge) {
+  const b = S.bloc;
+  const guany = S.tipusMal ? 0 : Math.round(puntsPossibles());
+  S.guanyats = guany;
+  if (!S.tipusMal && S.errors === 0) S.ratxa++; else if (S.errors) S.ratxa = 0;
+  if (b.repte) { S.punts += guany; Puntuacions.desa('repte', S.punts, S.partida); }
+  else if (guany > 0) {
+    const abans = dominat(b.id);
+    guanyaDomini(b.id, guany);
+    S.nouDomini = !abans && dominat(b.id);
+  }
+  S.pas = 'fet'; S.target = null;
+  if (!mantenirMissatge) S.msg = null;
+  pinta();
+  $('#btn-seguent')?.scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+
+/* =========================================================
+   Taula: noms (arrossegar o tocar)
+   ========================================================= */
+function deixaXip(c, de, desti) {
+  if (S.pas !== 'taula') return;
+  if (desti.zona === 'pool') {
+    if (de !== null) { S.capçal[de] = null; S.pool.push(c); }
+  } else {
+    const i = desti.p, ocupant = S.capçal[i];
+    if (de === i) return pinta();
+    if (de !== null) S.capçal[de] = null; else S.pool = S.pool.filter(x => x !== c);
+    if (ocupant !== null) { if (de !== null) S.capçal[de] = ocupant; else S.pool.push(ocupant); }
+    S.capçal[i] = c;
+  }
+  S.sel = null; S.errTaula = null;
+  if (S.msg && S.msg.bloc === 'taula') S.msg = null;
+  pinta();
+}
+function tocaXip(c, de) {
+  if (de !== null) { deixaXip(c, de, {zona: 'pool'}); return; }
+  S.sel = S.sel === c ? null : c;
+  pinta();
+}
+
+let arr = null;
+document.addEventListener('pointerdown', e => {
+  const x = e.target.closest('[data-xip]');
+  if (!x || e.button > 0 || !S.prob) return;
+  if (S.pas !== 'taula' && !(S.pas === 'equacio' && x.dataset.arr !== undefined)) return;
+  arr = {el: x, x0: e.clientX, y0: e.clientY, fant: null, c: +x.dataset.xip, de: x.dataset.de !== undefined ? +x.dataset.de : null, eq: S.pas === 'equacio'};
+  e.preventDefault();
+});
+document.addEventListener('pointermove', e => {
+  if (!arr) return;
+  if (!arr.fant && Math.hypot(e.clientX - arr.x0, e.clientY - arr.y0) > 6) {
+    arr.fant = arr.el.cloneNode(true);
+    arr.fant.classList.add('fantasma');
+    document.body.appendChild(arr.fant);
+  }
+  if (arr.fant) { arr.fant.style.left = e.clientX + 'px'; arr.fant.style.top = e.clientY + 'px'; }
+});
+document.addEventListener('pointerup', e => {
+  if (!arr) return;
+  const a = arr; arr = null;
+  if (a.fant) {
+    a.fant.remove();
+    const sota = document.elementFromPoint(e.clientX, e.clientY);
+    if (a.eq) { const z = sota && sota.closest('[data-drop^="eq"]'); if (z) posaEq(a.de, z.dataset.drop === 'eqL' ? 'eqL' : 'eqR'); return; }
+    const d = sota && sota.closest('[data-drop]');
+    if (!d) return;
+    if (d.dataset.drop === 'pool') deixaXip(a.c, a.de, {zona: 'pool'});
+    else if (d.dataset.drop === 'cap') deixaXip(a.c, a.de, {zona: 'cap', p: +d.dataset.p});
+  } else if (a.eq) posaEq(a.de, 'tap');
+  else tocaXip(a.c, a.de);
+});
+document.addEventListener('pointercancel', () => { if (arr && arr.fant) arr.fant.remove(); arr = null; });
+
+/* =========================================================
+   Teclat numèric
+   ========================================================= */
+const valorTarget = () => {
+  const t = S.target;
+  if (!t) return null;
+  return {cel: () => S.cel[t.r][t.p], resp: () => S.resp, resp2: () => S.resp2, k: () => S.kval, tc: () => S.tcel[t.key], rx: () => S.rx, rp: () => S.rpart[t.i]}[t.t]();
+};
+function posaValor(v) {
+  const t = S.target;
+  if (t.t === 'cel') S.cel[t.r][t.p] = v; else if (t.t === 'resp') S.resp = v; else if (t.t === 'resp2') S.resp2 = v;
+  else if (t.t === 'k') S.kval = v; else if (t.t === 'tc') { S.tcel[t.key] = v; S.errT = S.errT.filter(k => k !== t.key); }
+  else if (t.t === 'rx') S.rx = v; else if (t.t === 'rp') { S.rpart[t.i] = v; S.errP = S.errP.filter(i => i !== t.i); }
+}
+// Casella següent de les taules de proporcionalitat i dels repartiments
+function seguentBuida() {
+  const t = S.target, p = S.prob;
+  if (t.t === 'tc') {
+    const claus = p.amagat.map(m => m.r + ',' + m.c), i = claus.indexOf(t.key);
+    for (let d = 1; d <= claus.length; d++) { const k = claus[(i + d) % claus.length]; if (!S.tcel[k]) { S.target = {t: 'tc', key: k}; return; } }
+  } else {
+    for (let d = 1; d <= p.parts.length; d++) { const j = (t.i + d) % p.parts.length; if (!S.rpart[j]) { S.target = {t: 'rp', i: j}; return; } }
+  }
+  S.target = null;
+}
+function pintaTeclat() {
+  const vis = !!S.target && !$('#play').hidden;
+  $('#teclat').hidden = !vis;
+  document.body.classList.toggle('amb-teclat', vis);
+  if (!vis) return;
+  const esCel = S.target.t === 'cel';
+  $('#tecla-x').disabled = !esCel;
+  $('#tecla-x').style.visibility = esCel ? 'visible' : 'hidden';
+  const c = esCel ? S.capçal[S.target.p] : null;
+  const tt = S.target.t, pr = S.prob;
+  $('#teclat-info').textContent = esCel ? `Fila ${S.target.r + 1} · ${c !== null ? curt(pr.cols[c].nom) : 'columna ' + (S.target.p + 1)}`
+    : tt === 'k' ? 'Constant de proporcionalitat' : tt === 'tc' ? curt(S.target.key[0] === '0' ? pr.A : pr.B)
+    : tt === 'rx' ? 'Valor de la x' : tt === 'rp' ? 'Part de ' + pr.noms[S.target.i] : 'Escriu el resultat';
+  const clau = JSON.stringify(S.target) + S.num;
+  if (clau === pintaTeclat.darrer) return;
+  pintaTeclat.darrer = clau;
+  const act = document.querySelector('.cel.actiu');
+  if (act) {
+    const r = act.getBoundingClientRect(), tec = $('#teclat').getBoundingClientRect();
+    const limit = window.innerWidth <= 560 ? tec.top - 10 : window.innerHeight - 10;
+    if (r.bottom > limit || r.top < 10) window.scrollBy({top: r.bottom > limit ? r.bottom - limit + 20 : r.top - 20, behavior: 'smooth'});
+  }
+}
+function tancaTeclat() { S.target = null; $('#teclat').hidden = true; document.body.classList.remove('amb-teclat'); }
+
+function seguentCel(totes) {
+  const n = S.prob.cols.length, ordre = [];
+  for (let r = 0; r < 2; r++) for (let i = 0; i < n; i++) ordre.push([r, i]);
+  const ara = ordre.findIndex(([r, i]) => r === S.target.r && i === S.target.p);
+  for (let k = 1; k <= ordre.length; k++) {
+    const [r, i] = ordre[(ara + k) % ordre.length];
+    if (totes || S.cel[r][i] === '') { S.target = {t: 'cel', r, p: i}; return; }
+  }
+  S.target = null;
+}
+
+function tecla(k) {
+  if (!S.target) return;
+  let v = valorTarget() || '';
+  if (k === 'ok') {
+    const tt = S.target.t;
+    if (tt === 'cel') { seguentCel(); pinta(); if (!S.target) $('#btn-taula')?.focus(); }
+    else if (tt === 'k') comprovaK();
+    else if (tt === 'rx') comprovaRx();
+    else if (tt === 'tc') { seguentBuida(); if (S.target) pinta(); else comprovaOmple(); }
+    else if (tt === 'rp') { seguentBuida(); if (S.target) pinta(); else comprovaParts(); }
+    else comprovaResp(tt === 'resp' ? 1 : 2);
+    return;
+  }
+  if (k === 'del') v = v === 'x' ? '' : v.slice(0, -1);
+  else if (k === 'x') { if (S.target.t !== 'cel') return; v = 'x'; }
+  else if (k === ',') { if (v === 'x' || v.includes(',')) return; v = (v || '0') + ','; }
+  else { if (v === 'x' || v.length >= 10) return; v = v === '0' ? k : v + k; }
+  posaValor(v);
+  if (S.target.t === 'cel' && S.errTaula) S.errTaula.cel = S.errTaula.cel.filter(c => c !== S.target.r + ',' + S.target.p);
+  pinta();
+}
+$('#teclat').addEventListener('pointerdown', e => { const b = e.target.closest('[data-k]'); if (!b) return; e.preventDefault(); tecla(b.dataset.k); });
+$('#teclat-tanca').addEventListener('click', () => { tancaTeclat(); pinta(); });
+document.addEventListener('keydown', e => {
+  if (!S.target || $('#play').hidden || (e.target.closest && e.target.closest('dialog'))) return;
+  const k = e.key;
+  if (/^[0-9]$/.test(k)) tecla(k);
+  else if (k === ',' || k === '.') tecla(',');
+  else if (k === 'x' || k === 'X') tecla('x');
+  else if (k === 'Backspace') tecla('del');
+  else if (k === 'Enter') tecla('ok');
+  else if (k === 'Tab' && S.target.t === 'cel') { seguentCel(true); pinta(); }
+  else if (k === 'Escape') { tancaTeclat(); pinta(); }
+  else return;
+  e.preventDefault();
+});
+
+/* =========================================================
+   Clics
+   ========================================================= */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const b = t.closest('[data-bloc]');
+  if (b) { comença(b.dataset.bloc); return; }
+  if (t.closest('#btn-menu')) { pintaMenu(); return; }
+  const nv = t.closest('[data-nivell]');
+  if (nv) { triaNivell(nv.dataset.nivell); return; }
+  if (t.closest('#btn-nose')) { rendeix(); return; }
+  if (t.closest('#btn-enrere')) { surt(); return; }
+  if ($('#play').hidden) return;
+  const tp = t.closest('[data-tipus]');
+  if (tp && S.pas === 'tipus') { S.prob.kind === 'taula' ? triaTipusTaula(tp.dataset.tipus) : triaTipus(tp.dataset.tipus); return; }
+  if (S.prob && S.prob.kind) {
+    const d = sel => t.closest(sel);
+    if (d('#btn-k')) return comprovaK();
+    if (d('[data-kk]') && S.pas === 'k') { S.target = {t: 'k'}; return pinta(); }
+    if (d('[data-opt]') && S.pas === 'test') return triaOpcio(+d('[data-opt]').dataset.opt);
+    if (d('[data-tc]') && S.pas === 'omple') { S.target = {t: 'tc', key: d('[data-tc]').dataset.tc}; return pinta(); }
+    if (d('#btn-omple')) return comprovaOmple();
+    if (d('[data-term]') && S.pas === 'equacio') { S.req.terms.push(d('[data-term]').dataset.term); S.msg = null; return pinta(); }
+    if (d('[data-treuterm]') && S.pas === 'equacio') { const id = d('[data-treuterm]').dataset.treuterm; S.req.terms = S.req.terms.filter(x => x !== id); return pinta(); }
+    if (d('[data-tot]') && S.pas === 'equacio') { S.req.total = +d('[data-tot]').dataset.tot; S.msg = null; return pinta(); }
+    if (d('[data-treutot]') && S.pas === 'equacio') { S.req.total = null; return pinta(); }
+    if (d('#btn-req')) return comprovaReq();
+    if (d('[data-rx]') && S.pas === 'x') { S.target = {t: 'rx'}; return pinta(); }
+    if (d('#btn-rx')) return comprovaRx();
+    if (d('[data-rp]') && S.pas === 'parts') { S.target = {t: 'rp', i: +d('[data-rp]').dataset.rp}; return pinta(); }
+    if (d('#btn-rp')) return comprovaParts();
+  }
+  if (t.closest('#btn-taula')) { comprovaTaula(); return; }
+  if (t.closest('#btn-eq')) { comprovaEq(); return; }
+  if (t.closest('#btn-resp')) { comprovaResp(1); return; }
+  if (t.closest('#btn-resp2')) { comprovaResp(2); return; }
+  if (t.closest('#btn-seguent')) { seguent(); return; }
+  const tr = t.closest('[data-treu]');
+  if (tr && S.pas === 'equacio') {
+    const p = +tr.dataset.treu;
+    if (S.eq.L === p) S.eq.L = null; else S.eq.R = S.eq.R.filter(r => r.p !== p);
+    S.errEq = []; S.msg = null; pinta(); return;
+  }
+  const fr = t.closest('[data-fr]');
+  if (fr && S.pas === 'equacio') { posaEq(+fr.dataset.fr, 'tap'); return; }
+  if (S.pas === 'equacio') { const cp = t.closest('[data-colp]'); if (cp && !t.closest('[data-xip]')) { posaEq(+cp.dataset.colp, 'tap'); return; } }
+  const cel = t.closest('[data-cel]');
+  if (cel && S.pas === 'taula') { const [r, p] = cel.dataset.cel.split(',').map(Number); S.target = {t: 'cel', r, p}; pinta(); return; }
+  const rs = t.closest('[data-resp]');
+  if (rs) { const q = rs.dataset.resp; if ((q === '1' && S.pas === 'calcula') || (q === '2' && S.pas === 'final')) { S.target = {t: q === '1' ? 'resp' : 'resp2'}; pinta(); } return; }
+  const cp = t.closest('th.slot-h');
+  if (cp && S.pas === 'taula' && S.sel !== null && !t.closest('[data-xip]')) deixaXip(S.sel, null, {zona: 'cap', p: +cp.dataset.p});
+});
+
+/* =========================================================
+   Connector de puntuacions
+   ========================================================= */
+Puntuacions.inicia({
+  joc: JOC,
+  nomJoc: 'Proporcionalitat · 4t ESO',
+  categories: BLOCS.map(b => ({id: b.id, nom: b.nom})),
+  lloc: '#pt-jugador',
+  trofeus: true,
+  alEntrar(jugador) {
+    // Els punts d'un convidat no es desen: tampoc no ha de quedar cap deute d'una altra visita
+    if (jugador.convidat) BLOCS.forEach(b => posaDeute(b.id, 0));
+    S.partida = null;
+    S.nivell = 'mitja'; carregaNivell();
+    $('#carregant').hidden = true;
+    pintaMenu();
+  },
+  alCanviarRecords() { if (!$('#home').hidden) pintaMenu(); }
+});
+</script>
+</body>
+</html>
