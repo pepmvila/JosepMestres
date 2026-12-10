@@ -50,6 +50,12 @@ progress{display:block;width:100%;height:10px;accent-color:var(--accent);margin:
 .game-hud small{display:block;color:#c5d4ed}
 .game-hud strong{font-size:clamp(1rem,3vw,1.45rem)}
 #hud-vides{color:#ff9ca7;letter-spacing:3px}
+.escut-hud{display:inline-flex;margin-left:6px;letter-spacing:0;vertical-align:middle}
+.escut-hud span{display:inline-block;animation:brilla 1.8s ease-in-out infinite}
+.escut-hud span+span{margin-left:-8px;animation-delay:.3s}
+.escut-hud.n1 span{filter:grayscale(.6) brightness(1.3) drop-shadow(0 0 6px #c8d3e6)}
+.escut-hud.n2 span{filter:drop-shadow(0 0 8px #ffd36e)}
+@keyframes brilla{0%,100%{transform:scale(1) rotate(-6deg)}50%{transform:scale(1.18) rotate(6deg)}}
 .panel{background:white;border-radius:22px;padding:clamp(14px,3vw,28px);box-shadow:0 6px 0 #ffffff16}
 .bar{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 #comptador{margin-left:auto;color:var(--accent);background:#e9effb;border-radius:18px;padding:4px 12px;font-weight:700}
@@ -155,6 +161,44 @@ table.taula.prop td.dada.nova{color:var(--good);border-color:#9be3c1}
 table.taula.prop .cel{min-width:70px}
 table.mini-taula.parts .cel{width:110px;min-width:0;height:44px;font-size:18px}
 details.resolucio{margin-top:10px}details.resolucio summary{cursor:pointer;color:var(--accent);font-weight:700}
+.safata-wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.safata{flex:1 1 300px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap;padding:22px 12px 16px;border-radius:16px;background:linear-gradient(180deg,#e8f0ff,#f7f9fd);min-height:120px}
+.safata-buida{color:var(--muted);font-size:.9rem;align-self:center}
+.fr.flota{touch-action:none;cursor:grab;padding:12px 14px 8px;max-width:110px;box-shadow:0 10px 18px #2055cb30;animation:entra .55s ease-out both,flota 2.6s ease-in-out infinite}
+.fr.flota:hover{border-color:var(--accent)}
+.fr .nom-col{display:block;margin-top:6px;text-align:center;font-size:.68rem;line-height:1.2;font-weight:600;color:var(--muted)}
+@keyframes entra{from{opacity:0;transform:translateY(60px) scale(.5)}to{opacity:1;transform:none}}
+@keyframes flota{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -9px;rotate:2deg}}
+.pista{flex:1 1 240px;margin:0;font-size:.92rem;line-height:1.5;background:#fff4db;border:1px solid #ead49d;color:#60410a;border-radius:14px;padding:10px 14px}
+.fletxa{text-align:center;font-size:26px;color:var(--accent);margin:2px 0 4px;animation:bota 1.1s ease-in-out infinite}
+@keyframes bota{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+body.arrossegant-eq .equacio .costat{outline:3px dashed var(--accent);outline-offset:2px;background:#eef4ff}
+.fi-minijoc{text-align:center;padding:18px 10px 24px;background:radial-gradient(circle at 50% 35%,#243d63,#101d35);border-radius:12px;color:white;min-height:min(60dvh,520px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+.fi-minijoc .escena{position:relative;width:220px;height:170px;display:grid;place-items:center}
+.fi-minijoc .moneda{position:absolute;font-size:28px;opacity:0;animation:vola .65s cubic-bezier(.5,0,.7,1) forwards}
+@keyframes vola{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6)}15%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1)}100%{opacity:0;transform:translate(0,0) scale(.3)}}
+.fi-minijoc .escuts-grans{display:flex;align-items:center;gap:4px}
+.fi-minijoc .escut-gran{font-size:96px;line-height:1;opacity:.18;filter:grayscale(1);transition:opacity .4s,filter .4s,transform .4s}
+.fi-minijoc .escut-gran.segon,.fi-minijoc .escut-gran.vell{display:none}
+.fi-minijoc.exit .n1 .escut-gran{opacity:1;filter:grayscale(.6) brightness(1.3) drop-shadow(0 0 18px #c8d3e6);animation:apareix .7s cubic-bezier(.3,1.6,.5,1)}
+.fi-minijoc.exit .n2 .escut-gran:not(.vell){opacity:1;filter:drop-shadow(0 0 24px #ffd36e);animation:apareix .7s cubic-bezier(.3,1.6,.5,1)}
+.fi-minijoc.exit .n2 .escut-gran.segon{display:inline;animation-delay:.25s}
+.fi-minijoc.exit .n2 .escut-gran.vell{display:inline;opacity:1;filter:grayscale(.6);animation:ajunta .6s ease-in forwards}
+@keyframes ajunta{to{transform:translateX(60px) scale(.4);opacity:0}}
+.fi-minijoc.fracas .escut-gran:not(.segon):not(.vell){opacity:.35;animation:tremola .5s}
+@keyframes apareix{0%{transform:scale(.3) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes tremola{20%,60%{transform:translateX(-8px) rotate(-4deg)}40%,80%{transform:translateX(8px) rotate(4deg)}}
+.fi-minijoc .cor-gran{position:absolute;right:6px;top:6px;font-size:40px;color:#ff6b81;opacity:0}
+.fi-minijoc.exit .cor-gran,.fi-minijoc.fracas .cor-gran{animation:batec 1s .3s forwards}
+@keyframes batec{0%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
+.barra-monedes{position:relative;width:min(420px,90%);height:18px;border-radius:10px;background:#ffffff22;overflow:visible}
+.barra-monedes .ple{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#e3a748,#ffd36e);transition:width linear}
+.fi-minijoc.exit .barra-monedes .ple{background:linear-gradient(90deg,#65e3e0,#3ecf8e)}
+.barra-monedes .fita{position:absolute;top:-4px;bottom:-4px;width:3px;background:white;border-radius:2px}
+.barra-monedes .fita span{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;font-weight:700}
+.fi-minijoc .compte{margin:6px 0 0;color:#c5d4ed}.fi-minijoc .compte b{color:white;font-size:1.4rem}
+.fi-minijoc .veredicte{margin:4px 0 6px;font-size:1.05rem;max-width:46ch}
+.fi-minijoc.quiet .moneda{display:none}
 .final{text-align:center}
 .final .gran{font-size:64px;font-weight:800;color:var(--accent);line-height:1}
 .final p{color:var(--muted)}
@@ -178,7 +222,7 @@ details.resolucio{margin-top:10px}details.resolucio summary{cursor:pointer;color
   .fr{font-size:19px;min-width:62px;padding:18px 10px 6px}
   #teclat{left:0;right:0;bottom:0;width:auto;border-radius:18px 18px 0 0;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
 }
-@media (prefers-reduced-motion:reduce){.sacseja{animation:none}.tile{transition:none}}
+@media (prefers-reduced-motion:reduce){.escut-hud span{animation:none}.fi-minijoc *{animation:none!important;transition:none!important}.fr.flota,.fletxa{animation:none}.sacseja{animation:none}.tile{transition:none}}
 </style>
 <script src="https://pepmvila.github.io/jocs-comu/puntuacions.js"></script>
 </head>
@@ -203,7 +247,7 @@ details.resolucio{margin-top:10px}details.resolucio summary{cursor:pointer;color
     </ol>
     <p>Hi ha tres nivells. Com més difícil, més trampes hi ha (unitats diferents, «quants més», ordre canviat…), però cada problema val més punts: ×1 a Fàcil, ×1,5 a Mitjà i ×2 a Difícil. Pots canviar de nivell quan vulguis: el canvi s’aplica a l’exercici següent. Fins a 90 punts hi compten tots els nivells. De 90 a 100 hi ha el tram final: només sumen els problemes resolts sense cap error en Mitjà (+2) o Difícil (+3). Per això, si només jugues en Fàcil, la nota màxima és un 9.</p>
     <p>Cada partida té 3 vides i es juga dins d’un bloc: si canvies de bloc, la partida s’acaba i en comences una de nova. Perds una vida cada vegada que comproves un pas i hi ha alguna cosa malament (el tipus, la taula, l’equació, el resultat…) i quan toques «No sé fer-ho», que et mostra com es resol pas a pas. Als blocs, si t’equivoques de tipus o toques «No sé fer-ho», també perds punts de domini.</p>
-    <p>Si resols 3 problemes seguits sense cap error, desbloqueges un minijoc: si hi fas prou monedes, guanyes un escut 🛡 que et protegeix del pròxim error, i si et falta una vida, també la pots recuperar.</p>
+    <p>Si resols 3 problemes seguits sense cap error, desbloqueges un minijoc. Amb 7 monedes o més guanyes un escut simple 🛡 (el pròxim error no et treu punts) i amb 15 o més, un escut complet 🛡🛡 (no et treu ni punts ni vida). Dos escuts simples fan un escut complet. Si et falta una vida, el minijoc també te la pot tornar.</p>
     <p>Als blocs, els punts s’acumulen d’una partida a l’altra fins a 100. Si t’equivoques de tipus, en perds. Al repte final tens 10 problemes de tot el tema (almenys una directa, una inversa, una composta, una no proporcional, una taula i un repartiment) i 3 vides, i compta la teva millor ronda.</p>
   </details>
 </section>
@@ -691,10 +735,16 @@ const PAGINES_MINIJOCS = {"tir-amb-arc.html": "\u003c!doctype html>\n\u003chtml 
 // Minijocs (els mateixos del joc dels enters). Si s'hi aconsegueixen prou monedes, donen un escut:
 // el pròxim error no treu cap vida ni cap punt. Si falta una vida, el minijoc també en pot tornar una.
 const MINIJOCS = [
-  {title: 'Els nou caus', file: 'els-nou-caus.html', maxCoins: 90, good: 12},
-  {title: 'Tir amb arc', file: 'tir-amb-arc.html', maxCoins: 28, good: 6},
-  {title: 'Pedres que reboten', file: 'pedres-que-reboten.html', maxCoins: 18, good: 6}
+  {title: 'Els nou caus', file: 'els-nou-caus.html', maxCoins: 90},
+  {title: 'Tir amb arc', file: 'tir-amb-arc.html', maxCoins: 28},
+  {title: 'Pedres que reboten', file: 'pedres-que-reboten.html', maxCoins: 18}
 ];
+// Escuts: S.escut = 0 (cap), 1 (simple: el pròxim error no treu punts) o 2 (complet: no treu ni punts ni vida).
+// Dos escuts simples fan un escut complet, i no se'n pot tenir més d'un de complet.
+const ESCUT_SIMPLE = 7, ESCUT_COMPLET = 15;
+const NOM_ESCUT = ['', 'escut simple', 'escut complet'];
+const DESC_ESCUT = ['', 'el pròxim error no et traurà punts', 'el pròxim error no et traurà ni punts ni cap vida'];
+const escutGuanyat = monedes => monedes >= ESCUT_COMPLET ? 2 : monedes >= ESCUT_SIMPLE ? 1 : 0;
 const BONUS_GOAL = 3;         // problemes seguits sense cap error per desbloquejar un minijoc
 let baralla = [], marcMinijoc = null, premiMinijoc = null;
 function triaMinijoc() {
@@ -711,6 +761,7 @@ function obreMinijoc() {
   marcMinijoc.setAttribute('sandbox', 'allow-scripts');
   marcMinijoc.srcdoc = PAGINES_MINIJOCS[S.minijoc.file].replace('__BONUS_LIFE__', String(S.vides < VIDES));
   $('#minijoc-titol').textContent = S.minijoc.title;
+  $('#surt-minijoc').hidden = false;
   $('#minijoc-marc').replaceChildren(marcMinijoc);
   tancaTeclat();
   $('#dialeg-minijoc').showModal();
@@ -720,11 +771,11 @@ function usaMinijoc(premi) {
   const joc = S.minijoc;
   S.minijoc = null; S.bonusRatxa = 0;
   if (premi) {
-    const monedes = Math.max(0, premi.score), escut = monedes >= joc.good, cura = premi.life === true && S.vides < VIDES;
-    if (escut) S.escut = true;
+    const monedes = Math.max(0, premi.score), guany = escutGuanyat(monedes), cura = premi.life === true && S.vides < VIDES;
+    S.escut = Math.min(2, (S.escut || 0) + guany);
     if (cura) S.vides++;
     S.avisBonus = `Minijoc: ${monedes} ${monedes === 1 ? 'moneda' : 'monedes'}. ` +
-      (escut ? '🛡 Tens un escut: el pròxim error no et traurà cap vida.' : `Aquesta vegada no hi ha escut (en calien ${joc.good}).`) +
+      (guany ? `🛡 Tens un ${NOM_ESCUT[S.escut]}: ${DESC_ESCUT[S.escut]}.` : `Aquesta vegada no hi ha escut (en calien ${ESCUT_SIMPLE}).`) +
       (cura ? ' ❤ Has recuperat una vida.' : '');
   }
   seguent();
@@ -736,16 +787,66 @@ window.addEventListener('message', e => {
   const r = e.data;
   if (premiMinijoc || r?.type !== 'minijoc-resultat' || r.finished !== true || !Number.isInteger(r.score) || Math.abs(r.score) > S.minijoc.maxCoins) return;
   premiMinijoc = r;
-  $('#dialeg-minijoc').close();
+  finalMinijoc(r);
 });
 
+// Pantalla final del minijoc: les monedes volen cap a l'escut; si n'hi ha prou, es converteixen en un escut
+function finalMinijoc(r) {
+  const monedes = Math.max(0, r.score), guany = escutGuanyat(monedes), abans = S.escut || 0, despres = Math.min(2, abans + guany);
+  const cura = r.life === true && S.vides < VIDES;
+  const quietes = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const n = Math.min(monedes, 24);
+  const volants = Array.from({length: n}, (_, i) => {
+    const ang = (i / Math.max(1, n)) * Math.PI * 2 + Math.random() * .5, dist = 120 + Math.random() * 70;
+    return `<span class="moneda" style="--dx:${Math.round(Math.cos(ang) * dist)}px;--dy:${Math.round(Math.sin(ang) * dist * .6)}px;animation-delay:${(i * 70) + 250}ms">🪙</span>`;
+  }).join('');
+  const durada = quietes ? 0 : 250 + n * 70 + 700;
+  const ple = Math.min(100, monedes / ESCUT_COMPLET * 100), marca = ESCUT_SIMPLE / ESCUT_COMPLET * 100;
+  let veredicte;
+  if (!guany) veredicte = `😕 <b>No n’hi ha prou per a cap escut.</b> T’han faltat ${ESCUT_SIMPLE - monedes} ${ESCUT_SIMPLE - monedes === 1 ? 'moneda' : 'monedes'} per a l’escut simple.`;
+  else if (abans === 1 && guany === 1) veredicte = '🛡 + 🛡 <b>Dos escuts simples s’han ajuntat en un escut complet!</b> El pròxim error no et traurà ni punts ni vida.';
+  else if (abans === 2) veredicte = '🛡🛡 <b>Ja tenies un escut complet</b>, que és el màxim. El conserves.';
+  else if (guany === 2 || despres === 2) veredicte = '🛡🛡 <b>Les monedes s’han convertit en un escut complet!</b> El pròxim error no et traurà ni punts ni vida.';
+  else veredicte = `🛡 <b>Les monedes s’han convertit en un escut simple!</b> El pròxim error no et traurà punts. Amb ${ESCUT_COMPLET} monedes hauria estat complet.`;
+  $('#surt-minijoc').hidden = true;
+  $('#minijoc-marc').innerHTML = `<div class="fi-minijoc ${quietes ? 'quiet' : ''}">
+    <div class="escena">${volants}<span class="escuts-grans n${guany ? despres : 0}" aria-hidden="true">${abans === 1 && guany ? '<span class="escut-gran vell">🛡</span>' : ''}<span class="escut-gran">🛡</span><span class="escut-gran segon">🛡</span></span>${cura ? '<span class="cor-gran" aria-hidden="true">❤</span>' : ''}</div>
+    <div class="barra-monedes"><div class="ple"></div><span class="fita" style="left:${marca}%"><span>🛡 ${ESCUT_SIMPLE}</span></span><span class="fita" style="left:100%"><span>🛡🛡 ${ESCUT_COMPLET}</span></span></div>
+    <p class="compte"><b id="compte-monedes">0</b> ${monedes === 1 ? 'moneda' : 'monedes'}</p>
+    <p class="veredicte" hidden>${veredicte}${cura ? '<br>❤ <b>A més, has recuperat una vida!</b>' : ''}</p>
+    <button class="primary" id="continua-minijoc" hidden>Continua amb els problemes</button>
+  </div>`;
+  const barra = $('.fi-minijoc .ple');
+  requestAnimationFrame(() => { barra.style.transitionDuration = durada + 'ms'; barra.style.width = ple + '%'; });
+  const t0 = performance.now(), compte = $('#compte-monedes');
+  (function puja(t) {
+    const k = durada ? Math.min(1, (t - t0) / durada) : 1;
+    compte.textContent = Math.round(monedes * k);
+    if (k < 1) requestAnimationFrame(puja);
+    else {
+      $('.fi-minijoc').classList.add(guany ? 'exit' : 'fracas');
+      $('.fi-minijoc .veredicte').hidden = false;
+      const b = $('#continua-minijoc'); b.hidden = false; b.focus();
+    }
+  })(t0);
+}
+document.addEventListener('click', e => { if (e.target.closest('#continua-minijoc')) $('#dialeg-minijoc').close(); });
+
 // Perdre una vida (i, als blocs, punts de domini). L'escut ho evita una vegada.
+// L'escut complet evita perdre la vida i els punts; el simple només els punts. Tots dos es gasten en fer-los servir.
+// S.puntsProtegits indica si aquest error no ha de restar punts.
 function perdVida(punts) {
-  if (S.escut) { S.escut = false; return '🛡 L’escut t’ha protegit: no perds cap vida' + (S.bloc.repte || !punts ? '' : ' ni cap punt de domini') + '.'; }
+  const escut = S.escut || 0;
+  S.puntsProtegits = escut > 0;
+  if (escut === 2) { S.escut = 0; return '🛡 L’escut complet t’ha protegit: no perds ni vida ni punts.'; }
   S.vides--;
-  let t = 'Perds una vida';
+  let t;
+  if (escut === 1) { S.escut = 0; t = '🛡 L’escut simple t’ha protegit els punts, però perds una vida'; }
+  else {
+    t = 'Perds una vida';
+    if (!S.bloc.repte) { const pp = perdDomini(S.bloc.id, Math.round(punts)); if (pp) t += ` i ${pp} punts de domini`; }
+  }
   if (S.bloc.repte) Puntuacions.desa('repte', S.punts, S.partida);
-  else { const pp = perdDomini(S.bloc.id, Math.round(punts)); if (pp) t += ` i ${pp} punts de domini`; }
   return t + (S.vides <= 0 ? '. T’has quedat sense vides.' : '.');
 }
 
@@ -983,7 +1084,7 @@ function pintaEspecial() {
   $('#enunciat').innerHTML = p.text;
   const nose = $('#btn-nose');
   nose.hidden = S.pas === 'fet';
-  nose.textContent = '🤷 No sé fer-ho · ' + (S.escut ? 'l’escut em protegeix' : S.bloc.repte ? 'perdo una vida' : `perdo una vida i ${Math.round(valorProblema() / 2)} punts`);
+  nose.textContent = '🤷 No sé fer-ho · ' + (S.escut === 2 ? 'l’escut complet em protegeix' : S.escut === 1 ? 'perdo una vida (l’escut em protegeix els punts)' : S.bloc.repte ? 'perdo una vida' : `perdo una vida i ${Math.round(valorProblema() / 2)} punts`);
   let h = '';
   if (!S.rendit && !(S.tipusMal && (S.bloc.repte || S.vides <= 0))) h += p.kind === 'taula' ? blocsTaulaProp(o) : blocsRepart(o);
   if (S.pas === 'fet') h += blocFet();
@@ -1266,7 +1367,7 @@ function comença(id) {
   S.bloc = BLOCS.find(b => b.id === id);
   S.partida = Puntuacions.novaPartida();
   S.recents = []; S.num = 0; S.ratxa = 0; S.vides = VIDES; S.punts = 0;
-  S.escut = false; S.bonusRatxa = 0; S.minijoc = null; S.avisBonus = ''; S.guanyatPartida = 0; S.resoltsPartida = 0;
+  S.escut = 0; S.bonusRatxa = 0; S.minijoc = null; S.avisBonus = ''; S.guanyatPartida = 0; S.resoltsPartida = 0;
   S.dominiInici = S.bloc.repte ? 0 : domini(id);
   S.pla = S.bloc.repte ? plaRepte() : null;
   // Als blocs es desa el domini actual: així la sessió queda registrada al full encara que no s'hi guanyi cap punt
@@ -1285,7 +1386,7 @@ function seguent() {
   if (S.bloc.repte && (S.num >= PROBLEMES_REPTE || S.vides <= 0)) { acabaRonda(); return; }
   if (S.vides <= 0) { acabaPartida(); return; }
   $('#avis-bonus').hidden = !(S.avisBonus || S.escut);
-  $('#avis-bonus').textContent = S.avisBonus || (S.escut ? '🛡 Tens un escut: el pròxim error no et traurà cap vida.' : '');
+  $('#avis-bonus').textContent = S.avisBonus || (S.escut ? `🛡 Tens un ${NOM_ESCUT[S.escut]}: ${DESC_ESCUT[S.escut]}.` : '');
   S.avisBonus = '';
   if (S.nivellSeguent) { S.nivell = S.nivellSeguent; S.nivellSeguent = null; desaNivell(); }
   S.nivellProb = S.nivell;
@@ -1352,7 +1453,7 @@ const ORDRE = {tipus: 0, taula: 1, equacio: 2, calcula: 3, final: 3, fet: 4};
 function pintaHud() {
   const b = S.bloc;
   const v = Math.max(0, S.vides);
-  $('#hud-vides').innerHTML = `<span style="color:#ff9ca7;letter-spacing:3px">${'❤'.repeat(v)}${'♡'.repeat(Math.max(0, VIDES - v))}</span>${S.escut ? ' 🛡' : ''}`;
+  $('#hud-vides').innerHTML = `<span style="color:#ff9ca7;letter-spacing:3px">${'❤'.repeat(v)}${'♡'.repeat(Math.max(0, VIDES - v))}</span>${S.escut ? `<span class="escut-hud n${S.escut}" title="${NOM_ESCUT[S.escut]}: ${DESC_ESCUT[S.escut]}"><span>🛡</span>${S.escut === 2 ? '<span>🛡</span>' : ''}</span>` : ''}`;
   if (b.repte) {
     $('#hud-l1').textContent = 'Punts de la ronda'; $('#hud-1').textContent = S.punts;
     $('#hud-l3').textContent = 'Problema'; $('#hud-3').textContent = `${S.num} de ${PROBLEMES_REPTE}`;
@@ -1388,7 +1489,7 @@ function pinta() {
   $('#enunciat').innerHTML = p.text;
   const nose = $('#btn-nose');
   nose.hidden = S.pas === 'fet';
-  nose.textContent = '🤷 No sé fer-ho · ' + (S.escut ? 'l’escut em protegeix' : S.bloc.repte ? 'perdo una vida' : `perdo una vida i ${Math.round(valorProblema() / 2)} punts`);
+  nose.textContent = '🤷 No sé fer-ho · ' + (S.escut === 2 ? 'l’escut complet em protegeix' : S.escut === 1 ? 'perdo una vida (l’escut em protegeix els punts)' : S.bloc.repte ? 'perdo una vida' : `perdo una vida i ${Math.round(valorProblema() / 2)} punts`);
   let h = blocTipus();
   if (!curt && o >= 1) h += blocTaula();
   if (!curt && o >= 2) h += blocEquacio();
@@ -1420,7 +1521,6 @@ function blocTaula() {
   let h = `<div class="bloc"><h3>2. La taula</h3>`;
   if (edit) h += `<p class="ajuda">Arrossega (o toca) els noms fins a les caselles de dalt. Després toca cada casella i escriu-hi el nombre. A la fila de dalt va la situació on falta la dada: escriu-hi la <b>x</b>.</p>
     <div class="pool" data-drop="pool">${S.pool.map(c => `<span class="xip ${S.sel === c ? 'sel' : ''}" data-xip="${c}">${curt(p.cols[c].nom)}</span>`).join('')}</div>`;
-  if (tria) h += `<p class="ajuda">Toca una columna per posar-la a l'equació (o arrossega-la pel nom).</p>`;
   h += `<div class="taula-wrap"><table class="taula ${tria ? 'triable' : ''}"><thead><tr><th></th>`;
   for (let i = 0; i < n; i++) {
     const c = S.capçal[i];
@@ -1454,13 +1554,22 @@ function fraccio(pos, o = {}) {
 function blocEquacio() {
   const edit = S.pas === 'equacio';
   let h = `<div class="bloc"><h3>3. L'equació</h3>`;
-  if (edit) h += `<p class="ajuda">A l'esquerra, la columna de la <b>x</b>. A la dreta, les altres. Toca una fracció per girar-la: <b>D</b> si és directa, <b>I</b> si és inversa.</p>`;
+  if (edit) {
+    // Cada columna de la taula es converteix en una fracció (fila 1 a dalt, fila 2 a baix) que sura i s'ha d'arrossegar
+    const p = S.prob, usades = new Set([S.eq.L, ...S.eq.R.map(r => r.p)]);
+    const lliures = S.capçal.map((c, pos) => pos).filter(pos => !usades.has(pos));
+    h += `<div class="safata-wrap"><div class="safata">${lliures.length ? lliures.map((pos, i) =>
+      `<span class="fr flota" data-safata="${pos}" style="animation-delay:${i * .12}s, ${i * .35}s"><span class="d">${S.cel[0][pos]}</span><span class="n">${S.cel[1][pos]}</span><small class="nom-col">${curt(p.cols[S.capçal[pos]].nom)}</small></span>`).join('')
+      : '<span class="safata-buida">Totes les fraccions són a l’equació</span>'}</div>
+      <p class="pista">✋ <b>Arrossega les fraccions</b> cap a l’equació: la de la <b>x</b>, a l’esquerra de l’igual, i les altres, a la dreta.<br>🔄 Si tornes a <b>tocar</b> una fracció de l’equació, <b>es gira</b>: passa de <b>D</b> (directa) a <b>I</b> (inversa).</p></div>
+      ${lliures.length ? '<div class="fletxa" aria-hidden="true">⬇</div>' : ''}`;
+  }
   h += `<div class="equacio" data-drop="eq">`;
-  h += S.eq.L !== null ? `<div class="costat" data-drop="eqL">${fraccio(S.eq.L, {edit, err: S.errEq.includes('L')})}</div>` : `<div class="costat buit" data-drop="eqL">Columna<br>de la x</div>`;
+  h += S.eq.L !== null ? `<div class="costat" data-drop="eqL">${fraccio(S.eq.L, {edit, err: S.errEq.includes('L')})}</div>` : `<div class="costat buit" data-drop="eqL">Deixa aquí<br>la fracció de la x</div>`;
   h += `<span class="igual">=</span>`;
   h += S.eq.R.length
     ? `<div class="costat" data-drop="eqR">${S.eq.R.map((r, i) => (i ? '<span class="per">·</span>' : '') + fraccio(r.p, {gir: r.gir, edit, err: S.errEq.includes(r.p)})).join('')}</div>`
-    : `<div class="costat buit" data-drop="eqR">Les altres<br>columnes</div>`;
+    : `<div class="costat buit" data-drop="eqR">Deixa aquí<br>les altres fraccions</div>`;
   h += `</div>`;
   if (edit) h += `<div class="seguent"><button class="primary" id="btn-eq">Comprova l'equació</button></div>`;
   return h + msgHtml('equacio') + `</div>`;
@@ -1518,7 +1627,7 @@ function blocFet() {
   if (!final && S.bonusRatxa >= BONUS_GOAL) {
     if (!S.minijoc) S.minijoc = triaMinijoc();
     h += `<div class="oferta"><h4>🎁 Minijoc desbloquejat: ${S.minijoc.title}</h4>
-      <p>Has resolt ${BONUS_GOAL} problemes seguits sense cap error. Si hi aconsegueixes ${S.minijoc.good} monedes o més, guanyes un escut 🛡: el pròxim error no et traurà cap vida.${S.vides < VIDES ? ' Com que et falta una vida, el minijoc també te’n pot tornar una.' : ''}</p>
+      <p>Has resolt ${BONUS_GOAL} problemes seguits sense cap error. Amb ${ESCUT_SIMPLE} monedes o més guanyes un <b>escut simple</b> 🛡 (el pròxim error no et treu punts). Amb ${ESCUT_COMPLET} o més, un <b>escut complet</b> 🛡🛡 (no et treu ni punts ni vida). Dos escuts simples fan un escut complet.${S.vides < VIDES ? ' Com que et falta una vida, el minijoc també te’n pot tornar una.' : ''}</p>
       <div class="seguent"><button class="primary" id="btn-minijoc">Juga al minijoc</button><button id="btn-salta-minijoc">Salta el minijoc</button></div></div>`;
     return h + '</div>';
   }
@@ -1559,8 +1668,9 @@ function triaTipus(t) {
 // Cada error en comprovar un pas treu una vida (l'escut ho evita). Si s'acaben les vides, la partida s'acaba
 // i es mostra com es resol el problema. Retorna true si el jugador s'ha quedat sense vides.
 function penalitza() {
-  S.errors++; S.bonusRatxa = 0; S.ratxa = 0;
+  S.bonusRatxa = 0; S.ratxa = 0;
   S.perduaPas = perdVida(0);
+  if (!S.puntsProtegits) S.errors++;
   if (S.vides > 0) return false;
   S.perdua = S.perduaPas; S.perduaPas = null;
   S.rendit = true; S.pas = 'fet'; S.target = null; S.guanyats = 0; S.msg = null;
@@ -1675,6 +1785,8 @@ function comprovaTaula() {
 function posaEq(pos, zona) {
   const esX = S.prob.cols[S.capçal[pos]].rel === 'X';
   const ja = S.eq.R.find(r => r.p === pos);
+  if (zona === 'auto') zona = ja || S.eq.L === pos ? 'res' : esX ? 'eqL' : 'eqR';
+  if (zona === 'res') return;
   if (zona === 'tap') {
     if (S.eq.L === pos) { S.msg = {bloc: 'equacio', tipus: 'info', text: 'La fracció de la x no es gira: la x sempre a dalt.'}; pinta(); return; }
     if (ja) ja.gir = !ja.gir;
@@ -1793,6 +1905,11 @@ function tocaXip(c, de) {
 
 let arr = null;
 document.addEventListener('pointerdown', e => {
+  const fs = e.target.closest('[data-safata]');
+  if (fs && S.pas === 'equacio' && e.button <= 0) {
+    arr = {el: fs, x0: e.clientX, y0: e.clientY, fant: null, c: null, de: +fs.dataset.safata, eq: true};
+    e.preventDefault(); return;
+  }
   const x = e.target.closest('[data-xip]');
   if (!x || e.button > 0 || !S.prob) return;
   if (S.pas !== 'taula' && !(S.pas === 'equacio' && x.dataset.arr !== undefined)) return;
@@ -1803,18 +1920,21 @@ document.addEventListener('pointermove', e => {
   if (!arr) return;
   if (!arr.fant && Math.hypot(e.clientX - arr.x0, e.clientY - arr.y0) > 6) {
     arr.fant = arr.el.cloneNode(true);
+    arr.fant.classList.remove('flota');
     arr.fant.classList.add('fantasma');
     document.body.appendChild(arr.fant);
+    document.body.classList.toggle('arrossegant-eq', arr.eq);
   }
   if (arr.fant) { arr.fant.style.left = e.clientX + 'px'; arr.fant.style.top = e.clientY + 'px'; }
 });
 document.addEventListener('pointerup', e => {
   if (!arr) return;
   const a = arr; arr = null;
+  document.body.classList.remove('arrossegant-eq');
   if (a.fant) {
     a.fant.remove();
     const sota = document.elementFromPoint(e.clientX, e.clientY);
-    if (a.eq) { const z = sota && sota.closest('[data-drop^="eq"]'); if (z) posaEq(a.de, z.dataset.drop === 'eqL' ? 'eqL' : 'eqR'); return; }
+    if (a.eq) { const z = sota && sota.closest('[data-drop^="eq"]'); if (z) posaEq(a.de, z.dataset.drop === 'eq' ? 'auto' : z.dataset.drop); return; }
     const d = sota && sota.closest('[data-drop]');
     if (!d) return;
     if (d.dataset.drop === 'pool') deixaXip(a.c, a.de, {zona: 'pool'});
@@ -1822,7 +1942,7 @@ document.addEventListener('pointerup', e => {
   } else if (a.eq) posaEq(a.de, 'tap');
   else tocaXip(a.c, a.de);
 });
-document.addEventListener('pointercancel', () => { if (arr && arr.fant) arr.fant.remove(); arr = null; });
+document.addEventListener('pointercancel', () => { if (arr && arr.fant) arr.fant.remove(); arr = null; document.body.classList.remove('arrossegant-eq'); });
 
 /* =========================================================
    Teclat numèric
