@@ -133,7 +133,7 @@ body.keypad-open main{padding-bottom:min(440px,74dvh)}
 .keypad-grid .kv{font-family:KaTeX_Math,Georgia,serif;font-style:italic;font-size:22px;background:#dcfaf8}
 .keypad-grid .ko{background:#ffe9c2}.keypad-grid .kc{background:#ffd9dd}.keypad-grid .ka{background:#dbe9ff;font-size:16px}
 .keypad-grid .kwide2{grid-column:span 2;font-size:14px}.keypad-grid .kenter{grid-column:span 3;background:var(--cyan);font-size:17px}
-#kp-switch[hidden]+.kenter{grid-column:span 5}
+#kp-switch[hidden]+.kenter{grid-column:span 4}
 .kf{display:inline-flex;flex-direction:column;line-height:.95;font-size:13px}.kf span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
 @media(max-width:600px){.paper-field{flex-wrap:wrap}.paper-field label{min-width:0}.paper-tag{min-width:0}.paper-arrow{padding-left:1em}.paper-concl-label{flex-basis:100%;margin:4px 0 0}}
 @media(max-width:600px){.mode-row{grid-template-columns:1fr}.typed label{font-size:22px}.typed input{width:120px;font-size:20px}}
@@ -174,10 +174,10 @@ body.keypad-open main{padding-bottom:min(440px,74dvh)}
  <aside id="keypad" aria-label="Teclat per escriure equacions" hidden><div class="bar"><strong>Teclat <span id="keypad-field"></span></strong><button id="keypad-close" type="button" aria-label="Tanca el teclat">✕</button></div><div id="keypad-display" aria-hidden="true"></div><div id="keypad-caret" aria-hidden="true"></div><div class="keypad-grid">
 <button type="button" data-key="x" class="kv">x</button><button type="button" data-key="y" class="kv">y</button><button type="button" data-key="(" aria-label="Parèntesi">( )</button><button type="button" data-key=")" aria-label="Tanca el parèntesi">)</button><button type="button" data-key="delete" class="kc" aria-label="Esborra">⌫</button>
 <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="frac" class="kfrac" aria-label="Fracció"><span class="kf"><span>▢</span><span>▢</span></span></button><button type="button" data-key="clear" class="kc" aria-label="Esborra-ho tot">C</button>
-<button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="/" aria-label="Dividit">/</button><button type="button" data-key="=" class="ko">=</button>
+<button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="·" class="ko" aria-label="Per (multiplicació)">•</button><button type="button" data-key="=" class="ko">=</button>
 <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="+" class="ko">+</button><button type="button" data-key="−" class="ko" aria-label="Menys">−</button>
-<button type="button" data-key="0">0</button><button type="button" data-key="," aria-label="Coma decimal">,</button><button type="button" data-key="·" aria-label="Per">·</button><button type="button" data-key="left" class="ka" aria-label="Mou el cursor a l’esquerra">←</button><button type="button" data-key="right" class="ka" aria-label="Mou el cursor a la dreta">→</button>
-<button type="button" data-key="switch" id="kp-switch" class="ka kwide2">⇅ Canvia d’equació</button><button type="button" data-key="enter" class="kenter">Afegeix ✓</button>
+<button type="button" data-key="0">0</button><button type="button" data-key="," aria-label="Coma decimal">,</button><button type="button" data-key="left" class="ka" aria-label="Mou el cursor a l’esquerra">←</button><button type="button" data-key="right" class="ka" aria-label="Mou el cursor a la dreta">→</button><button type="button" data-key="up" class="ka" aria-label="Surt del parèntesi" title="Surt del parèntesi (o del numerador)">↑</button>
+<button type="button" data-key="down" class="ka" aria-label="Entra al parèntesi següent" title="Entra al parèntesi següent (o al denominador)">↓</button><button type="button" data-key="switch" id="kp-switch" class="ka" aria-label="Canvia d’equació" title="Canvia d’equació">⇅</button><button type="button" data-key="enter" class="kenter">Afegeix ✓</button>
 </div></aside>
  <dialog id="bonus-dialog" aria-labelledby="bonus-title"><div class="bar"><h2 id="bonus-title"></h2><button id="quit-bonus" class="quiet" type="button">Torna als sistemes</button></div><div id="bonus-frame"></div></dialog>
  <noscript><p style="background:white;padding:20px;border-radius:12px">Activa JavaScript al navegador per jugar.</p></noscript>
@@ -1235,7 +1235,7 @@ function lenientSides(src){
  if(open>0)s+=')'.repeat(open);
  try{return parseSides(s,true).map(x=>x.tex);}catch(e){return ['\\text{'+s.replace(/[\\{}$&#^_%~]/g,'')+'}'];}
 }
-const texBlock=tex=>window.katex?katex.renderToString(tex,{throwOnError:false,strict:false}):tex;
+const texBlock=tex=>window.katex?katex.renderToString('\\displaystyle '+tex,{throwOnError:false,strict:false}):tex;
 function previewEqTex(src){const s=lenientSides(src);return s.join(' = ');}
 function previewSystemTex(srcs){
  return '\\left\\{\\begin{aligned}'+srcs.map(src=>{const s=lenientSides(src);return s.length>1?`${s[0]} &= ${s.slice(1).join(' = ')}`:`${s[0]} &`;}).join('\\\\[6pt]')+'\\end{aligned}\\right.';
@@ -1287,6 +1287,14 @@ function diagnoseEq(e,P){
  return 'Els termes amb x i y no quadren amb les equacions del sistema. Revisa les operacions d’aquest pas.';
 }
 
+// Una equació està resolta si un membre és només la lletra i l’altre és un nombre: x = 3, y = −1/2, 4 = x.
+function solvedVar(text){
+ try{const sides=parseSides(text,false);if(sides.length!==2)return null;
+  for(const [i,j] of [[0,1],[1,0]]){const t=sides[i].tex,o=sides[j].lin;if((t==='x'||t==='y')&&zero(o.a)&&zero(o.b))return {v:t,val:o.c};}
+ }catch(e){}
+ return null;
+}
+function noteKnown(P,texts){for(const t of texts){const k=solvedVar(t);if(k)P.known[k.v]=k.val;}}
 // ---------- Generació ----------
 function newPaper(stage){
  let rows,eqs=null;
@@ -1300,7 +1308,7 @@ function newPaper(stage){
  const texRows=eqs?eqs.map(e=>[sideTex(e.lhs),sideTex(e.rhs)]):rows.map(rowTexPair);
  const texts=eqs?eqs.map(e=>`${plainSide(e.lhs)} = ${plainSide(e.rhs)}`):rows.map(plainRow);
  return {stage,cur:rows,since:[],eqs,kind:solve(rows.map(normalize)).kind,solution:solve(rows.map(normalize)),texts,
-  entries:[{kind:'start',tex:texRows,rows,html:eqs?eqs.map(eqHTML):rows.map(rowHTML)}],phase:'work',editor:null,failed:false,done:false};
+  entries:[{kind:'start',tex:texRows,rows,html:eqs?eqs.map(eqHTML):rows.map(rowHTML)}],known:{},phase:'work',editor:null,failed:false,done:false};
 }
 
 // ---------- Pistes ----------
@@ -1310,13 +1318,10 @@ function paperHint(P){
  const contra=all.find(isContradiction);
  if(contra)return `Has arribat a ${M_(`0 = ${fmt(contra.c)}`)}, que és impossible. Quina conclusió en treus? Fes servir els botons de conclusió.`;
  if(all.some(isZeroRow))return 'Has arribat a 0 = 0, que sempre és cert. Si ha sortit en eliminar una incògnita combinant les dues equacions, quina conclusió en treus?';
- const xs=all.find(r=>!zero(r.a)&&zero(r.b)),ys=all.find(r=>zero(r.a)&&!zero(r.b));
- if((xs&&!ys)||(ys&&!xs)){
-  const r=xs||ys,v=xs?'x':'y',o=xs?'y':'x',coef=xs?r.a:r.b;
-  if(!eq(coef,1))return `A ${M_(rowHTML(r))} només queda la ${v}: divideix per ${M_(fmt(coef))} per aïllar-la (Equació equivalent).`;
-  const val=div(r.c,coef),tgt=P.cur.find(q=>!zero(q.a)&&!zero(q.b))||P.cur[0];
-  return `Ja saps que ${M_(`${v} = ${fmt(val)}`)}. Substitueix-ho a ${M_(rowHTML(tgt))} per trobar la ${o} (Equació equivalent).`;
- }
+ const kx=P.known.x!==undefined,ky=P.known.y!==undefined;
+ const single=all.filter(r=>oneVar(r)).find(r=>!(zero(r.b)?kx:ky));
+ if(single){const v=zero(single.b)?'x':'y',coef=v==='x'?single.a:single.b;return `A ${M_(rowHTML(single))} només queda la ${v}: aïlla-la${eq(abs(coef),1)?'':` (al final, divideix per ${M_(fmt(coef))})`} i escriu-la com ${M_(`${v} = …`)} (Equació equivalent).`;}
+ if(kx!==ky){const v=kx?'x':'y',o=kx?'y':'x',tgt=P.cur.find(q=>!zero(q.a)&&!zero(q.b))||P.cur[0];return `Ja saps que ${M_(`${v} = ${fmt(P.known[v])}`)}. Substitueix-ho a ${M_(rowHTML(tgt))} i calcula la ${o}.`;}
  if(P.eqs&&P.entries.length===1)return `Primer prepara el sistema amb un Sistema equivalent. Primera equació: ${prepSummaryHint(P.eqs[0])}. Segona: ${prepSummaryHint(P.eqs[1])}.`;
  const last=P.entries[P.entries.length-1];
  if(last.kind==='eq'&&!zero(last.row.a)&&!zero(last.row.b)&&/^\s*[xy]\s*=/.test(last.text||'')&&!sameEq(last.row,P.cur[0])===!sameEq(last.row,P.cur[1])&&/[xy]/.test((last.text||'').split('=')[1]||''))return 'Si has aïllat una lletra, ara substitueix l’expressió a l’<strong>altra</strong> equació del sistema: quedarà una equació amb una sola incògnita.';
@@ -1407,9 +1412,7 @@ function paperComplete(title,body){
 }
 // Acaba sola quan ja es coneixen x i y.
 function paperFinished(P){
- if(P.kind!=='unique')return false;
- const all=[...P.cur,...P.since],xs=all.find(r=>!zero(r.a)&&zero(r.b)),ys=all.find(r=>zero(r.a)&&!zero(r.b));
- if(!xs||!ys)return false;
+ if(P.kind!=='unique'||!P.known.x||!P.known.y)return false;
  P.entries.push({kind:'sol',tex:`x = ${fmtTex(P.solution.x)},\\quad y = ${fmtTex(P.solution.y)}`});
  paperComplete('🎉 Sistema resolt!',`<p>Has trobat les dues incògnites amb ${P.entries.length-2} ${P.entries.length-2===1?'pas':'passos'}.</p>${paperSolutionText(P)}`);
  return true;
@@ -1428,7 +1431,7 @@ function paperSubmit(){
   try{e=parseEquation(src);}catch(err){paperFail(err.message,false);return;}
   if(!inSpan(e.row,P.cur)){paperFail(diagnoseEq(e.row,P));return;}
   if([...P.cur,...P.since].some(r=>sameEq(e.row,r))&&P.entries.some(en=>en.kind==='eq'&&en.text===e.text)){paperFail('Aquesta equació ja és a la llibreta. Fes un pas nou.',false);return;}
-  P.entries.push({kind:'eq',tex:e.tex,row:e.row,text:e.text});P.since.push(e.row);
+  P.entries.push({kind:'eq',tex:e.tex,row:e.row,text:e.text});P.since.push(e.row);noteKnown(P,[e.text]);
   paperAccept(isContradiction(e.row)?'Has arribat a una igualtat impossible. Ja pots treure’n una conclusió.':isZeroRow(e.row)?'Has arribat a 0 = 0. Pensa què vol dir.':'L’equació és equivalent i s’ha afegit a la llibreta.');
   return;
  }
@@ -1441,7 +1444,7 @@ function paperSubmit(){
   if(es.every((x,i)=>x.text===String(P.texts[i]).trim())){paperFail('És el mateix sistema que ja tens. Canvia alguna equació.',false);return;}
   const refs=[...P.cur,...P.since];
   if(!rows.some(e=>refs.some(r=>sameEq(e,r)))&&!rows.some(isContradiction)&&!rows.some(isZeroRow)){paperFail('Fes un pas cada vegada: una de les dues equacions ha de ser la mateixa que tenies (o una de les que ja has escrit a la llibreta, encara que la reescriguis).',false);return;}
-  P.cur=rows;P.since=[];P.texts=es.map(x=>x.text);
+  P.cur=rows;P.since=[];P.texts=es.map(x=>x.text);noteKnown(P,P.texts);
   P.entries.push({kind:'system',tex:es.map(x=>x.tex),rows,html:rows.map(rowHTML)});
   const contra=rows.some(isContradiction);
   paperAccept(contra?'Has arribat a una igualtat impossible. Ja pots treure’n una conclusió.':rows.some(isZeroRow)?'Has arribat a 0 = 0. Pensa què vol dir.':'El sistema és equivalent i s’ha afegit a la llibreta.');
@@ -1487,6 +1490,7 @@ function kpKey(key){
  if(key==='enter'){paperSubmit();return;}
  if(key==='left')f.setSelectionRange(Math.max(0,s===e?s-1:s),Math.max(0,s===e?s-1:s));
  else if(key==='right')f.setSelectionRange(Math.min(v.length,s===e?e+1:e),Math.min(v.length,s===e?e+1:e));
+ else if(key==='up'||key==='down'){let pos;if(key==='up'){let n=0;pos=v.length;for(let i=e;i<v.length;i++){if(v[i]==='(')n++;if(v[i]===')'&&n--===0){pos=i+1;break;}}}else{const o=v.indexOf('(',e);pos=o===-1?v.length:o+1;}f.setSelectionRange(pos,pos);}
  else if(key==='delete'){if(s===e&&s>0&&v[s-1]==='('&&v[s]===')')f.setRangeText('',s-1,s+1,'end');else f.setRangeText('',s===e?Math.max(0,s-1):s,e,'end');}
  else if(key==='clear')f.value='';
  else if(key==='switch'){const ids=$('pex')?['pex','pey']:['pe1','pe2'];const o=$(ids[f.id===ids[0]?1:0]);if(o){o.focus();o.setSelectionRange(o.value.length,o.value.length);kpTarget=o;}}
