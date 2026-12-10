@@ -89,7 +89,7 @@ window.MathJax = {chtml: {adaptiveCSS: false}, startup: {typeset: false, ready()
 </head>
 <body>
 <main>
-<header class="top"><div class="mark" aria-hidden="true">±</div><div><p class="eyebrow">LABORATORI DE MATEMÀTIQUES · 1r ESO</p><h1>Nombres enters</h1><p class="muted">Arriba a 100 punts a cada bloc per dominar-lo. Després, posa’t a prova amb el repte mixt.</p></div></header>
+<header class="top"><div class="mark" aria-hidden="true">±</div><div><p class="eyebrow">LABORATORI DE MATEMÀTIQUES · 1r ESO</p><h1>Nombres enters</h1><p class="muted">Arriba a 100 punts a cada bloc per dominar-lo. Cada partida comença amb 3 vides; si canvies de bloc, la partida s’acaba. Després, posa’t a prova amb el repte mixt.</p></div></header>
 <section id="home" aria-label="Tria un bloc"><div class="profile-bar"><div id="pt-jugador"></div></div><div class="grid" id="menu"></div></section>
 <section id="play" hidden aria-labelledby="blockTitle">
 <div class="game-hud" aria-label="Estat de la partida">
@@ -637,7 +637,7 @@ function shuffle(items){
   return items;
 }
 const SIZE=10;            // preguntes del repte mixt
-const MAX_LIVES=3;        // vides del repte mixt
+const MAX_LIVES=3;        // vides de cada partida (a qualsevol bloc i al repte mixt)
 const MIX=8;              // índex del repte mixt
 const MASTERY=100;        // punts per dominar un bloc
 // Punts per exercici encertat a cada bloc de domini.
@@ -651,7 +651,7 @@ const penaltyFor = item => Math.ceil(item.points/2);
 const pointsFor = type => type === 7 ? 14 : type === 6 ? 12 : 8;
 const BONUS_GOAL=5;
 // El minijoc no dona punts: si s'hi aconsegueixen prou monedes, dona un escut
-// i el pròxim error no resta punts (ni treu cap vida, al repte mixt).
+// i el pròxim error no treu cap vida (ni resta punts, als blocs). Si falta alguna vida, també en pot tornar una.
 const bonusGames=[
   {title:"Els nou caus",file:"els-nou-caus.html",maxCoins:90,good:12},
   {title:"Tir amb arc",file:"tir-amb-arc.html",maxCoins:28,good:6},
@@ -719,7 +719,7 @@ function trackRecord(){
 }
 function chooseBonus(){
   if(!bonusDeck.length) bonusDeck=shuffle([...bonusGames]);
-  const needLife=isMix() && lives<MAX_LIVES;
+  const needLife=lives<MAX_LIVES;
   const first=bonusDeck.findIndex(game=>game!==bonusGame && (!needLife || game===bonusGames[0]));
   return bonusDeck.splice(first<0?0:first,1)[0];
 }
@@ -729,7 +729,7 @@ function openBonus(){
   bonusFrame=document.createElement("iframe");
   bonusFrame.title=bonusGame.title;
   bonusFrame.setAttribute("sandbox","allow-scripts");
-  bonusFrame.srcdoc=bonusPages[bonusGame.file].replace("__BONUS_LIFE__",String(isMix() && lives<MAX_LIVES));
+  bonusFrame.srcdoc=bonusPages[bonusGame.file].replace("__BONUS_LIFE__",String(lives<MAX_LIVES));
   $("bonus-title").textContent=bonusGame.title;
   $("bonus-frame").replaceChildren(bonusFrame);
   $("bonus-dialog").showModal();
@@ -741,14 +741,14 @@ function nextQuestion(){
   index++;
   show();
 }
-const shieldEffect = () => isMix() ? "el pròxim error no et traurà cap vida." : "el pròxim error no et restarà punts.";
+const shieldEffect = () => isMix() ? "el pròxim error no et traurà cap vida." : "el pròxim error no et traurà cap vida ni et restarà punts.";
 function useBonus(reward){
   if(bonusStreak!==BONUS_GOAL) return;
   bonusStreak=0;
   if(reward){
     const coins=Math.max(0,reward.score);
     const earnedShield=coins>=bonusGame.good;
-    const healed=isMix() && reward.life===true && lives<MAX_LIVES;
+    const healed=reward.life===true && lives<MAX_LIVES;
     if(earnedShield) shield=true;
     if(healed) lives++;
     bonusNotice="Minijoc: "+coins+(coins===1?" moneda. ":" monedes. ")+
@@ -787,7 +787,7 @@ function start(block){
   $("home").hidden=$("end").hidden=true;
   $("play").hidden=false;
   $("blockTitle").textContent=blocks[block][0]+(hard ? " · 🔥 Mode difícil" : "");
-  $("finish-early").textContent=isMix() ? "Acaba i desa la ronda" : "Acaba la sessió";
+  $("finish-early").textContent=isMix() ? "Acaba i desa la ronda" : "Acaba la partida";
   show();
 }
 // Punts de la pregunta: la meitat si s'ha fet servir la pista.
@@ -796,13 +796,10 @@ function stats(){
   const item=round[index];
   $("streak").textContent=streak;
   $("finish-early").hidden = !answeredCount;
-  $("lives").classList.toggle("plain",!isMix());
-  if(isMix()){
+    if(isMix()){
     $("counter").textContent="Repte "+(index+1)+" / "+SIZE;
     $("points-label").textContent="Punts";
     $("points").textContent=score+" punts";
-    $("lives-label").textContent="Vides";
-    $("lives").textContent="♥".repeat(lives)+"♡".repeat(MAX_LIVES-lives)+" · "+lives+(lives===1?" vida":" vides")+(shield?" · 🛡":"");
     $("progress").max=SIZE;
     $("progress").value=index+Number(locked);
   }else{
@@ -810,15 +807,20 @@ function stats(){
     $("counter").textContent=(hard ? "🔥 " : "")+"Exercici "+(index+1);
     $("points-label").textContent=hard ? "Punts extra (mode difícil)" : "Domini del bloc";
     $("points").textContent=hard ? "+"+extra(active) : m+" / "+MASTERY;
-    $("lives-label").textContent="Aquest exercici";
-    $("lives").textContent="+"+basePoints(item)+" / −"+(shield ? "0 🛡" : penaltyFor(item));
     $("progress").max=MASTERY;
     $("progress").value=hard ? extra(active)%MASTERY : m;
   }
+  paintLives();
+}
+function paintLives(){
+  $("lives-label").textContent="Vides";
+  $("lives").textContent="♥".repeat(lives)+"♡".repeat(MAX_LIVES-lives)+" · "+lives+(lives===1?" vida":" vides")+(shield?" · 🛡":"");
 }
 function paintPrompt(){
   const item=round[index];
-  $("prompt").textContent=item.prompt+" ("+basePoints(item)+" punts)";
+  // Als blocs, també es mostra quants punts resta un error (si no hi ha escut).
+  const risk=!isMix() && !shield ? " · error: −"+penaltyFor(item) : "";
+  $("prompt").textContent=item.prompt+" (+"+basePoints(item)+" punts"+risk+")";
 }
 function show(){
   locked=false;
@@ -903,16 +905,18 @@ function grade(value){
     message="Has escrit "+fmt(value)+". La resposta correcta és "+fmt(item.answer)+".";
     if(shield){
       shield=false;
-      message+=" 🛡 L’escut t’ha protegit: "+(isMix() ? "no perds cap vida." : "no perds punts.");
-    }else if(isMix()){
+      message+=" 🛡 L’escut t’ha protegit: "+(isMix() ? "no perds cap vida." : "no perds cap vida ni punts.");
+    }else{
       lives--;
       message+=" Perds una vida.";
-    }else{
-      const lost=loseMastery(penaltyFor(item));
-      if(lost) message+=" −"+lost+" punts.";
+      if(!isMix()){
+        const lost=loseMastery(penaltyFor(item));
+        if(lost) message+=" −"+lost+" punts.";
+      }
+      if(lives===0) message+=" T’has quedat sense vides: la partida s’acaba.";
     }
   }
-  roundOver=isMix() ? lives===0 || index+1===SIZE : !hard && dominated(active);
+  roundOver=lives===0 || (isMix() ? index+1===SIZE : !hard && dominated(active));
   stats();
   feedback(message,correct?"good":"bad");
   $("steps").replaceChildren(...item.steps.map((step, stepIndex)=>{
@@ -928,7 +932,7 @@ function grade(value){
     bonusGame=chooseBonus();
     $("bonus-teaser").textContent=bonusGame.title+". Si aconsegueixes "+bonusGame.good+" monedes o més, guanyes un escut 🛡: "+
       shieldEffect()+(shield ? " (Ja en tens un: els escuts no s’acumulen.)" : "")+
-      (isMix() && lives<MAX_LIVES ? " Com que et falta una vida, el minijoc també te’n pot tornar una." : "");
+      (lives<MAX_LIVES ? " Com que et falta una vida, el minijoc també te’n pot tornar una." : "");
     $("bonus-offer").hidden=false;
     $("play-bonus").focus();
   }else{
@@ -956,10 +960,11 @@ function finish(){
     $("retry").textContent="Torna a jugar";
   }else{
     const m=mastery(active);
+    const out=lives===0;
     if(hard){
-      $("resultTitle").textContent="Sessió de mode difícil acabada";
+      $("resultTitle").textContent=out ? "T’has quedat sense vides" : "Partida de mode difícil acabada";
       $("summary").textContent=who+"Punts extra: +"+startExtra+" → +"+extra(active)+". "+played;
-      $("retry").textContent="🔥 Continua en mode difícil";
+      $("retry").textContent=out ? "🔥 Nova partida en mode difícil" : "🔥 Continua en mode difícil";
     }else if(m>=MASTERY){
       // En dominar un bloc, dues opcions: el mode difícil del mateix bloc o el bloc següent.
       $("resultTitle").textContent="🏆 Bloc dominat!";
@@ -967,10 +972,10 @@ function finish(){
         " Ara pots passar al bloc següent o provar el mode difícil d’aquest bloc, amb problemes més llargs i complicats.";
       $("retry").textContent="🔥 Mode difícil";
     }else{
-      $("resultTitle").textContent="Sessió acabada";
+      $("resultTitle").textContent=out ? "T’has quedat sense vides" : "Partida acabada";
       $("summary").textContent=who+"Domini: "+startMastery+" → "+m+" / "+MASTERY+". "+played+
         " Et falten "+(MASTERY-m)+" punts per dominar el bloc. El progrés queda desat.";
-      $("retry").textContent="Continua practicant";
+      $("retry").textContent=out ? "Nova partida (3 vides)" : "Continua practicant";
     }
     $("nextBlock").hidden=m<MASTERY;
     $("nextBlock").textContent=active+1===MIX ? "Repte mixt →" : "Bloc següent →";
@@ -1053,7 +1058,11 @@ window.addEventListener("message",event=>{
   bonusReward=result;
   $("bonus-dialog").close();
 });
-$("back").onclick=home;
+// Canviar de bloc acaba la partida: les vides no passen d'un bloc a un altre.
+$("back").onclick=()=>{
+  if(answeredCount && !confirm("Si tornes als blocs, aquesta partida s’acaba i la pròxima començarà amb 3 vides. Vols sortir?")) return;
+  home();
+};
 $("finish-early").onclick=()=>{ if (answeredCount && !$("play").hidden) finish(); };
 $("homeEnd").onclick=home;
 $("retry").onclick=()=>start(active);
