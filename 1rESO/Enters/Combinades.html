@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solucionari d’operacions combinades</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#192637;font:16px/1.55 Verdana,sans-serif}main{max-width:950px;margin:auto;padding:24px 12px 64px}header{padding:10px 12px 18px}h1{font-size:clamp(23px,5vw,36px);line-height:1.2;margin:0 0 8px}p{margin:8px 0}article{background:white;border:1px solid #d5e0eb;border-radius:12px;margin:12px 0;padding:14px;text-align:center}h2{font-size:15px;margin:0;color:#3b536d;text-align:left}button,select,input{font:inherit}button,select{background:#edf4fc;color:#163d67;border:1px solid #b5cbe4;border-radius:7px;padding:5px 10px;cursor:pointer}button:hover,button:focus-visible{background:#dcecff}button:disabled{opacity:.55;cursor:default}.math{font-size:clamp(18px,3vw,26px);padding:4px 0;overflow-x:auto;text-align:center}.line{display:flex;align-items:center;justify-content:center;gap:8px;min-width:max-content;padding:0 5px}.equal{font-family:serif;font-size:1em;padding:0 8px}.result{color:#b42328}.derivation{margin-top:12px}.step{border-top:1px solid #e1e9f1;padding:6px 0}.reason{font-size:13px;color:#405a74;margin:2px}.line{position:relative;isolation:isolate}.highlight-band{position:absolute;z-index:-1;pointer-events:none;border-radius:5px;background:var(--highlight,#e3edf8)}.highlight-band[data-kind="+"]{--highlight:#d9f1e4}.highlight-band[data-kind="-"]{--highlight:#f8e1ea}.highlight-band[data-kind="*"]{--highlight:#e6dff7}.highlight-band[data-kind="/"]{--highlight:#d9edf9}.highlight-band[data-kind="^"]{--highlight:#f8ebcc}.highlight-band[data-kind="sqrt"]{--highlight:#d9f1ef}.highlight-band[data-kind="abs"]{--highlight:#fae6d7}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.editor{margin:8px auto;padding:10px;max-width:570px;text-align:left;border:1px solid #aec5de;border-radius:8px;background:#f5f9ff}.editor input{width:100%;padding:7px;border:1px solid #8da7c3;border-radius:5px}.feedback{min-height:1.55em}.fallback{font-family:serif;white-space:nowrap}.tex{display:none}.tex.ready{display:inline}.fallback[hidden]{display:none}nav{margin-top:15px} [hidden]{display:none!important}
+article{position:relative}.exercise-head{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:8px}.statement{font-weight:bold}.statement mjx-container{text-shadow:0.018em 0 currentColor,-0.018em 0 currentColor}.result-side{display:flex;align-items:center;justify-content:flex-end;gap:7px;white-space:nowrap}.result{font-size:clamp(15px,2.4vw,23px)}.equal{border-color:transparent;background:transparent;color:inherit;padding:0 5px}.equal:hover,.equal:focus-visible{background:#edf4fc;border-color:#b5cbe4}.exercise-head .steps{padding:1px 5px}
+.help{position:fixed;right:14px;top:24px;width:210px;z-index:2;background:#fff;border:1px solid #b5cbe4;border-radius:12px;padding:10px 12px;font-size:13px;box-shadow:0 4px 16px #163d671a}.help summary{font-weight:bold;cursor:pointer}.help p{margin:8px 0 0}
+@media(min-width:1050px){main{width:calc(100% - 238px);margin-left:max(0px,calc((100% - 1188px)/2))}}
+@media(max-width:1049px){.help{position:sticky;top:6px;margin:0 12px 0 auto;width:max-content;max-width:min(320px,calc(100% - 24px))}}
+@media(max-width:530px){.exercise-head{gap:4px}.result-side{gap:3px}article{padding:8px}main{padding-inline:6px}}
+.editor{max-width:100%;margin:12px auto}.editor-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,270px);gap:12px;align-items:start}.editor-field label{font-size:14px;font-weight:bold}.editor-field input{margin-top:5px}.editor-preview{border:1px dashed #b5cbe4;border-radius:8px;background:#fff;min-height:44px;text-align:center;padding:5px;margin:8px 0;overflow:auto}.keyboard{background:#20334d;border:1px solid #536e90;border-radius:14px;padding:9px;color:white;box-shadow:0 4px 12px #20334d30}.keyboard-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;font-size:14px}.keyboard-head button{padding:0 7px;background:transparent;color:white}.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.keys button{min-height:37px;padding:2px;font-weight:bold}.keys .nav-key{grid-column:span 2;background:#d9e8fb}.keys .operator{background:#ffedc9}.keys .edit-key{background:#ffdddd}.keys .add-key{grid-column:1/-1;background:#71e1e3}.attempt{margin-top:4px}.feedback{font-size:14px}.feedback[data-valid=true]{color:#16613a}.feedback[data-valid=false]{color:#a2212d}
+@media(max-width:590px){.editor-layout{grid-template-columns:minmax(0,1fr)}.keyboard{width:min(100%,300px);justify-self:end}}
+</style>
+<script>
+window.MathJax={
+  loader:{load:['[tex]/html']},
+  startup:{typeset:false},
+  tex:{packages:{'[+]':['html']}}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body><details class="help"><summary>Ajuda</summary><p>Passa el cursor per sobre d’un nombre o toca’l per veure d’on surt.</p><p>Clica <strong>=</strong> per afegir el teu pas i comprovar si és equivalent. <strong>Aquesta funció està en proves.</strong></p></details><main><header><h1>Operacions combinades</h1><p>Solucionari dels exercicis 1–60 del PDF</p><nav><label for="jump">Ves a l’exercici </label><select id="jump"></select></nav></header><section id="items"></section></main>
+<script>
+'use strict';
+const data=[[1, "1 − 3 + 5 − 7 + 9 − 11", -6], [2, "5 · 4 − (1 + 2)", 17], [3, "5 − 3 − |−7| + 1 + 8", 4], [4, "2 − 3 + |+4| + 1 − 8 + 2", -2], [5, "7 + (4 − 5) − (−89)", 95], [6, "(8 − 4 − 3) − (5 − 8 − 1)", 5], [7, "50 − 4 · 3 + 2 · 5 − 14 : 7", 46], [8, "(3 − 5) − (1 − 4) + (5 − 8)", -2], [9, "−3 + 3 [5 − (−4) ]", 24], [10, "3 − (5 − 8) − (11 − 4) + (13 − 9)", 3], [11, "12 − (1 − |−22 + 57| )", 46], [12, "(9 − 4) (−5 − 2) : (−5)", 7], [13, "−7 − (−4 + 9 − 8) + (−3 + 6)", -1], [14, "6 · (8 − 12) − 3 · (5 − 11)", -6], [15, "3 − [ |5 − 8| − (3 − 6) ]", -3], [16, "5 [3 − (2 − 3) ] · 6 − 1", 119], [17, "−4 : (−2) (−1) + (−2)", -4], [18, "(2 − 6 − 3) + (5 − 3 − 1) − (2 − 4 − 6)", 2], [19, "5 · [11 − 4 · (11 − 7) ]", -25], [20, "−6 · (+4) + (−3) · 7 + 38", -7], [21, "15 + (6 − 18 + 11) − (7 + 15 − 19) + (1 − 3 − 6)", 3], [22, "8 + (−2) + 3 + 5 · (−3) + (−7)", -13], [23, "7 · [13 − 4 · (10 − 7) + 2]", 21], [24, "[21 : (7 · 3) ] + 4 (5 − 1)", 17], [25, "9 : 3 − (−12) : 2 − 13 : (−1)", 22], [26, "24 − (−3) · [13 − 4 − (10 − 5) ]", 36], [27, "(−4) · [12 + 3 · (5 − 8) ]", -12], [28, "18 − 3 · 5 + 5 · (−4) − 3 · (−2)", -11], [29, "1 − (−2) − (−2) − 1 · (−1 · 3 − 1)", 9], [30, "(−12 − 3 − 6) : (4 − 3 + 2) : (15 + 4 − 12)", -1], [31, "6 · [18 + (−4) · (9 − 4) ] − 13", -25], [32, "5 · (8 − 3) − 4 · (2 − 7) − 5 · (1 − 6)", 70], [33, "12 · (12 − 14) − 8 · (16 − 11) − 4 · (5 − 17)", -16], [34, "(−3) · (−4) − (−24) : 6 − 5 · 3", 1], [35, "[5 − (−7 − 1) · (−2) ] + (−3)", -14], [36, "13 − [8 − (6 − 3) − 4 · 3] : (−7)", 12], [37, "3 · 4 − 15 : [12 + 4 · (2 − 7) + 5]", 17], [38, "9 · [15 : (6 − 1) − (9 − 3) : 2]", 0], [39, "[−6 − (−2 + 4) − 5] − [−8 − (7 − 2) − 6]", 6], [40, "5 − 3 · [2 (4 − 1) − 3 (−1 − 5) − 8 : 4 − 2]", -55], [41, "[14 − (−6) + (−6) ] : [17 + (−7) − 3]", 2], [42, "(−5) · [13 + 3 · (5 − 8) ] : (−4)", 5], [43, "(−2) · (7 − 11) − [12 − (6 − 8) ] : (−7)", 10], [44, "(−3) · (+5) − 3 · [11 + 3 · (5 − 11) ]", 6], [45, "2 − 3 · [−2 + 10 − 4 · (−1 + 3 : 3) − 8] − 2", 0], [46, "4 − [2 · (3 − 5) − (5 − 2) · (−7 + 4 : 2) ]", -7], [47, "5 · (−4) + (−2) · 4 − 6 · (−5) − 3 · (−6)", 20], [48, "6 : (13 − 15) − [ (8 − 4) : (−2) − 6 : (−3) ]", -3], [49, "3 − [−5 · 6 − 4 · (12 : 4 − 5 · 2) − 24 : 3]", 13], [50, "4 − 3 · [−2 + 5 − 3 · (−2 − 3 : 3) − 10 : 2 + 3]", -26], [51, "(6 − 2) · [−5 + 2 − 8 : 4 − 3 · (2 − 3 − 6 : 2) ]", 28], [52, "[3 · (5 − 2) − 10 : 2] · [5 · (1 − 4) − (3 − 7) ]", -44], [53, "[ (19 − 14) : 5 + (30 − 22) : 4] · 32 : (4 : 2 − 5)", -32], [54, "5 − 3 · [ (1 − 4) · (2 − 7 + 3) − 5 · (−2 + 12 : 4) ]", 2], [55, "9 · (8 − 11) + (−3) · [5 · (7 − 2) + 8 · (9 − 7) ]", -150], [56, "− (−2) · (+3) · (−2) · (+4) − (+4) · (−6)", -24], [57, "−4 − 2 · [−3 − 4 : (6 − 4 · 2) − |8 − 2| : (8 − 5 · 2) ]", -8], [58, "(7 − 10) · (2 − 5) · [ (8 − 4) : (−3 + 5) − 2 · (10 : 5) ]", -18], [59, "[ (−8) : (−2) − 6 : (2 − 5) ] : [10 : (−2) − 3 : (1 − 2) ]", -3], [60, "[3 · (7 − 2 · 4) + 4 : (1 − 3) ] : [ (2 − 7) · (4 − 7) : (−3) ]", 1]];
+let serial=0;
+function node(type, props={}){return {type,id:++serial,...props}}
+const num=(n,plus=false)=>node('num',{n,plus});
+const bin=(op,l,r)=>node('bin',{op,l,r});
+const group=(open,x)=>node('group',{open,x});
+function parse(input){
+  if(input.length>500) throw Error('L’expressió és massa llarga.');
+  const cleaned=input.replace(/\s/g,'').replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/[÷:]/g,'/').replace(/\*\*/g,'^');
+  const ts=cleaned.match(/\d+(?:[.,]\d+)?|./gu)||[];
+  let p=0;
+  const peek=()=>ts[p];
+  const eat=t=>peek()===t&&(p++,true);
+  function close(token){if(!eat(token))throw Error('Falta tancar amb '+token+'.')}
+  function atom(){
+    const t=ts[p++];
+    if(/^\d/.test(t||'')){const n=Number(t.replace(',','.'));if(!Number.isFinite(n))throw Error('Nombre massa gran.');return num(n)}
+    if(t==='('||t==='['||t==='{'){const x=sum();close({'(':')','[':']','{':'}'}[t]);return group(t,x)}
+    if(t==='|'){const x=sum();close('|');return node('abs',{x})}
+    if(t==='√')return node('sqrt',{x:unary()});
+    throw Error('Falta un nombre o hi ha un símbol inesperat.');
+  }
+  function power(){const x=atom();return eat('^')?bin('^',x,unary()):x}
+  function unary(){
+    if(peek()==='+'||peek()==='-'){
+      const op=ts[p++],x=unary();
+      return x.type==='num'?num((op==='-'?-1:1)*x.n,op==='+'):node('un',{op,x});
+    }
+    return power();
+  }
+  function product(){
+    let x=unary();
+    while(['*','/','(','[','{','√'].includes(peek())){
+      const t=peek(),explicit=t==='*'||t==='/';
+      if(explicit)p++;
+      x={...bin(explicit?t:'*',x,unary()),implicit:!explicit};
+    }
+    return x;
+  }
+  function sum(){
+    let x=product();
+    while(peek()==='+'||peek()==='-'){const op=ts[p++];x=bin(op,x,product())}
+    return x;
+  }
+  const x=sum();
+  if(p!==ts.length)throw Error('Revisa el símbol «'+peek()+'».');
+  return x;
+}
+function value(t){
+  if(t.type==='num')return t.n;
+  if(t.type==='group')return value(t.x);
+  if(t.type==='abs')return Math.abs(value(t.x));
+  if(t.type==='sqrt')return Math.sqrt(value(t.x));
+  if(t.type==='un')return (t.op==='-'?-1:1)*value(t.x);
+  const l=value(t.l),r=value(t.r);
+  return t.op==='+'?l+r:t.op==='-'?l-r:t.op==='*'?l*r:t.op==='/'?l/r:l**r;
+}
+const isSum=t=>t.type==='bin'&&(t.op==='+'||t.op==='-');
+const simple=t=>t.type==='num'||(t.type==='group'&&t.x.type==='num');
+const children=t=>t.l?[t.l,t.r]:t.x?[t.x]:[];
+const allIds=t=>[t.id,...children(t).flatMap(allIds)];
+function terms(t,sign=1,unwrap=false,source=[]){
+  if(isSum(t)){
+    return [
+      ...terms(t.l,sign,unwrap,source),
+      ...terms(t.r,t.op==='-'?-sign:sign,unwrap,[...source,t.id])
+    ];
+  }
+  if(unwrap&&t.type==='group'&&addOnly(t.x))return terms(t.x,sign,true,[...source,t.id]);
+  return [{t,sign,source:[...source,t.id]}];
+}
+function addOnly(t){return t.type==='num'||(isSum(t)&&addOnly(t.l)&&addOnly(t.r))}
+function normalizedSum(t){
+  return terms(t,1,true).reduce((acc,{t,sign,source})=>{
+    const v=sign*t.n;
+    const n=num(acc?Math.abs(v):v);
+    n.from=source;
+    return acc?{...bin(v<0?'-':'+',acc,n),from:source}:n;
+  },null);
+}
+function reduceStep(tree){
+  const candidates=[];
+  function offer(t,rank,label,replace){candidates.push({id:t.id,rank,label,replace})}
+  function scan(t,parent){
+    if(t.type==='num')return;
+    if(t.type==='group'){
+      if(t.x.type==='group'&&t.x.x.type==='num'){
+        offer(t,1,'Simplifiquem els parèntesis del nombre.',()=>group(t.open,num(t.x.x.n,t.x.x.n>0)));
+        return;
+      }
+      if(addOnly(t.x)&&parent&&isSum(parent))return;
+      if(t.x.type==='num'){
+        if(!parent)offer(t,1,'Traiem el parèntesi.',()=>num(t.x.n));
+        return;
+      }
+    }
+    if(t.type==='abs'&&t.x.type==='num'){
+      offer(t,0,'Convertim el valor absolut en un parèntesi amb el valor positiu.',()=>group('(',num(Math.abs(t.x.n),t.x.n!==0)));
+      return;
+    }
+    if((t.type==='sqrt'||t.type==='un')&&simple(t.x)){
+      offer(t,t.type==='sqrt'?2:1,t.type==='sqrt'?'Calculem l’arrel.':'Apliquem el signe de davant del parèntesi.',()=>{
+        const result=value(t);
+        return num(result,parent?.type==='group'&&result>0);
+      });
+      return;
+    }
+    if(isSum(t)){
+      const flat=terms(t);
+      if(flat.every(({t})=>t.type==='num'||(t.type==='group'&&addOnly(t.x)))&&!(parent&&isSum(parent))){
+        if(flat.some(({t})=>t.type==='group')){
+          offer(t,4,'Traiem els parèntesis i apliquem el signe de davant a cada terme.',()=>normalizedSum(t));
+        }else{
+          const positives=flat.filter(({t,sign})=>sign*t.n>=0);
+          const negatives=flat.filter(({t,sign})=>sign*t.n<0);
+          const sum=list=>list.reduce((v,{t,sign})=>v+sign*t.n,0);
+          offer(t,5,'Agrupem els positius i els negatius i en calculem la diferència.',()=>{
+            if(flat.length<=2||!positives.length||!negatives.length){
+              const result=value(t);
+              return num(result,parent?.type==='group'&&result>0);
+            }
+            const a=num(sum(positives)),b=num(-sum(negatives));
+            a.from=positives.flatMap(({source})=>source);b.from=negatives.flatMap(({source})=>source);
+            return {...bin('-',a,b),from:b.from};
+          });
+        }
+        return;
+      }
+    }
+    if(t.type==='bin'&&!isSum(t)&&simple(t.l)&&simple(t.r)){
+      offer(t,t.op==='^'?2:3,t.op==='^'?'Calculem les potències.':'Fem les multiplicacions i divisions independents i apliquem el signe de cada terme.',()=>{
+        const v=value(t);
+        if(parent?.type==='group')return num(v,v>0);
+        const hadGrouping=t.l.type==='group'||t.r.type==='group';
+        const needsParentheses=parent&&((v<0&&(!isSum(parent)||parent.r===t))||(v>0&&hadGrouping));
+        return needsParentheses?group('(',num(v,v>0)):num(v);
+      });
+      return;
+    }
+    children(t).forEach(x=>scan(x,t));
+  }
+  scan(tree,null);
+  if(!candidates.length)throw Error('Pas sense resoldre');
+  const rank=Math.min(...candidates.map(c=>c.rank));
+  const selected=new Map(candidates.filter(c=>c.rank===rank).map(c=>[c.id,c]));
+  function apply(t){
+    if(selected.has(t.id)){
+      const replacement=selected.get(t.id).replace();
+      function connect(n){
+        return {...n,from:n.from||allIds(t),...(n.l?{l:connect(n.l),r:connect(n.r)}:n.x?{x:connect(n.x)}:{})};
+      }
+      return connect(replacement);
+    }
+    if(t.l){
+      const l=apply(t.l),r=apply(t.r);
+      if(isSum(t)&&['*','/'].includes(t.r.op)&&selected.has(t.r.id)){
+        const signed=(t.op==='-'?-1:1)*value(r);
+        const magnitude={...num(Math.abs(signed)),from:[t.id,...allIds(t.r)]};
+        return {...t,op:signed<0?'-':'+',from:[t.id],l,r:magnitude};
+      }
+      return {...t,from:[t.id],l,r};
+    }
+    return {...t,from:[t.id],...(t.x?{x:apply(t.x)}:{})};
+  }
+  return {tree:apply(tree),label:[...new Set([...selected.values()].map(c=>c.label))].join(' ')};
+}
+function solve(initial){
+  const rows=[{tree:initial}];
+  while(rows.at(-1).tree.type!=='num'){
+    if(rows.length>60)throw Error('Massa passos.');
+    const next=reduceStep(rows.at(-1).tree);
+    if(Math.abs(value(initial)-value(next.tree))>1e-9)throw Error('Pas no equivalent.');
+    rows.push(next);
+  }
+  return rows;
+}
+function render(t,index,tex=true,sign='',signNode=null){
+  const wrap=(n,s,number=false,extra=null)=>{
+    let className='n'+n.id+(extra?' n'+extra.id:'')+(number?' track':'');
+    if(number) className+=' row'+index+' from'+[...new Set([...(n.from||[]),...(extra?.from||[])])].join('_');
+    return tex?'\\class{'+className+'}{'+s+'}':'<span class="'+className+'">'+s+'</span>';
+  };
+  const emit=(x,s='',sNode=null)=>render(x,index,tex,s,sNode);
+  const minus=s=>tex?s:s.replaceAll('-','−');
+  if(t.type==='num')return wrap(t,minus(sign+(t.plus&&t.n>=0?'+':'')+String(t.n).replace('.',tex?'{,}':',')),true,signNode);
+  const prefix=sign?wrap(signNode||t,minus(sign)):'';
+  if(t.type==='group'){
+    const end={'(':')','[':']','{':'}'}[t.open];
+    const delim=x=>tex&&['{','}'].includes(x)?'\\'+x:x;
+    return prefix+wrap(t,delim(t.open))+emit(t.x)+wrap(t,delim(end));
+  }
+  if(t.type==='abs')return prefix+wrap(t,'|')+emit(t.x)+wrap(t,'|');
+  if(t.type==='sqrt')return prefix+(tex?'\\sqrt{'+emit(t.x)+'}':'√('+emit(t.x)+')');
+  if(t.type==='un')return prefix+emit(t.x,t.op,t);
+  if(t.op==='^')return prefix+emit(t.l)+(tex?'^{'+emit(t.r)+'}':'<sup>'+emit(t.r)+'</sup>');
+  if(isSum(t))return prefix+emit(t.l)+emit(t.r,t.op,t);
+  const symbol=t.op==='*'?(t.implicit?'':tex?'\\cdot ':' · '):tex?'\\mathbin{:}':' : ';
+  return prefix+emit(t.l)+wrap(t,symbol)+emit(t.r);
+}
+function markup(t,row){
+  return '<span class="fallback">'+render(t,row,false)+'</span><span class="tex">\\('+render(t,row)+'\\)</span>';
+}
+function editorFor(button,row,host){
+  const existing=document.querySelector('.editor');
+  if(existing?.parentElement===host){existing.remove();return}
+  existing?.remove();
+  const panel=document.createElement('form');
+  panel.className='editor';
+  panel.innerHTML=`
+    <div class="editor-layout">
+      <div class="editor-field">
+        <label>El teu pas següent<input type="text" autocomplete="off" spellcheck="false" inputmode="none" required></label>
+        <div class="editor-preview math" aria-label="Previsualització">□</div>
+        <p class="feedback" aria-live="polite"></p>
+        <div class="attempt"></div>
+      </div>
+      <section class="keyboard" aria-label="Teclat Operació">
+        <div class="keyboard-head"><strong>Teclat Operació</strong><button type="button" class="close-editor" aria-label="Tanca l’editor">×</button></div>
+        <div class="keys"></div>
+      </section>
+    </div>`;
+  const input=panel.querySelector('input'), feedback=panel.querySelector('.feedback');
+  const preview=panel.querySelector('.editor-preview'), attempt=panel.querySelector('.attempt');
+  const keys=panel.querySelector('.keys');
+  function refresh(){
+    try{preview.innerHTML=render(parse(input.value.trim().replace(/^=\s*/,'').replace(/\s*=$/,'')),0,false)}
+    catch{
+      const parts=input.value.split('^□');
+      preview.textContent=parts[0]||'□';
+      for(const part of parts.slice(1)){
+        const placeholder=document.createElement('sup');
+        placeholder.textContent='□';
+        preview.append(placeholder,part);
+      }
+    }
+  }
+  input.addEventListener('input',refresh);
+  function insert(text,selectionStart=text.length,selectionEnd=selectionStart){
+    const start=input.selectionStart,end=input.selectionEnd;
+    input.setRangeText(text,start,end,'end');
+    input.focus();
+    input.setSelectionRange(start+selectionStart,start+selectionEnd);
+    refresh();
+  }
+  function pair(open,close,prefix=''){
+    const selected=input.value.slice(input.selectionStart,input.selectionEnd);
+    const start=prefix.length+1;
+    insert(prefix+open+selected+close,selected?start+selected.length+1:start);
+  }
+  function move(direction){
+    const start=input.selectionStart,end=input.selectionEnd;
+    const pos=start!==end?(direction<0?start:end):Math.max(0,Math.min(input.value.length,start+direction));
+    input.focus();input.setSelectionRange(pos,pos);
+  }
+  function erase(){
+    if(input.selectionStart===input.selectionEnd&&input.selectionStart>0){
+      input.setSelectionRange(input.selectionStart-1,input.selectionEnd);
+    }
+    insert('');
+  }
+  const key=(label,action,style='',html='',description=label)=>{
+    const b=document.createElement('button');
+    b.type='button';b.className=style;b.setAttribute('aria-label',description);
+    if(html)b.innerHTML=html;else b.textContent=label;
+    b.addEventListener('pointerdown',event=>event.preventDefault());
+    b.onclick=action;keys.append(b);
+  };
+  key('←',()=>move(-1),'nav-key','','Mou el cursor a l’esquerra');
+  key('→',()=>move(1),'nav-key','','Mou el cursor a la dreta');
+  key('⌫',erase,'edit-key','','Esborra un caràcter');
+  key('( )',()=>pair('(',')'));key('[ ]',()=>pair('[',']'));
+  key('| |',()=>pair('|','|'));
+  key('Potència',()=>insert('^□',1,2),'operator','<i>x</i><sup>□</sup>');
+  key('Arrel quadrada',()=>pair('(',')','√'),'operator','√□');
+  for(const rowKeys of [['7','8','9','·',':'],['4','5','6','+','−'],['1','2','3','=','C'],['0',',']]){
+    for(const k of rowKeys){
+      if(k==='C')key(k,()=>{input.value='';input.focus();refresh()},'edit-key','','Buida l’operació');
+      else key(k,()=>insert(k),/^[0-9,]$/.test(k)?'':'operator');
+    }
+  }
+  const add=document.createElement('button');add.type='submit';add.className='add-key';add.textContent='Afegeix ✓';keys.append(add);
+  panel.querySelector('.close-editor').onclick=()=>{panel.remove();button.focus()};
+  panel.onsubmit=event=>{
+    event.preventDefault();
+    attempt.replaceChildren();
+    try{
+      const answer=parse(input.value.trim().replace(/^=\s*/,'').replace(/\s*=$/,''));
+      const got=value(answer),expected=value(row.tree);
+      if(!Number.isFinite(got))throw Error('L’expressió no té un valor real finit. Revisa les divisions per zero i les arrels.');
+      const formatted=n=>new Intl.NumberFormat('ca',{maximumSignificantDigits:13}).format(n);
+      const valid=Math.abs(got-expected)<=1e-10;
+      attempt.innerHTML='<div class="math"><div class="line">= '+markup(answer,0)+'</div></div>';
+      typeset(attempt);
+      feedback.dataset.valid=String(valid);
+      feedback.textContent=valid
+        ?'És equivalent. Les dues expressions donen '+formatted(expected)+'.'
+        :'El teu pas dona '+formatted(got)+' i la fila de partida dona '+formatted(expected)+'. Revisa els signes i l’ordre de les operacions.';
+    }catch(error){feedback.dataset.valid='false';feedback.textContent=error.message}
+  };
+  host.append(panel);input.focus();
+}
+let mathQueue=Promise.resolve();
+function typeset(target){
+  if(!window.MathJax?.typesetPromise)return;
+  mathQueue=mathQueue.then(async ()=>{
+    await MathJax.typesetPromise([target]);
+    target.querySelectorAll('.tex').forEach(formula=>{
+      const output=formula.querySelector('mjx-container');
+      if(!output?.querySelector('.track')||output.querySelector('mjx-merror'))return;
+      formula.previousElementSibling.hidden=true;
+      formula.classList.add('ready');
+    });
+  }).catch(console.error);
+}
+function exercise([id,source,answer]){
+  const initial=parse(source),rows=solve(initial);
+  if(value(rows.at(-1).tree)!==answer) throw Error('Resultat diferent del PDF a l’exercici '+id);
+  const card=document.createElement('article');
+  card.id='ex-'+id;
+  card.innerHTML='<h2>Exercici '+id+'</h2><div class="exercise-head"><div class="math statement"><div class="line">'+markup(initial,0)+'<button class="equal" type="button" aria-label="Comprova el teu pas següent">=</button></div></div><div class="result-side"><div class="math result"><div class="line">(SOL: '+markup(rows.at(-1).tree,0)+')</div></div><button class="steps" type="button" aria-expanded="false" aria-controls="steps-'+id+'" aria-label="Mostra els passos">[...]</button></div></div><div class="start-editor"></div><div class="derivation" id="steps-'+id+'" hidden></div>';
+  card.querySelector('.equal').onclick=event=>editorFor(event.currentTarget,rows[0],card.querySelector('.start-editor'));
+  const derivation=card.querySelector('.derivation'),steps=card.querySelector('.steps');
+  steps.onclick=()=>{
+    derivation.hidden=!derivation.hidden;
+    steps.setAttribute('aria-expanded',String(!derivation.hidden));
+    steps.setAttribute('aria-label',derivation.hidden?'Mostra els passos':'Amaga els passos');
+    if(derivation.childElementCount)return;
+    rows.slice(1).forEach(({tree,label},i)=>{
+      const index=i+1;
+      const step=document.createElement('div');step.className='step';step.dataset.row=index;
+      step.innerHTML=(label?'<p class="reason">'+label+'</p>':'')+'<div class="math"><div class="line">'+(index?'<button type="button" class="equal" aria-label="Comprova el teu pas des de la fila anterior">=</button>':'')+markup(tree,index)+'</div></div>';
+      const eq=step.querySelector('.equal');
+      if(eq)eq.onclick=()=>editorFor(eq,rows[index-1],step);
+      derivation.append(step);
+    });
+    typeset(derivation);
+  };
+  function clear(){
+    card.querySelectorAll('.lit').forEach(el=>el.classList.remove('lit'));
+    card.querySelectorAll('.highlight-band').forEach(el=>el.remove());
+  }
+  function operationKind(tree,ids){
+    const hits=[];
+    function inspect(t){
+      const kind=t.op||(t.type==='abs'||t.type==='sqrt'?t.type:null);
+      if(kind&&ids.has(t.id)){
+        const complete=allIds(t).every(id=>ids.has(id));
+        hits.push({kind,complete});
+      }
+      children(t).forEach(inspect);
+    }
+    inspect(tree);
+    return hits.find(hit=>hit.complete)?.kind||hits.at(-1)?.kind||'';
+  }
+  function paint(formula,selected,kind){
+    const line=formula.closest('.line');
+    const base=line.getBoundingClientRect();
+    let run=[];
+    function finish(){
+      if(!run.length)return;
+      const boxes=run.map(el=>el.getBoundingClientRect());
+      const left=Math.min(...boxes.map(box=>box.left));
+      const right=Math.max(...boxes.map(box=>box.right));
+      const top=Math.min(...boxes.map(box=>box.top));
+      const bottom=Math.max(...boxes.map(box=>box.bottom));
+      const band=document.createElement('span');
+      band.className='highlight-band';
+      band.dataset.kind=kind;
+      band.setAttribute('aria-hidden','true');
+      Object.assign(band.style,{
+        left:Math.max(0,left-base.left-2)+'px',
+        top:top-base.top-2+'px',
+        width:right-left+4+'px',
+        height:bottom-top+4+'px'
+      });
+      line.append(band);
+      run=[];
+    }
+    for(const element of formula.querySelectorAll('[class]')){
+      if(![...element.classList].some(name=>/^n\d+$/.test(name)))continue;
+      if(selected.has(element)){
+        element.classList.add('lit');
+        run.push(element);
+      }else finish();
+    }
+    finish();
+  }
+  function highlight(target){
+    const fragment=target.closest('.track');
+    if(!fragment)return;
+    clear();
+    const step=fragment.closest('.step'), index=Number(step?.dataset.row);
+    const previous=step&&(step.previousElementSibling||card.querySelector('.statement'));
+    const source=[...fragment.classList].find(name=>/^from\d/.test(name));
+    const ids=new Set(source?source.slice(4).split('_').map(Number):[]);
+    const kind=previous?operationKind(rows[index-1].tree,ids):'';
+    paint(fragment.closest('.tex,.fallback'),new Set([fragment]),kind);
+    if(!previous||!ids.size)return;
+    const visible=previous.querySelector('.tex.ready')||previous.querySelector('.fallback');
+    const queried=[...ids].flatMap(id=>[...visible.querySelectorAll('.n'+id)]);
+    paint(visible,new Set(queried),kind);
+  }
+  card.addEventListener('pointerover',event=>highlight(event.target));
+  card.addEventListener('pointerout',event=>{if(!event.relatedTarget||!event.target.closest('.track')?.contains(event.relatedTarget))clear()});
+  card.addEventListener('click',event=>highlight(event.target));
+  return card;
+}
+if(typeof document!=='undefined'){
+  const list=document.querySelector('#items'), jump=document.querySelector('#jump');
+  document.querySelector('.help').open=window.innerWidth>=1050;
+  for(const row of data){
+    list.append(exercise(row));
+    jump.add(new Option(row[0],row[0]));
+  }
+  jump.onchange=()=>document.querySelector('#ex-'+jump.value).scrollIntoView({behavior:'smooth'});
+  window.addEventListener('load',()=>{
+    if(!window.MathJax?.startup?.promise)return;
+    window.MathJax.startup.promise.then(()=>{
+      typeset(list);
+    });
+  });
+}
+</script></body></html>
