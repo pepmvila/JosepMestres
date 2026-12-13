@@ -1,0 +1,1266 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problemes aritmètics | Matemàtiques de 4t d’ESO</title>
+<style>
+:root{--nav:#143c4d;--blue:#176584;--line:#bdced7;--ink:#1e252b;--paper:#fffefd;--rule:#e6eff6;--orange:#a84d1a;--frame:#e7edef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--frame);color:var(--ink);font:15px/1.45 Verdana,Arial,sans-serif}
+a{color:var(--blue)} button,summary{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #b7611d;outline-offset:3px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+.layout.index-hidden{grid-template-columns:minmax(0,1fr)}
+.index-hidden .sidebar{display:none}
+.index-hidden .book{max-width:1500px}
+.sidebar{position:sticky;top:0;align-self:start;height:100dvh;overflow:auto;background:var(--nav);color:#fff;padding:24px 15px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:bold;color:#fff;text-decoration:none;margin:0 4px 24px}
+.brand>span:first-child{background:#dfeef4;color:var(--nav);border-radius:5px;padding:9px;font:bold 24px Arial}
+.brand small{display:block;color:#c7e7f1;text-transform:uppercase;font-size:10px;letter-spacing:.1em}
+.sidebar h2{color:#c7e7f1;font-size:12px;margin:19px 8px 4px}
+.sidebar nav a{display:flex;align-items:baseline;gap:8px;color:#fff;text-decoration:none;font-size:12px;padding:8px;border-radius:5px}
+.sidebar nav h2 .chapter-link{padding:5px 3px;color:#d9edf6}
+.sidebar nav a b{color:#b7dceb;min-width:18px}
+.sidebar nav a:hover{background:#24586e}
+.sidebar nav a[aria-current=page]{background:#e1f0f5;color:var(--nav);font-weight:bold}
+.sidebar nav a[aria-current=page] b{color:var(--blue)}
+main{min-width:0}
+.toolbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;background:var(--paper);border-bottom:1px solid var(--line);padding:10px clamp(12px,3vw,30px);min-height:55px}
+.toolbar a,.toolbar button,.bottom a,summary{border:1px solid var(--line);border-radius:5px;padding:6px 10px;background:white;color:var(--nav);text-decoration:none}
+.toolbar a:hover,.toolbar button:hover,.bottom a:hover,summary:hover{background:#eaf3f7}
+.toolbar a[aria-disabled=true]{visibility:hidden}
+#position{min-width:7ch;text-align:center;font-size:13px;color:#355361}
+.book{max-width:1050px;margin:auto;padding:23px clamp(8px,3vw,36px)}
+.page{background:var(--paper);border:1px solid #d2dde2;border-radius:9px;box-shadow:0 5px 22px #143c4d14;overflow:hidden}
+.page>header{padding:10px clamp(16px,4vw,48px);background:#2f7796;color:#fff;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:.09em;border-bottom:4px solid var(--nav)}
+.content{padding:clamp(18px,5vw,48px) clamp(16px,5.4vw,62px);font:clamp(17px,2.2vw,20px)/1.57 Georgia,serif;overflow-wrap:break-word}
+.content h1,.content h2{font-family:Verdana,Arial,sans-serif;line-height:1.25;color:var(--blue)}
+.content h1{font-size:1.49em;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 .72em}
+.content h2{font-size:1.02em}
+.content p{margin:.65em 0}
+.box{border:1px solid #94b6c8;border-left:4px solid #3a7796;background:var(--rule);border-radius:4px;padding:.65em 1em;margin:1em 0;display:flow-root}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.example{background:#f1f8fb}
+.example h2 span{display:block;font-size:.86em;margin-top:.25em}
+.note{background:#fff0e3;border-color:#c7804b}
+.equation{text-align:center}
+.box.formula{background:#dceff9;border:2px solid #5b9bb5;border-left:6px solid var(--blue);padding:.75em .85em;color:#133b50;text-align:center;font-weight:800}
+.formula-line{overflow-x:auto;padding:.45em .1em}
+.formula-line+.formula-line{margin-top:.7em}
+.frac-slash{display:inline-block;white-space:nowrap}
+.frac-slash sup,.frac-slash sub{font-size:.74em;line-height:0}
+
+.variation{margin:1.1em 0;max-width:36em;font-family:Verdana,Arial,sans-serif}
+.variation-row{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:.6em;margin:.35em 0;font-size:.72em}
+.variation-track{display:flex;height:2.2em}
+.variation-track span{display:grid;place-items:center;flex:0 0 calc(var(--units) * 100% / 116);white-space:nowrap;font-weight:bold;box-shadow:inset 0 0 0 1px currentColor}
+.bar-base{background:#cde8f4;color:#143c4d}
+.bar-extra{background:#dcefcf;color:#29451b}
+.bar-removed{background:#f8ddd5;color:#7c2924;text-decoration:line-through}
+.variation figcaption{margin-top:.55em;text-align:center;font-size:.88em}
+@media(max-width:500px){.variation-row{grid-template-columns:1fr;gap:.16em}}
+
+.formula-html{font-style:normal;font-size:clamp(1rem,2vw,1.35rem);word-spacing:.10em;line-height:1.7}
+.partition-formula{display:inline-grid;grid-template-columns:repeat(3,auto);align-items:center;gap:.25em;white-space:nowrap}
+.partition-label{grid-column:2;line-height:1.3;font:600 .73em/1.3 Verdana,sans-serif;color:#24566e}
+.partition-label span{display:block;font-size:1.5em;line-height:1}
+.formula-op{display:inline-block;margin-inline:.23em}
+.formula .frac{margin-inline:.18em}
+.frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.18;margin:.12em .1em}
+.frac-inverted{color:#a51c30;font-weight:bold}
+.frac span{padding:.06em .2em}.frac span:first-child{border-bottom:1px solid currentColor}
+.table-wrap{overflow-x:auto;margin:.65em 0}
+table{border-collapse:collapse;width:100%;font-size:.9em;background:white}
+th,td{border:1px solid #a9c0ce;padding:.33em .5em;text-align:left}
+th{background:#dcebf3;color:#193d4f}
+.content .practice{color:var(--orange);text-transform:uppercase;border-bottom:2px solid #ba693b;padding-bottom:.35em;margin-top:1.55em}
+.exercise{border-left:2px solid #c9dce5;padding-left:.75em;margin:1em 0}
+.exercise strong{color:var(--blue);font-family:Verdana,sans-serif;font-size:.83em}
+summary{display:list-item;width:fit-content;font:600 13px/1.5 Verdana,sans-serif}
+.hide,details[open] .show{display:none}details[open] .hide{display:inline}
+.answer{margin:.65em 0 0;padding:.4em .6em;background:#edf4e1;color:#29451b;border-radius:4px}
+ol.answer{padding-inline-start:2em}
+ol.answer > li + li{margin-top:.2em}
+footer{padding:12px clamp(16px,4vw,48px);border-top:1px solid #dae4e9;color:#3f5f6b;font-size:13px}
+footer b{display:inline-block;background:var(--blue);color:#fff;border-radius:3px;padding:4px 7px;margin-right:8px}
+.bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;font-size:13px}
+.bottom>*:last-child{text-align:right}.bottom small{display:block;font-weight:bold}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:720px){.layout{display:block}.sidebar{position:fixed;inset:55px auto 0 0;height:auto;width:min(270px,85vw);z-index:3;box-shadow:4px 0 16px #143c4d33}.book{padding-top:12px}}
+@media print{.layout{display:block}.sidebar,.toolbar,.bottom,summary{display:none!important}.book{max-width:none;padding:0}.page{box-shadow:none}.page[hidden]{display:block!important;break-before:page}.box,.exercise{break-inside:avoid}}
+
+body{--projection-scale:1;--deep:#174b47;padding-bottom:68px}
+.book .content{font-size:calc(1em * var(--projection-scale))}
+.book .content .formula-html{font-size:calc(clamp(1rem,2vw,1.35rem) * var(--projection-scale))}
+#rouletteView{font-size:1rem;position:relative;min-height:200vh;background:white;user-select:none;-webkit-touch-callout:none}
+body:has(#rouletteView:not([hidden])){background:white}
+#rouletteView .exercise{position:absolute;width:max-content;border:0;background:white;padding:0;margin:0;box-shadow:none;overflow-wrap:anywhere}
+#rouletteView .exercise p{font-size:1.15em}
+#problemPicker{position:fixed;z-index:56;width:min(540px,calc(100vw - 16px));max-height:80vh;overflow:auto;background:white;border:1px solid #bacfc8;border-radius:10px;padding:10px;box-shadow:0 8px 24px #173a3638}
+.picker-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#problemChoices{display:grid;gap:6px;margin-top:8px}
+#problemPicker button{background:#f4f8f6;border:1px solid #bacfc8;border-radius:6px;padding:5px 9px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.projection-controls{position:fixed;bottom:12px;right:12px;z-index:54;display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:5px;background:#e8f0ed;border:1px solid #bacfc8;border-radius:10px;max-width:calc(100vw - 24px)}
+.projection-controls button,.roulette-dock button{background:white;color:#173a36;border:1px solid #bacfc8;border-radius:7px;padding:4px 7px;font:inherit;cursor:pointer}
+.projection-controls button[aria-pressed=true]{background:#bde5d5}
+.projection-controls input{width:28px;height:29px;padding:1px}
+.icon-button{display:inline-grid;place-items:center;width:32px;height:32px}
+.icon-button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ink{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+body.inking #ink{pointer-events:auto;touch-action:none;cursor:crosshair}
+.roulette-dock{position:fixed;right:16px;bottom:60px;z-index:6;display:flex;align-items:center;gap:5px;max-width:calc(100vw - 123px)}
+#rouletteButton{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:3px;background:#fff8e6;border:1px solid #ad985f;border-radius:12px}
+#rouletteButton svg{width:35px;height:35px}
+#rouletteButton[aria-expanded=true]{background:#e2efe8;border-color:#548d7c}
+.wheel-overlay{position:fixed;z-index:6;inset:15% 12% 19%;display:grid;place-items:center;pointer-events:none}
+.wheel-disc{position:relative;width:min(60vh,70vw);aspect-ratio:1}
+.wheel-disc canvas{width:100%;height:100%;display:block}
+.wheel-disc::before{content:"";position:absolute;top:-2px;left:calc(50% - 11px);border:11px solid transparent;border-top:19px solid var(--deep)}
+#wheelWinner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:white;color:var(--deep);border:2px solid var(--deep);padding:.35em .65em;border-radius:8px;white-space:nowrap;font-size:1.5em;font-weight:800}
+.wheel-turn{background:white;border:1px solid var(--line);border-radius:10px;padding:5px 8px;min-width:0}
+#wheelTurn{display:flex;align-items:center;gap:8px;min-height:44px}
+#wheelTurn .controls{flex-wrap:nowrap;gap:3px}
+#wheelTurn output{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wheelSetup{position:absolute;left:0;bottom:49px}
+@keyframes wheel-menu-in{from{opacity:0;transform:translateX(-10px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:translateX(0);clip-path:inset(0)}}
+@media(prefers-reduced-motion:no-preference){.wheel-turn:not([hidden]){animation:wheel-menu-in .2s ease-out both}}
+.wheel-turn label,.wheel-turn textarea{display:block}.wheel-turn textarea{width:min(330px,75vw);margin:5px 0;font:inherit}
+.wheel-turn .controls{gap:5px}.wheel-turn output{font-weight:750;display:block;margin-bottom:4px}
+
+
+.roulette-dock{z-index:54;max-width:calc(100vw - 32px)}
+.wheel-overlay{z-index:53}
+.wheel-turn{border-color:#bacfc8}
+.wheel-turn .controls{display:flex;gap:4px}
+#wheelSetup{left:auto;right:0}
+@media print{.projection-controls,.roulette-dock,.wheel-overlay,#ink{display:none!important}body{padding-bottom:0}}
+
+#inkOptions{position:absolute;right:0;bottom:calc(100% + 6px);display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:#e8f0ed;border:1px solid #bacfc8;border-radius:9px;width:max-content;max-width:calc(100vw - 24px)}
+body:has(.roulette-dock:not([hidden])) #inkOptions{bottom:calc(100% + 59px)}
+#inkSizes,#inkColors{display:flex;gap:4px}
+#inkOptions button{width:28px;height:28px;padding:3px;display:grid;place-items:center}
+#inkSizes span{width:var(--tip-dot);height:var(--tip-dot);border-radius:50%;background:currentColor}
+#inkSizes button:nth-child(1){--tip-dot:4px}
+#inkSizes button:nth-child(2){--tip-dot:8px}
+#inkSizes button:nth-child(3){--tip-dot:13px}
+#inkColors button::after{content:"";width:15px;height:15px;border-radius:50%;border:1px solid #24413c77;background:var(--swatch)}
+#inkOptions button[aria-pressed=true]{outline:2px solid #174b47;outline-offset:1px}
+
+#inkOptions #clearAnnotations{width:auto;padding:3px 8px;white-space:nowrap}
+#customInkColor{border:1px solid #bacfc8;background:white;border-radius:7px;cursor:pointer}
+#customInkColor.active{outline:2px solid #174b47;outline-offset:1px}
+#rouletteView{touch-action:none}
+html:has(#rouletteView:not([hidden])),body:has(#rouletteView:not([hidden])){scrollbar-width:none;overflow-anchor:none}
+html:has(#rouletteView:not([hidden]))::-webkit-scrollbar,
+body:has(#rouletteView:not([hidden]))::-webkit-scrollbar{display:none}
+body.hand-mode #ink{cursor:grab}
+body.hand-mode.dragging #ink{cursor:grabbing}
+
+#boardScroll{position:fixed;inset:0;overflow:auto;overscroll-behavior:none;overflow-anchor:none;scrollbar-width:none;background:white}
+#boardScroll::-webkit-scrollbar{display:none}
+@media(max-width:600px){
+  .projection-controls{right:8px;left:8px;bottom:max(8px,env(safe-area-inset-bottom));justify-content:center;max-width:none}
+  .roulette-dock{right:8px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + var(--projection-controls-height,76px) + 5px)}
+}
+</style></head>
+<body><div class="layout">
+<aside class="sidebar" id="index"><a class="brand" href="#introduccio"><span>%</span><span><small>Matemàtiques de 4t d’ESO</small>Problemes aritmètics</span></a>
+<nav aria-label="Índex del llibre"><a href="#introduccio">Introducció</a><h2><a class="chapter-link" href="#bloc-1">1. Càlculs amb percentatges</a></h2><a href="#1a"><b>1a</b> Tant per cent d’una quantitat</a><a href="#1b"><b>1b</b> Quina quantitat correspon al 100 %?</a><a href="#1c"><b>1c</b> Tant per cent d’una proporció</a><a href="#1d"><b>1d</b> Problemes amb enunciats barrejats</a><a href="#1e"><b>1e</b> Augments percentuals</a><a href="#1f"><b>1f</b> Disminucions percentuals</a><a href="#1g"><b>1g</b> Encadenaments percentuals</a><a href="#1h"><b>1h</b> Resum de percentatges</a><h2><a class="chapter-link" href="#bloc-2">2. Proporcionalitat</a></h2><a href="#2a"><b>2a</b> Regla de tres directa</a><a href="#2b"><b>2b</b> Regla de tres inversa</a><a href="#2c"><b>2c</b> Regla de tres composta</a><a href="#2d"><b>2d</b> Repartiment directament proporcional</a><a href="#2e"><b>2e</b> Repartiment inversament proporcional</a><a href="#2f"><b>2f</b> Resum de repartiments proporcionals</a><h2><a class="chapter-link" href="#bloc-3">3. Altres problemes</a></h2><a href="#3a"><b>3a</b> Interès compost</a><a href="#3b"><b>3b</b> Problemes per trams</a><a href="#3c"><b>3c</b> Barreges</a><a href="#3d"><b>3d</b> Moviments</a><a href="#3e"><b>3e</b> Altres problemes aritmètics</a></nav></aside>
+<main><div class="toolbar"><button id="menu" aria-controls="index" aria-expanded="true">Amaga l’índex</button><a id="previous" aria-label="Apartat anterior">‹</a><span id="position" aria-live="polite"></span><a id="next" aria-label="Apartat següent">›</a></div>
+<div class="book"><article class="page" id="introduccio" tabindex="-1">
+<header>Matemàtiques de 4t d’ESO</header>
+<div class="content">
+<h1>Problemes aritmètics</h1>
+<p>En aquest tema aprendràs a decidir quin càlcul necessites en situacions com una rebaixa, un repartiment de diners o una trobada entre dos vehicles. En molts problemes, el primer pas és identificar què et demanen i respecte de quina quantitat ho has de calcular.</p>
+<h2>Què treballarem?</h2>
+<ul>
+<li><a href="#bloc-1"><strong>Percentatges.</strong></a> Calcularem la part, el total o el percentatge, i veurem com canvia una quantitat quan hi apliquem pujades o rebaixes.</li>
+<li><a href="#bloc-2"><strong>Proporcionalitat.</strong></a> Veurem com es relacionen magnituds com el preu i la quantitat, o el nombre d’operaris i el temps. També repartirem quantitats segons pesos diferents.</li>
+<li><a href="#bloc-3"><strong>Altres problemes.</strong></a> Treballarem l’interès compost, els problemes per trams, les barreges, els moviments i altres situacions.</li>
+</ul>
+<div class="box example">
+<h2>Una rebaixa del 20 %</h2>
+<p>Una motxilla valia 50 €. El descompte és 50 · 0,20 = 10 €, i el preu final és 50 − 10 = <strong>40 €</strong>. Els 50 € són el <strong>TOTAL</strong> i els 10 € són la <strong>PART</strong> que representa el 20 %.</p>
+</div>
+
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Calcula 80 − 0,25 · 80.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">60.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Calcula 150 ÷ (3 + 7).</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">15.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>3.</strong> Un centre cívic té 80 places per a un concert. Ja se n’ha reservat el 25 %. Quantes places queden lliures?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">60 places.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Dos grups de 3 i 7 alumnes han recollit 150 llibres en total. Quants llibres han recollit de mitjana per alumne?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">15 llibres per alumne.</p></details></section>
+</div><footer>Problemes aritmètics</footer>
+</article><nav class="bottom" aria-label="Canvia d’apartat"><span></span><a href="#bloc-1"><small>Següent ›</small>Càlculs amb percentatges</a></nav><article class="page" id="bloc-1" tabindex="-1"><header>Introducció al bloc 1</header><div class="content"><h1>Càlculs amb percentatges</h1><p>Un percentatge indica quantes parts prenem de cada 100. Per escriure’l com a fracció, posa el nombre sobre 100 i simplifica si pots. Per escriure’l com a decimal, divideix per 100. Per passar de decimal a percentatge, multiplica per 100 i escriu el símbol %.</p><div class="box example"><p><strong>25 %</strong> = <span class="frac-slash"><sup>25</sup><span>/</span><sub>100</sub></span> = <span class="frac"><span>1</span><span>4</span></span> = 0,25.</p><p><strong>12,5 %</strong> = <span class="frac-slash"><sup>12,5</sup><span>/</span><sub>100</sub></span> = <span class="frac"><span>125</span><span>1.000</span></span> = <span class="frac"><span>1</span><span>8</span></span> = 0,125.</p><p><strong>0,6</strong> = <span class="frac"><span>6</span><span>10</span></span> = <span class="frac-slash"><sup>60</sup><span>/</span><sub>100</sub></span> = 60 %. <strong><span class="frac"><span>3</span><span>5</span></span></strong> = <span class="frac-slash"><sup>60</sup><span>/</span><sub>100</sub></span> = 0,60 = 60 %.</p></div><h2>Percentatges habituals i càlcul mental</h2><div class="table-wrap"><table><thead><tr><th scope="col">Percentatge</th><th scope="col">Fracció</th><th scope="col">Decimal</th><th scope="col">Truc ràpid</th></tr></thead><tbody><tr><th scope="row">50 %</th><td><span class="frac"><span>1</span><span>2</span></span></td><td>0,50</td><td>Fes la meitat.</td></tr><tr><th scope="row">10 %</th><td><span class="frac"><span>1</span><span>10</span></span></td><td>0,10</td><td>Divideix per 10.</td></tr><tr><th scope="row">25 %</th><td><span class="frac"><span>1</span><span>4</span></span></td><td>0,25</td><td>Fes la meitat de la meitat.</td></tr><tr><th scope="row">100 %</th><td><span class="frac-slash"><sup>100</sup><span>/</span><sub>100</sub></span> = 1</td><td>1</td><td>Agafa tota la quantitat.</td></tr><tr><th scope="row">200 %</th><td><span class="frac-slash"><sup>200</sup><span>/</span><sub>100</sub></span> = 2</td><td>2</td><td>Duplica la quantitat.</td></tr><tr><th scope="row">300 %</th><td><span class="frac-slash"><sup>300</sup><span>/</span><sub>100</sub></span> = 3</td><td>3</td><td>Triplica la quantitat.</td></tr><tr><th scope="row">1 %</th><td><span class="frac-slash"><sup>1</sup><span>/</span><sub>100</sub></span></td><td>0,01</td><td>Divideix per 100.</td></tr><tr><th scope="row">5 %</th><td><span class="frac"><span>1</span><span>20</span></span></td><td>0,05</td><td>Fes la meitat del 10 %.</td></tr><tr><th scope="row">20 %</th><td><span class="frac"><span>1</span><span>5</span></span></td><td>0,20</td><td>Duplica el 10 % o divideix per 5.</td></tr><tr><th scope="row">75 %</th><td><span class="frac"><span>3</span><span>4</span></span></td><td>0,75</td><td>Suma el 50 % i el 25 %, o treu un quart del total.</td></tr></tbody></table></div><p>Cada 100 % equival a una còpia del total. Per exemple, el 200 % de 40 és <strong>80</strong>, el 300 % és <strong>120</strong> i el 400 % és <strong>160</strong>.</p><p>Per trobar el 15 % de 80, suma el 10 % i el 5 %. El 10 % és 8 i el 5 % és 4, així que el 15 % és <strong>12</strong>. Per trobar el 12 % de 250, suma el 10 % (25) i dues vegades l’1 % (2,5 + 2,5). Dona <strong>30</strong>.</p><h2>Intercanviar el percentatge i la quantitat</h2><div class="box formula"><div class="formula-line"><span class="formula-html">a% de b <span class="formula-op">=</span> b% de a</span></div></div><p>Tots dos càlculs donen <span class="frac-slash"><sup>(a · b)</sup><span>/</span><sub>100</sub></span>, perquè el producte és el mateix quan canviem l’ordre dels factors.</p><ul><li>El <strong>18 % de 50</strong> és el 50 % de 18. La meitat de 18 és <strong>9</strong>.</li><li>El <strong>16 % de 25</strong> és el 25 % de 16. Una quarta part de 16 és <strong>4</strong>.</li><li>El <strong>36 % de 5</strong> és el 5 % de 36. El 10 % de 36 és 3,6, i la meitat és <strong>1,8</strong>.</li></ul><p>En cada problema, identifica la quantitat que fa de referència i representa el 100 %. En una cadena de pujades i baixades, aquesta quantitat es va actualitzant després de cada canvi.</p><h2>Apartats del bloc</h2><ul><li><a href="#1a">Tant per cent d’una quantitat</a></li><li><a href="#1b">Quina quantitat correspon al 100 %?</a></li><li><a href="#1c">Tant per cent d’una proporció</a></li><li><a href="#1d">Problemes amb enunciats barrejats</a></li><li><a href="#1e">Augments percentuals</a></li><li><a href="#1f">Disminucions percentuals</a></li><li><a href="#1g">Encadenaments percentuals</a></li><li><a href="#1h">Resum de percentatges</a></li></ul>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Expressa el 35 % com a decimal i com a fracció irreductible.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">0,35 i 7/20.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Expressa 0,125 i 3/8 com a percentatges.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">12,5 % i 37,5 %, respectivament.</p></details></section>
+<section class="exercise"><p><strong>3.</strong> Calcula mentalment el 15 % de 60.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">9.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>4.</strong> En una enquesta, 3 de cada 8 persones es desplacen a peu. Quin percentatge representen?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">37,5 %.</p></details></section>
+<section class="exercise"><p><strong>5.</strong> Una carpeta ocupa el 10 % dels 250 GB d’un disc. Quants gigabytes ocupa?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">25 GB.</p></details></section>
+</div><footer><b>1</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#introduccio"><small>Anterior ‹</small>Introducció</a><a href="#1a"><small>Següent ›</small>Tant per cent d’una quantitat</a></nav><article class="page" id="1a" tabindex="-1"><header>1. Càlculs amb percentatges</header><div class="content"><h1>Tant per cent d’una quantitat</h1><p>El tant per cent indica quantes parts prenem de cada 100. A les fórmules, el símbol % representa el nombre del percentatge. Per exemple, per al 16 % hi escrivim 16. Per calcular la part, escrivim el percentatge en forma decimal i el multipliquem pel total. Un percentatge superior al 100 % dona una part més gran que la quantitat de referència.</p><div class="box formula"><div class="formula-line"><span class="formula-html">PART <span class="formula-op">=</span> TOTAL <span class="formula-op">·</span> <span class="frac-slash"><sup>%</sup><span>/</span><sub>100</sub></span></span></div></div><div class="box example"><h2>Exemple 1 <span>El 16 % de 5.000 persones</span></h2><p>Si el 16 % de la població és menor d’edat, expressem 16 % com 0,16. Calculem 5.000 · 0,16 = <strong>800 persones</strong>.</p></div><div class="box example"><h2>Exemple 2 <span>El 160 % de 36.200</span></h2><p>Com que 160 % = 1,60, calculem 36.200 · 1,60 = <strong>57.920</strong>.</p></div>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Calcula el 24 % de 300.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">72.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Calcula el 112 % de 560.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">627,2.</p></details></section>
+<section class="exercise"><p><strong>3.</strong> Calcula el 3 % de 83.200.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">2.496.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Calcula el 0,5 % de 840.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">4,2.</p></details></section>
+<section class="exercise"><p><strong>5.</strong> Calcula el 75 % de 64.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">48.</p></details></section>
+<section class="exercise"><p><strong>6.</strong> Calcula el 150 % de 48.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 6</span></summary><p class="answer">72.</p></details></section>
+<section class="exercise"><p><strong>7.</strong> Calcula el 8 % de 250.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 7</span></summary><p class="answer">20.</p></details></section>
+<section class="exercise"><p><strong>8.</strong> Calcula el 0,2 % de 1.750.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 8</span></summary><p class="answer">3,5.</p></details></section>
+<section class="exercise"><p><strong>9.</strong> Calcula el 42 % de 150.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 9</span></summary><p class="answer">63.</p></details></section>
+<section class="exercise"><p><strong>10.</strong> Calcula el 205 % de 320.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 10</span></summary><p class="answer">656.</p></details></section>
+<section class="exercise"><p><strong>11.</strong> Calcula l’1 % de 275.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 11</span></summary><p class="answer">2,75.</p></details></section>
+<section class="exercise"><p><strong>12.</strong> Calcula el 0,75 % de 2.400.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 12</span></summary><p class="answer">18.</p></details></section>
+<section class="exercise"><p><strong>13.</strong> Calcula el 18 % de 450.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 13</span></summary><p class="answer">81.</p></details></section>
+<section class="exercise"><p><strong>14.</strong> Calcula el 325 % de 80.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 14</span></summary><p class="answer">260.</p></details></section>
+<section class="exercise"><p><strong>15.</strong> Calcula el 6 % de 375.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 15</span></summary><p class="answer">22,5.</p></details></section>
+<section class="exercise"><p><strong>16.</strong> Calcula el 0,04 % de 25.000.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 16</span></summary><p class="answer">10.</p></details></section>
+<section class="exercise"><p><strong>17.</strong> Calcula el 99 % de 360.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 17</span></summary><p class="answer">356,4.</p></details></section>
+<section class="exercise"><p><strong>18.</strong> Calcula el 101 % de 875.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 18</span></summary><p class="answer">883,75.</p></details></section>
+<section class="exercise"><p><strong>19.</strong> Calcula el 9 % de 1.240.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 19</span></summary><p class="answer">111,6.</p></details></section>
+<section class="exercise"><p><strong>20.</strong> Calcula el 0,08 % de 3.750.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 20</span></summary><p class="answer">3.</p></details></section>
+<section class="exercise"><p><strong>21.</strong> Calcula el 37 % de 625.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 21</span></summary><p class="answer">231,25.</p></details></section>
+<section class="exercise"><p><strong>22.</strong> Calcula el 180 % de 1.250.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 22</span></summary><p class="answer">2.250.</p></details></section>
+<section class="exercise"><p><strong>23.</strong> Calcula el 2 % de 460.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 23</span></summary><p class="answer">9,2.</p></details></section>
+<section class="exercise"><p><strong>24.</strong> Calcula el 0,6 % de 275.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 24</span></summary><p class="answer">1,65.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>25.</strong> Una biblioteca té 1.250 llibres. El 18 % són còmics. Quants còmics hi ha?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 25</span></summary><p class="answer">225 còmics.</p></details></section>
+<section class="exercise"><p><strong>26.</strong> En un viver hi ha 480 plançons. El 12,5 % són alzines. Quantes alzines hi ha?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 26</span></summary><p class="answer">60 alzines.</p></details></section>
+<section class="exercise"><p><strong>27.</strong> Una atleta va córrer 8 km dilluns. Dimecres va recórrer el 150 % de la distància de dilluns. Quants quilòmetres va córrer dimecres?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 27</span></summary><p class="answer">12 km.</p></details></section>
+<section class="exercise"><p><strong>28.</strong> De les 6.000 entrades emeses per a un festival, el 0,5 % es van anul·lar. Quantes se’n van anul·lar?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 28</span></summary><p class="answer">30 entrades.</p></details></section>
+</div><footer><b>1a</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#bloc-1"><small>Anterior ‹</small>Càlculs amb percentatges</a><a href="#1b"><small>Següent ›</small>Quina quantitat correspon al 100 %?</a></nav><article class="page" id="1b" tabindex="-1"><header>1. Càlculs amb percentatges</header><div class="content"><h1>Quina quantitat correspon al 100 %?</h1><p>Si sabem la part i el percentatge que representa, anomenem <i>x</i> el total. Com que la part és el resultat de multiplicar el total pel percentatge en forma decimal, recuperem el total dividint la part per aquest decimal. El percentatge ha de ser diferent de zero.</p><div class="box formula"><div class="formula-line"><span class="formula-html">TOTAL <span class="formula-op">=</span> PART <span class="formula-op">:</span> (<span class="frac-slash"><sup>%</sup><span>/</span><sub>100</sub></span>)</span></div></div><div class="box example"><h2>Exemple 1 <span>Una classe de 4t</span></h2><p>En una classe, 24 alumnes han aprovat totes les assignatures. Són el 75 % del grup. Si <i>x</i> és el nombre d’alumnes, 0,75 · <i>x</i> = 24. Dividim per 0,75 i obtenim <strong>32 alumnes</strong>.</p></div><aside class="box note">Si coneixes el preu després d’una pujada o rebaixa, divideix-lo pel seu índex de variació. Per exemple, després d’una pujada del 35 %, 783 € representen el 135 % del preu inicial. El preu inicial és 783 : 1,35 = 580 €.</aside>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> El 40 % de <i>x</i> és 28. Calcula <i>x</i>.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">70.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> El 12,5 % de <i>x</i> és 37,5. Calcula <i>x</i>.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">300.</p></details></section>
+<section class="exercise"><p><strong>3.</strong> El 125 % de <i>x</i> és 85. Calcula <i>x</i>.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">68.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> El 0,8 % de <i>x</i> és 14,4. Calcula <i>x</i>.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">1.800.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>5.</strong> 18 participants són el 30 % de les persones inscrites. Quantes persones s’hi han inscrit?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">60 persones.</p></details></section>
+<section class="exercise"><p><strong>6.</strong> D’un dipòsit se n’han extret 42 L, que són el 12 % del contingut inicial. Quants litres hi havia?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 6</span></summary><p class="answer">350 L.</p></details></section>
+<section class="exercise"><p><strong>7.</strong> Un producte rebaixat un 25 % ara costa 96 €. Quin era el preu inicial?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 7</span></summary><p class="answer">128 €.</p></details></section>
+</div><footer><b>1b</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#1a"><small>Anterior ‹</small>Tant per cent d’una quantitat</a><a href="#1c"><small>Següent ›</small>Tant per cent d’una proporció</a></nav><article class="page" id="1c" tabindex="-1"><header>1. Càlculs amb percentatges</header><div class="content"><h1>Tant per cent d’una proporció</h1><p>Dividim la part pel total per saber quina fracció del total representa. Multipliquem el quocient per 100 per expressar aquesta proporció com a percentatge.</p><div class="box formula"><div class="formula-line"><span class="formula-html">% <span class="formula-op">=</span> <span class="frac"><span>PART</span><span>TOTAL</span></span> <span class="formula-op">·</span> 100</span></div></div><div class="box example"><h2>Exemple 1 <span>Menors d’edat d’una població</span></h2><p>En una població de 5.000 habitants, 800 són menors d’edat. La proporció és <span class="frac"><span>800</span><span>5.000</span></span> = 0,16. En multiplicar per 100 obtenim el <strong>16 %</strong>.</p></div>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Quin percentatge representa 45 respecte de 225?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">20 %.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Quin percentatge representa 6.160 respecte de 56.000?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">11 %.</p></details></section>
+<section class="exercise"><p><strong>3.</strong> Quin percentatge representa 6.000 respecte de 4.000?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">150 %.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Quin percentatge representa 3,5 respecte de 280?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">1,25 %.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>5.</strong> En una jornada de donació de sang s’hi han inscrit 160 persones. Si 124 han pogut donar sang, quin percentatge de les inscrites ha fet una donació?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">77,5 %.</p></details></section>
+<section class="exercise"><p><strong>6.</strong> Una planta solar ha generat 270 kWh en un dia. L’objectiu era generar-ne 240. Quin percentatge de l’objectiu ha assolit?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 6</span></summary><p class="answer">112,5 %.</p></details></section>
+<section class="exercise"><p><strong>7.</strong> En un control de qualitat, 9 de 600 peces no passen la revisió. Quin percentatge de peces no la passen?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 7</span></summary><p class="answer">1,5 %.</p></details></section>
+<section class="exercise"><p><strong>8.</strong> Un equip ha encistellat 21 dels 35 tirs que ha intentat. Quin percentatge ha encertat?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 8</span></summary><p class="answer">60 %.</p></details></section>
+</div><footer><b>1c</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#1b"><small>Anterior ‹</small>Quina quantitat correspon al 100 %?</a><a href="#1d"><small>Següent ›</small>Problemes amb enunciats barrejats</a></nav><article class="page" id="1d" tabindex="-1">
+<header>1. Càlculs amb percentatges</header>
+<div class="content">
+<h1>Problemes amb enunciats barrejats</h1>
+<p>Abans de calcular, fixa’t en què representa el percentatge de l’enunciat i quina quantitat et demanen. Si el total es reparteix en dues parts, els seus percentatges sumen 100 %.</p>
+<section class="exercise">
+<p><strong>1.</strong> En una classe, 12 alumnes han aprovat l’examen. Els aprovats representen el 40 % de la classe.</p>
+<ol type="a"><li>Quants alumnes hi ha en total?</li><li>Quants n’han suspès?</li></ol>
+<details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><ol class="answer" type="a"><li>12 ÷ 0,40 = <strong>30 alumnes en total</strong>.</li><li>30 − 12 = <strong>18 suspesos</strong>.</li></ol></details>
+</section>
+<section class="exercise">
+<p><strong>2.</strong> Un cinema té 240 butaques. A l’última sessió se n’han ocupat el 65 %. Quantes butaques han quedat buides?</p>
+
+<details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">El 100 % − 65 % = 35 % de les butaques han quedat buides.<br>
+240 × 0,35 = <strong>84 butaques buides</strong>.</p></details>
+</section>
+<section class="exercise">
+<p><strong>3.</strong> En un partit, un equip ha encertat 18 dels 24 tirs lliures. Quin percentatge de tirs lliures ha encertat?</p>
+
+<details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">18 ÷ 24 × 100 = <strong>75 % de tirs encertats</strong>.</p></details>
+</section>
+<section class="exercise">
+<p><strong>4.</strong> En una altra classe, 14 alumnes han aprovat l’examen i el 60 % de la classe l’ha suspès.</p>
+<ol type="a"><li>Quants alumnes hi ha en total?</li><li>Quants n’han suspès?</li></ol>
+<details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><ol class="answer" type="a"><li>Ha aprovat el 100 % − 60 % = 40 % de la classe.<br>
+14 ÷ 0,40 = <strong>35 alumnes en total</strong>.</li><li>35 − 14 = <strong>21 suspesos</strong>.</li></ol></details>
+</section>
+<section class="exercise">
+<p><strong>5.</strong> Una granja ha recollit 320 ous. El 15 % s’han reservat per al mercat. Quants ous s’han reservat?</p>
+
+<details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">320 × 0,15 = <strong>48 ous reservats</strong>.</p></details>
+</section>
+<section class="exercise">
+<p><strong>6.</strong> En una cursa han sortit 150 participants i 132 han arribat a la meta. Quin percentatge de participants no ha acabat la cursa?</p>
+
+<details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 6</span></summary><p class="answer">150 − 132 = 18 participants no l’han acabada.<br>
+18 ÷ 150 × 100 = <strong>12 %</strong>.</p></details>
+</section>
+<section class="exercise">
+<p><strong>7.</strong> Una biblioteca ha prestat 63 llibres de la seva selecció mensual. Són el 35 % dels llibres de la selecció.</p>
+<ol type="a"><li>Quants llibres formen la selecció?</li><li>Quants encara no s’han prestat?</li></ol>
+<details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 7</span></summary><ol class="answer" type="a"><li>63 ÷ 0,35 = <strong>180 llibres en total</strong>.</li><li>180 − 63 = <strong>117 llibres sense prestar</strong>.</li></ol></details>
+</section>
+<section class="exercise">
+<p><strong>8.</strong> En un refugi hi ha 72 animals. El 37,5 % són gats i la resta són gossos. Quants gossos hi ha?</p>
+
+<details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 8</span></summary><p class="answer">Els gossos són el 100 % − 37,5 % = 62,5 % dels animals.<br>
+72 × 0,625 = <strong>45 gossos</strong>.</p></details>
+</section>
+<section class="exercise">
+<p><strong>9.</strong> En un hort, 45 plançons han sobreviscut al trasplantament i el 25 % no han sobreviscut. Quants plançons no han sobreviscut?</p>
+
+<details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 9</span></summary><p class="answer">Els 45 plançons són el 75 % del total.<br>
+Se’n van trasplantar 45 ÷ 0,75 = 60.<br>
+No n’han sobreviscut 60 − 45 = <strong>15 plançons</strong>.</p></details>
+</section>
+<section class="exercise">
+<p><strong>10.</strong> L’indicador del mòbil marca que queda un 37 % de bateria. Quin percentatge de la càrrega completa s’ha consumit?</p>
+
+<details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 10</span></summary><p class="answer">100 % − 37 % = <strong>63 % de la càrrega consumida</strong>.</p></details>
+</section>
+<section class="exercise">
+<p><strong>11.</strong> En una votació només es podia triar entre dues propostes. De 160 vots, 92 han estat per a la proposta A. Quin percentatge ha obtingut la proposta B?</p>
+
+<details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 11</span></summary><p class="answer">160 − 92 = 68 vots per a la proposta B.<br>
+68 ÷ 160 × 100 = <strong>42,5 %</strong>.</p></details>
+</section>
+<section class="exercise">
+<p><strong>12.</strong> Una cooperativa ha venut 210 kg de pomes al mercat. Això representa el 70 % de la collita. Quants quilos de pomes ha collit en total?</p>
+
+<details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 12</span></summary><p class="answer">210 ÷ 0,70 = <strong>300 kg de pomes</strong>.</p></details>
+</section>
+</div><footer><b>1d</b> Problemes aritmètics</footer>
+</article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#1c"><small>Anterior ‹</small>Tant per cent d’una proporció</a><a href="#1e"><small>Següent ›</small>Augments percentuals</a></nav><article class="page" id="1e" tabindex="-1"><header>1. Càlculs amb percentatges</header><div class="content"><h1>Augments percentuals</h1><p>En un augment d’un cert percentatge, al 100 % de la quantitat inicial hi afegim el percentatge d’augment. El factor pel qual multipliquem la quantitat inicial s’anomena <strong>índex de variació</strong>.</p><p>Fem servir <strong>I</strong> per a l’índex de variació, <strong>VF</strong> per al valor final i <strong>VI</strong> per al valor inicial.</p><figure class="variation"><div class="variation-row"><span>Abans (100 %)</span><div class="variation-track" aria-hidden="true"><span class="bar-base" style="--units:100">100 %</span></div></div><div class="variation-row"><span>Després</span><div class="variation-track" aria-hidden="true"><span class="bar-base" style="--units:100">100 %</span><span class="bar-extra" style="--units:16">+16 %</span></div></div><figcaption>100 % + 16 % = <strong>116 %</strong></figcaption></figure><div class="box formula"><div class="formula-line"><span class="formula-html">I <span class="formula-op">=</span> 1 <span class="formula-op">+</span> <span class="frac-slash"><sup>%</sup><span>/</span><sub>100</sub></span></span></div><div class="formula-line"><span class="formula-html">VF <span class="formula-op">=</span> VI <span class="formula-op">·</span> I</span></div><div class="formula-line"><span class="formula-html">VI <span class="formula-op">=</span> <span class="frac"><span>VF</span><span>I</span></span></span></div><div class="formula-line"><span class="formula-html">% <span class="formula-op">=</span> (I <span class="formula-op">−</span> 1) <span class="formula-op">·</span> 100</span></div></div><p>Si coneixem el valor inicial i el final, l’índex és el valor final dividit pel valor inicial. Per recuperar el valor inicial a partir del final i de l’índex, dividim pel mateix índex.</p><div class="box example"><h2>Exemple 1 <span>El preu d’un rellotge</span></h2><p>Un rellotge de 50 € s’apuja un 16 %. L’índex és 1 + 0,16 = 1,16. El preu final és 50 · 1,16 = <strong>58 €</strong>. L’augment ha estat de 8 €.</p></div>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Augmenta 240 un 15 %.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">276.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Augmenta 64 un 12,5 %.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">72.</p></details></section>
+<section class="exercise"><p><strong>3.</strong> Una quantitat augmenta un 25 % i passa a valer 450. Calcula’n el valor inicial.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">360.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Una quantitat passa de 320 a 376. Calcula el percentatge d’augment.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">17,5 %.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>5.</strong> Una quota de 48 € puja un 12,5 %. Quina és la quota nova?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">54 €.</p></details></section>
+<section class="exercise"><p><strong>6.</strong> Un ordinador s’ha encarit un 35 % i ara costa 783 €. Quin preu tenia abans de l’augment?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 6</span></summary><p class="answer">580 €.</p></details></section>
+<section class="exercise"><p><strong>7.</strong> Un abonament passa de 320 € a 356 €. Quin percentatge ha pujat?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 7</span></summary><p class="answer">11,25 %.</p></details></section>
+<section class="exercise"><p><strong>8.</strong> Una població de 12.500 habitants creix un 3,2 %. Quants habitants té després de l’augment?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 8</span></summary><p class="answer">12.900 habitants.</p></details></section>
+<section class="exercise"><p><strong>9.</strong> La capacitat d’un dipòsit s’ha ampliat un 12 % i ara és de 1.680 L. Quina capacitat tenia abans?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 9</span></summary><p class="answer">1.500 L.</p></details></section>
+<section class="exercise"><p><strong>10.</strong> Una acció que valia 13,70 € puja un 35 %. Quin preu té ara? Arrodoneix als cèntims.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 10</span></summary><p class="answer">18,50 €.</p></details></section>
+<section class="exercise"><p><strong>11.</strong> Un club passa de 240 a 282 socis. Quin ha estat el percentatge d’augment?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 11</span></summary><p class="answer">17,5 %.</p></details></section>
+</div><footer><b>1e</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#1d"><small>Anterior ‹</small>Problemes amb enunciats barrejats</a><a href="#1f"><small>Següent ›</small>Disminucions percentuals</a></nav><article class="page" id="1f" tabindex="-1"><header>1. Càlculs amb percentatges</header><div class="content"><h1>Disminucions percentuals</h1><p>En una disminució d’un cert percentatge, del 100 % inicial en traiem el percentatge de disminució. L’índex de variació indica quina part de la quantitat inicial queda.</p><p>Fem servir <strong>I</strong> per a l’índex de variació, <strong>VF</strong> per al valor final i <strong>VI</strong> per al valor inicial.</p><figure class="variation"><div class="variation-row"><span>Abans (100 %)</span><div class="variation-track" aria-hidden="true"><span class="bar-base" style="--units:84">84 %</span><span class="bar-removed" style="--units:16">16 %</span></div></div><div class="variation-row"><span>Després</span><div class="variation-track" aria-hidden="true"><span class="bar-base" style="--units:84">84 %</span></div></div><figcaption>100 % − 16 % = <strong>84 %</strong></figcaption></figure><div class="box formula"><div class="formula-line"><span class="formula-html">I <span class="formula-op">=</span> 1 <span class="formula-op">−</span> <span class="frac-slash"><sup>%</sup><span>/</span><sub>100</sub></span></span></div><div class="formula-line"><span class="formula-html">VF <span class="formula-op">=</span> VI <span class="formula-op">·</span> I</span></div><div class="formula-line"><span class="formula-html">VI <span class="formula-op">=</span> <span class="frac"><span>VF</span><span>I</span></span></span></div><div class="formula-line"><span class="formula-html">% <span class="formula-op">=</span> (1 <span class="formula-op">−</span> I) <span class="formula-op">·</span> 100</span></div></div><p>Si coneixem els dos valors, dividim el final per l’inicial per obtenir l’índex. Si busquem l’inicial i coneixem el final i l’índex, dividim el valor final per l’índex, sempre que sigui diferent de zero.</p><div class="box example"><h2>Exemple 1 <span>Una nevera rebaixada</span></h2><p>Una nevera de 620 € es rebaixa un 40 %. Queda el 60 % del preu, així que l’índex és 0,60. El preu final és 620 · 0,60 = <strong>372 €</strong>.</p></div>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Disminueix 360 un 15 %.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">306.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Disminueix 640 un 12,5 %.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">560.</p></details></section>
+<section class="exercise"><p><strong>3.</strong> Després de disminuir un 18 %, una quantitat val 492. Calcula’n el valor inicial.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">600.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Una quantitat passa de 240 a 198. Calcula el percentatge de disminució.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">17,5 %.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>5.</strong> Un taller aplicava un 25 % de descompte a una reparació que finalment va costar 96 €. Quin era el preu sense descompte?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">128 €.</p></details></section>
+<section class="exercise"><p><strong>6.</strong> Una bicicleta de 480 € té un descompte del 17,5 %. Quin preu té ara?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 6</span></summary><p class="answer">396 €.</p></details></section>
+<section class="exercise"><p><strong>7.</strong> Una tauleta passa de 320 € a 272 €. Quin percentatge de descompte s’hi ha aplicat?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 7</span></summary><p class="answer">15 %.</p></details></section>
+<section class="exercise"><p><strong>8.</strong> En una comarca hi havia 69.580 persones a l’atur. La xifra ha baixat un 15 %. Quantes n’hi ha ara?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 8</span></summary><p class="answer">59.143 persones.</p></details></section>
+<section class="exercise"><p><strong>9.</strong> Un embassament ha perdut el 18 % de l’aigua que contenia i ara en té 615 hm³. Quanta aigua contenia abans?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 9</span></summary><p class="answer">750 hm³.</p></details></section>
+<section class="exercise"><p><strong>10.</strong> Un club que tenia 640 socis n’ha passat a tenir 560. Quin percentatge ha disminuït el nombre de socis?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 10</span></summary><p class="answer">12,5 %.</p></details></section>
+<section class="exercise"><p><strong>11.</strong> Una bateria amb una capacitat de 6.000 mAh en perd el 8 %. Quina capacitat conserva?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 11</span></summary><p class="answer">5.520 mAh.</p></details></section>
+</div><footer><b>1f</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#1e"><small>Anterior ‹</small>Augments percentuals</a><a href="#1g"><small>Següent ›</small>Encadenaments percentuals</a></nav><article class="page" id="1g" tabindex="-1"><header>1. Càlculs amb percentatges</header><div class="content"><h1>Encadenaments percentuals</h1><p>Cada variació percentual s’aplica a la quantitat que ha quedat després del pas anterior. Multipliquem els índexs de variació. Per recuperar el percentatge global amb signe, restem 1 de l’índex total i multipliquem per 100.</p><p>Fem servir <strong>I₁</strong>, <strong>I₂</strong>, etc., per als índexs de cada pas. <strong>I</strong> és l’índex total, <strong>VF</strong> el valor final i <strong>VI</strong> el valor inicial.</p><div class="box formula"><div class="formula-line"><span class="formula-html">I <span class="formula-op">=</span> I₁ <span class="formula-op">·</span> I₂ <span class="formula-op">·</span> …</span></div><div class="formula-line"><span class="formula-html">VF <span class="formula-op">=</span> VI <span class="formula-op">·</span> I</span></div><div class="formula-line"><span class="formula-html">VI <span class="formula-op">=</span> <span class="frac"><span>VF</span><span>I</span></span></span></div><div class="formula-line"><span class="formula-html">% global <span class="formula-op">=</span> (I <span class="formula-op">−</span> 1) <span class="formula-op">·</span> 100</span></div></div><p>A les fórmules, % global és positiu si hi ha un augment i negatiu si hi ha una disminució. Si coneixem els valors inicial i final, l’índex total és el quocient entre el final i l’inicial. Si busquem l’inicial, dividim el final per l’índex total, sempre que sigui diferent de zero.</p><div class="box example"><h2>Exemple 1 <span>Dues pujades consecutives</span></h2><p>Una quantitat puja un 25 % i després un 33 %. L’índex total és 1,25 · 1,33 = 1,6625. El valor final és el 166,25 % de l’inicial. L’augment global és del <strong>66,25 %</strong>.</p></div><div class="box example"><h2>Exemple 2 <span>Una pujada i una baixada iguals</span></h2><p>Una guitarra de 800 € puja un 50 % i després baixa un 50 %. L’índex és 1,50 · 0,50 = 0,75. Costa <strong>600 €</strong>, un 25 % menys que al començament.</p></div>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Augmenta 500 un 20 % i disminueix el resultat un 20 %. Calcula el valor final i la variació global.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">480.<br>
+Ha disminuït un 4 %.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Disminueix 960 un 25 % i després augmenta el resultat un 10 %.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">792.</p></details></section>
+<section class="exercise"><p><strong>3.</strong> Una quantitat augmenta un 25 % i després disminueix un 10 %. El resultat final és 540. Calcula el valor inicial.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">480.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Calcula la variació percentual global d’una disminució del 10 %, una altra del 5 % i un augment del 20 %.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">Ha augmentat un 2,6 %.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>5.</strong> Un article de 250 € baixa un 20 % i després puja un 10 %. Quin preu té al final?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">220 €.</p></details></section>
+<section class="exercise"><p><strong>6.</strong> Una jaqueta costa 102,60 € després de dues rebaixes consecutives, una del 10 % i una del 5 %. Quin era el preu abans de les dues rebaixes?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 6</span></summary><p class="answer">120 €.</p></details></section>
+<section class="exercise"><p><strong>7.</strong> Una tarifa puja un 25 % i després baixa un 12 %. Quin percentatge ha variat en total respecte de la tarifa inicial?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 7</span></summary><p class="answer">Ha augmentat un 10 %.</p></details></section>
+<section class="exercise"><p><strong>8.</strong> Una inversió de 1.000 € puja un 60 % i després un 25 %. Quants diners val al final?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 8</span></summary><p class="answer">2.000 €.</p></details></section>
+<section class="exercise"><p><strong>9.</strong> Una població ha crescut un 20 % un any i ha perdut un 5 % d’habitants l’any següent. Ara té 13.680 habitants. Quants en tenia abans dels dos canvis?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 9</span></summary><p class="answer">12.000 habitants.</p></details></section>
+<section class="exercise"><p><strong>10.</strong> Un ordinador de 800 € rep tres descomptes successius del 10 %, el 5 % i el 20 %. Quin n’és el preu final?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 10</span></summary><p class="answer">547,20 €.</p></details></section>
+<section class="exercise"><p><strong>11.</strong> El preu d’un abonament ha passat de 240 € a 198 € després de dues rebaixes. Quin percentatge de rebaixa total representen totes dues?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 11</span></summary><p class="answer">17,5 %.</p></details></section>
+<section class="exercise"><p><strong>12.</strong> Una escola consumia 4.000 L d’aigua al dia. Després d’una reforma, el consum va baixar un 15 %. Durant una setmana de calor va pujar un 20 % respecte del consum posterior a la reforma. Quin és el consum diari durant aquella setmana i com ha variat respecte del consum inicial?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 12</span></summary><p class="answer">4.080 L al dia.<br>
+Ha augmentat un 2 %.</p></details></section>
+</div><footer><b>1g</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#1f"><small>Anterior ‹</small>Disminucions percentuals</a><a href="#1h"><small>Següent ›</small>Resum de percentatges</a></nav><article class="page" id="1h" tabindex="-1"><header>1. Càlculs amb percentatges</header><div class="content"><h1>Resum de percentatges</h1><p>Identifica què busques abans de triar la fórmula. <strong>PART</strong> és la quantitat que correspon al percentatge i <strong>TOTAL</strong> és la quantitat de referència, el 100 %. A les fórmules, <strong>%</strong> representa el nombre del percentatge, per exemple, 16 si parlem del 16 %.</p><div class="table-wrap"><table><thead><tr><th scope="col">Què busquem?</th><th scope="col">Fórmula</th></tr></thead><tbody><tr><td>La part</td><td><strong>PART = TOTAL · <span class="frac-slash"><sup>%</sup><span>/</span><sub>100</sub></span></strong></td></tr><tr><td>El total</td><td><strong>TOTAL = PART : (<span class="frac-slash"><sup>%</sup><span>/</span><sub>100</sub></span>)</strong></td></tr><tr><td>El percentatge que representa una part</td><td><strong>% = <span class="frac"><span>PART</span><span>TOTAL</span></span> · 100</strong></td></tr></tbody></table></div><p>En les variacions percentuals, <strong>I</strong> és l’índex de variació, <strong>VI</strong> és el valor inicial i <strong>VF</strong> és el valor final. En un encadenament, <strong>I</strong> és l’índex total i <strong>I₁, I₂…</strong> són els índexs de cada pas.</p><div class="table-wrap"><table><thead><tr><th scope="col">Situació</th><th scope="col">Fórmula</th></tr></thead><tbody><tr><td>Augment d’un %</td><td><strong>I = 1 + <span class="frac-slash"><sup>%</sup><span>/</span><sub>100</sub></span></strong></td></tr><tr><td>Disminució d’un %</td><td><strong>I = 1 − <span class="frac-slash"><sup>%</sup><span>/</span><sub>100</sub></span></strong></td></tr><tr><td>Encadenament</td><td><strong>I = I₁ · I₂ · …</strong></td></tr><tr><td>Trobar el valor final</td><td><strong>VF = VI · I</strong></td></tr><tr><td>Recuperar el valor inicial</td><td><strong>VI = <span class="frac"><span>VF</span><span>I</span></span></strong></td></tr><tr><td>Trobar l’índex a partir dels dos valors</td><td><strong>I = <span class="frac"><span>VF</span><span>VI</span></span></strong></td></tr><tr><td>Trobar el percentatge d’augment</td><td><strong>% = (I − 1) · 100</strong></td></tr><tr><td>Trobar el percentatge de rebaixa</td><td><strong>% = (1 − I) · 100</strong></td></tr><tr><td>Trobar la variació global amb signe</td><td><strong>% global = (I − 1) · 100</strong></td></tr></tbody></table></div><aside class="box note">La variació global és positiva si el valor puja i negativa si baixa. Per dividir per un percentatge, un índex o un valor de referència, el divisor ha de ser diferent de zero.</aside>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Calcula el 7,5 % de 480.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">36.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Quin percentatge representa 54 respecte de 240?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">22,5 %.</p></details></section>
+<section class="exercise"><p><strong>3.</strong> Si el 16 % d’una quantitat és 48, quant val la quantitat?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">300.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Aplica a 960 un augment del 25 % seguit d’una disminució del 12 %. Calcula el valor final i el percentatge global de variació.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">1.056.<br>
+Ha augmentat un 10 %.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>5.</strong> En una campanya s’han recollit 315 kg d’aliments, que equivalen al 70 % de l’objectiu. Quin era l’objectiu?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">450 kg.</p></details></section>
+<section class="exercise"><p><strong>6.</strong> Un institut consumia 2.500 kWh al mes. Després d’una reforma, la xifra ha baixat a 2.150 kWh. Quin percentatge d’estalvi representa?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 6</span></summary><p class="answer">14 %.</p></details></section>
+<section class="exercise"><p><strong>7.</strong> Una reserva natural tenia 800 exemplars d’una espècie. La població va créixer un 25 % el primer any i va baixar un 10 % el segon. Quants exemplars hi havia al final?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 7</span></summary><p class="answer">900 exemplars.</p></details></section>
+</div><footer><b>1h</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#1g"><small>Anterior ‹</small>Encadenaments percentuals</a><a href="#bloc-2"><small>Següent ›</small>Proporcionalitat</a></nav><article class="page" id="bloc-2" tabindex="-1"><header>Introducció al bloc 2</header><div class="content"><h1>Proporcionalitat</h1><p>Una relació és <strong>directa</strong> quan, en augmentar una magnitud, també augmenta l’altra. És <strong>inversa</strong> quan, en augmentar-ne una, l’altra disminueix. El sentit del canvi ens diu com es mouen les dues magnituds. Per saber si també són proporcionals, hem de comprovar com canvien quan multipliquem una magnitud per un factor.</p><div class="table-wrap"><table><thead><tr><th scope="col">Tipus de relació</th><th scope="col">Exemple</th></tr></thead><tbody><tr><th scope="row">Directa i proporcional</th><td>A 3 € el quilo, 2 kg costen 6 € i 4 kg en costen 12. En duplicar els quilos, es duplica el preu. El quocient preu : quilos es manté constant.</td></tr><tr><th scope="row">Directa sense proporcionalitat</th><td>Un taxi cobra 4 € fixos i 2 € per quilòmetre. Un trajecte de 2 km costa 8 € i un de 4 km costa 12 €. El preu augmenta, però no es duplica.</td></tr><tr><th scope="row">Inversa i proporcional</th><td>Quatre operaris fan una feina en 12 dies. Vuit operaris igual d’eficients la fan en 6 dies. En duplicar els operaris, el temps es redueix a la meitat. El producte d’operaris per dies es manté constant.</td></tr><tr><th scope="row">Inversa sense proporcionalitat</th><td>Després de 30 minuts, queden 90 minuts per acabar un partit de 120 minuts. Després de 60 minuts, en queden 60. En duplicar el temps transcorregut, el temps restant disminueix de 90 a 60 minuts.</td></tr></tbody></table></div><p>La regla de tres s’aplica si hi ha proporcionalitat. A la composta, comprova cada magnitud amb la incògnita mentre mantens constants les altres.</p><h2>L’invers d’un nombre</h2><p>L’<strong>invers multiplicatiu</strong> d’un nombre és el nombre pel qual l’hem de multiplicar per obtenir 1.</p><div class="box formula"><div class="formula-line"><span class="formula-html">a <span class="formula-op">·</span> <span class="frac"><span>1</span><span>a</span></span> <span class="formula-op">=</span> 1   (a <span class="formula-op">≠</span> 0)</span></div></div><p>L’invers de 5 és <span class="frac"><span>1</span><span>5</span></span>, perquè 5 · <span class="frac"><span>1</span><span>5</span></span> = 1. L’invers de <span class="frac"><span>2</span><span>3</span></span> és <span class="frac"><span>3</span><span>2</span></span>. En general, per invertir una fracció diferent de zero, intercanviem el numerador i el denominador.</p><p>El 0 no té invers: qualsevol nombre multiplicat per 0 dona 0. L’<strong>oposat</strong> de 5 és −5, perquè 5 + (−5) = 0. En un repartiment inversament proporcional, fem servir els inversos multiplicatius com a pesos.</p><h2>Apartats del bloc</h2><ul><li><a href="#2a">Regla de tres directa</a></li><li><a href="#2b">Regla de tres inversa</a></li><li><a href="#2c">Regla de tres composta</a></li><li><a href="#2d">Repartiment directament proporcional</a></li><li><a href="#2e">Repartiment inversament proporcional</a></li><li><a href="#2f">Resum de repartiments proporcionals</a></li></ul>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Els parells (2, 12), (4, 6) i (8, 3) representen una proporcionalitat directa o inversa?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">Inversa.<br>
+El producte és 24 en tots tres casos.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Els parells (2, 5), (4, 10) i (8, 20) representen una proporcionalitat directa o inversa?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">Directa.<br>
+El quocient del segon valor pel primer és 2,5.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>3.</strong> Un servei de repartiment cobra 3 € fixos més 2 € per quilòmetre. El preu és directament proporcional a la distància? Comprova-ho amb 2 i 4 km.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">No.<br>
+Costa 7 € per 2 km i 11 € per 4 km.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Tres bombes iguals buiden un dipòsit en 24 minuts. Quant triguen sis bombes iguals?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">12 minuts.</p></details></section>
+</div><footer><b>2</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#1h"><small>Anterior ‹</small>Resum de percentatges</a><a href="#2a"><small>Següent ›</small>Regla de tres directa</a></nav><article class="page" id="2a" tabindex="-1"><header>2. Proporcionalitat</header><div class="content"><h1>Regla de tres directa</h1><p>Dues magnituds són directament proporcionals si, en multiplicar-ne una per un factor, l’altra es multiplica pel mateix factor. Posem cada magnitud en una columna i marquem la quantitat que busquem amb una <i>x</i>. Per a cada columna, escrivim la fracció amb el valor nou a dalt i l’inicial a baix. Com que la relació és directa, els dos quocients són iguals. Escriu a l’esquerra la fracció que conté la <i>x</i>.</p><div class="box example"><h2>Exemple 1 <span>Llibretes al mateix preu per unitat</span></h2><p>Quatre llibretes costen 10 €. Quant costen set llibretes? Prenem <i>x</i> com el preu de les set llibretes.</p><div class="table-wrap"><table><thead><tr><th scope="col">Situació</th><th scope="col">Llibretes</th><th scope="col">Preu (€)</th></tr></thead><tbody><tr><td>Inicial</td><td>4</td><td>10</td></tr><tr><td>Nova</td><td>7</td><td><i>x</i></td></tr></tbody></table></div><p><strong>De la taula a les fraccions.</strong> A la columna de preus, nou/inicial és <span class="frac"><span>x</span><span>10</span></span>. Posem aquesta fracció a l’esquerra. A la de llibretes, nou/inicial és <span class="frac"><span>7</span><span>4</span></span>. Igualem les fraccions i resolem l’equació.</p><div class="box formula"><div class="formula-line"><span class="formula-html"><span class="frac"><span>x</span><span>10</span></span> <span class="formula-op">=</span> <span class="frac"><span>7</span><span>4</span></span></span></div><div class="formula-line"><span class="formula-html">4 <span class="formula-op">·</span> <i>x</i> <span class="formula-op">=</span> 7 <span class="formula-op">·</span> 10 <span class="formula-op">=</span> 70</span></div><div class="formula-line"><span class="formula-html"><i>x</i> <span class="formula-op">=</span> 70 <span class="formula-op">:</span> 4 <span class="formula-op">=</span> <strong>17,50 €</strong></span></div></div></div>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Si <i>x</i> i <i>y</i> són directament proporcionals i quan <i>x</i> = 4, <i>y</i> = 18, calcula <i>y</i> quan <i>x</i> = 10.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">45.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Completa una taula de proporcionalitat directa amb els parells (3, 8), (9, <i>a</i>) i (<i>b</i>, 40).</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer"><i>a</i> = 24<br>
+<i>b</i> = 15.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>3.</strong> Cinc metres de tela costen 37,50 €. Quant costen vuit metres al mateix preu per metre?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">60 €.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Una recepta per a 6 persones porta 450 g d’arròs. Quant arròs cal per a 10 persones amb la mateixa ració?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">750 g.</p></details></section>
+<section class="exercise"><p><strong>5.</strong> Una impressora imprimeix 84 pàgines en 6 minuts. Quantes n’imprimeix en 15 minuts al mateix ritme?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">210 pàgines.</p></details></section>
+</div><footer><b>2a</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#bloc-2"><small>Anterior ‹</small>Proporcionalitat</a><a href="#2b"><small>Següent ›</small>Regla de tres inversa</a></nav><article class="page" id="2b" tabindex="-1"><header>2. Proporcionalitat</header><div class="content"><h1>Regla de tres inversa</h1><p>Dues magnituds són inversament proporcionals si, en multiplicar-ne una per un factor, l’altra queda dividida pel mateix factor. El producte dels valors de cada parella és constant. Escrivim els quocients en ordre nou/inicial i després <strong>invertim el de la magnitud que té una relació inversa amb la incògnita</strong>. El quocient de la <i>x</i> queda a l’esquerra, en ordre nou/inicial. La fracció que hem invertit apareix en vermell.</p><div class="box example"><h2>Exemple 1 <span>Temps per acabar una feina</span></h2><p>Sis operaris triguen 15 dies a fer una feina. Quants dies trigaran deu operaris si tots treballen al mateix ritme i fan les mateixes hores cada dia?</p><div class="table-wrap"><table><thead><tr><th scope="col">Situació</th><th scope="col">Operaris</th><th scope="col">Temps (dies)</th></tr></thead><tbody><tr><td>Inicial</td><td>6</td><td>15</td></tr><tr><td>Nova</td><td>10</td><td><i>x</i></td></tr></tbody></table></div><p>Escrivim el quocient d’operaris en ordre nou/inicial, <span class="frac"><span>10</span><span>6</span></span>. Com que amb més operaris calen menys dies, l’invertim i obtenim <span class="sr">Fracció invertida </span><span class="frac frac-inverted"><span>6</span><span>10</span></span>. La fracció del temps, <span class="frac"><span>x</span><span>15</span></span>, manté l’ordre nou/inicial.</p><div class="box formula"><div class="formula-line"><span class="formula-html"><span class="frac"><span>x</span><span>15</span></span> <span class="formula-op">=</span> <span class="sr">Fracció invertida </span><span class="frac frac-inverted"><span>6</span><span>10</span></span></span></div><div class="formula-line"><span class="formula-html">10 <span class="formula-op">·</span> <i>x</i> <span class="formula-op">=</span> 6 <span class="formula-op">·</span> 15 <span class="formula-op">=</span> 90</span></div><div class="formula-line"><span class="formula-html"><i>x</i> <span class="formula-op">=</span> 90 <span class="formula-op">:</span> 10 <span class="formula-op">=</span> <strong>9 dies</strong></span></div></div></div><div class="box example"><h2>Exemple 2 <span>Velocitat i temps d’un trajecte</span></h2><p>Un autocar triga 4 hores a 60 km/h. Quant trigaria a 80 km/h si fes el mateix trajecte a velocitat constant?</p><div class="table-wrap"><table><thead><tr><th scope="col">Situació</th><th scope="col">Velocitat (km/h)</th><th scope="col">Temps (h)</th></tr></thead><tbody><tr><td>Inicial</td><td>60</td><td>4</td></tr><tr><td>Nova</td><td>80</td><td><i>x</i></td></tr></tbody></table></div><p>Comencem amb <span class="frac"><span>80</span><span>60</span></span>. Com que a més velocitat cal menys temps per recórrer la mateixa distància, invertim la fracció de les velocitats i obtenim <span class="sr">Fracció invertida </span><span class="frac frac-inverted"><span>60</span><span>80</span></span>.</p><div class="box formula"><div class="formula-line"><span class="formula-html"><span class="frac"><span>x</span><span>4</span></span> <span class="formula-op">=</span> <span class="sr">Fracció invertida </span><span class="frac frac-inverted"><span>60</span><span>80</span></span></span></div><div class="formula-line"><span class="formula-html">80 <span class="formula-op">·</span> <i>x</i> <span class="formula-op">=</span> 60 <span class="formula-op">·</span> 4 <span class="formula-op">=</span> 240</span></div><div class="formula-line"><span class="formula-html"><i>x</i> <span class="formula-op">=</span> 240 <span class="formula-op">:</span> 80 <span class="formula-op">=</span> <strong>3 h</strong></span></div></div></div>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Si <i>x</i> i <i>y</i> són inversament proporcionals i quan <i>x</i> = 6, <i>y</i> = 20, calcula <i>y</i> quan <i>x</i> = 15.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">8.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Completa una taula de proporcionalitat inversa amb els parells (4, 18), (6, <i>a</i>) i (<i>b</i>, 9).</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer"><i>a</i> = 12<br>
+<i>b</i> = 8.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>3.</strong> Quatre aixetes iguals omplen una piscina en 18 minuts. Quant trigaran sis aixetes iguals?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">12 minuts.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Un trajecte fet a 80 km/h dura 3 hores. Quant durarà a 120 km/h de velocitat constant?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">2 h.</p></details></section>
+<section class="exercise"><p><strong>5.</strong> Vuit persones tenen provisions per a 15 dies. Per a quants dies en tindrien dotze, amb el mateix consum per persona i dia?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">10 dies.</p></details></section>
+</div><footer><b>2b</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#2a"><small>Anterior ‹</small>Regla de tres directa</a><a href="#2c"><small>Següent ›</small>Regla de tres composta</a></nav><article class="page" id="2c" tabindex="-1"><header>2. Proporcionalitat</header><div class="content"><h1>Regla de tres composta</h1><p>Hi intervenen tres magnituds o més. Comparem cadascuna amb la magnitud de la incògnita i mantenim la resta constants. Escrivim totes les fraccions en ordre valor nou / valor inicial. <strong>Invertim sempre la fracció de cada magnitud que sigui inversament proporcional a la magnitud de la <i>x</i></strong>. Si és directament proporcional, la deixem tal com està. A l’esquerra escrivim la fracció amb la <i>x</i> al numerador i el valor inicial de la seva columna al denominador. A la dreta, escrivim el producte de les fraccions de les altres columnes. Operem les fraccions i aïllem la <i>x</i>.</p><div class="box example"><h2>Exemple 1 <span>Camions i hores de feina</span></h2><p>Vint camions transporten 4.000 m³ en un dia de 8 hores. Quants m³ transporten 12 camions en 10 hores, al mateix ritme per camió?</p><div class="table-wrap"><table><thead><tr><th scope="col">Situació</th><th scope="col">Camions</th><th scope="col">Hores de feina al dia</th><th scope="col">Terra moguda (m³)</th></tr></thead><tbody><tr><td>Inicial</td><td>20</td><td>8</td><td>4.000</td></tr><tr><td>Nova</td><td>12</td><td>10</td><td><i>x</i></td></tr></tbody></table></div><p><strong>De la taula a les fraccions.</strong> Amb més camions es mou més terra. Amb més hores també se’n mou més. Les dues relacions són directes, per tant, conservem l’ordre nou/inicial a les dues columnes. A l’esquerra, la fracció de la terra moguda és <span class="frac"><span>x</span><span>4.000</span></span>.</p><div class="box formula"><div class="formula-line"><span class="formula-html"><span class="frac"><span>x</span><span>4.000</span></span> <span class="formula-op">=</span> <span class="frac"><span>12</span><span>20</span></span> <span class="formula-op">·</span> <span class="frac"><span>10</span><span>8</span></span></span></div><div class="formula-line"><span class="formula-html"><span class="frac"><span>x</span><span>4.000</span></span> <span class="formula-op">=</span> <span class="frac"><span>3</span><span>4</span></span></span></div><div class="formula-line"><span class="formula-html"><i>x</i> <span class="formula-op">=</span> <strong>3.000 m³</strong></span></div></div></div><div class="box example"><h2>Exemple 2 <span>Un ramat i les reserves de pinso</span></h2><p>23 porcs mengen 2.990 kg de pinso en 50 dies. Quants dies duren 6.240 kg si hi ha 75 porcs i el consum per porc és constant?</p><div class="table-wrap"><table><thead><tr><th scope="col">Situació</th><th scope="col">Porcs</th><th scope="col">Pinso (kg)</th><th scope="col">Durada (dies)</th></tr></thead><tbody><tr><td>Inicial</td><td>23</td><td>2.990</td><td>50</td></tr><tr><td>Nova</td><td>75</td><td>6.240</td><td><i>x</i></td></tr></tbody></table></div><p><strong>De la taula a les fraccions.</strong> Amb més porcs el pinso dura menys dies (inversa). Amb més pinso dura més dies (directa). Per això, invertim <span class="frac"><span>75</span><span>23</span></span> i obtenim <span class="sr">Fracció invertida </span><span class="frac frac-inverted"><span>23</span><span>75</span></span>. La fracció dels quilos de pinso, <span class="frac"><span>6.240</span><span>2.990</span></span>, conserva l’ordre nou/inicial. A l’esquerra, la fracció de la durada és <span class="frac"><span>x</span><span>50</span></span>.</p><div class="box formula"><div class="formula-line"><span class="formula-html"><span class="frac"><span>x</span><span>50</span></span> <span class="formula-op">=</span> <span class="sr">Fracció invertida </span><span class="frac frac-inverted"><span>23</span><span>75</span></span> <span class="formula-op">·</span> <span class="frac"><span>6.240</span><span>2.990</span></span></span></div><div class="formula-line"><span class="formula-html"><span class="frac"><span>x</span><span>50</span></span> <span class="formula-op">=</span> <span class="frac"><span>16</span><span>25</span></span></span></div><div class="formula-line"><span class="formula-html"><i>x</i> <span class="formula-op">=</span> <strong>32 dies</strong></span></div></div></div><div class="box example"><h2>Exemple 3 <span>Una feina de pintura amb quatre magnituds</span></h2><p>Sis pintors, treballant 5 hores al dia, pinten 360 m² en 12 dies. Quants dies necessiten 9 pintors que treballen 8 hores al dia per pintar 720 m² al mateix ritme per pintor i hora?</p><div class="table-wrap"><table><thead><tr><th scope="col">Situació</th><th scope="col">Pintors</th><th scope="col">Hores al dia</th><th scope="col">Superfície (m²)</th><th scope="col">Durada (dies)</th></tr></thead><tbody><tr><td>Inicial</td><td>6</td><td>5</td><td>360</td><td>12</td></tr><tr><td>Nova</td><td>9</td><td>8</td><td>720</td><td><i>x</i></td></tr></tbody></table></div><p><strong>De la taula a les fraccions.</strong> Amb més pintors o més hores al dia calen menys dies. Per això invertim les fraccions d’aquestes dues columnes. Amb més superfície calen més dies, de manera que mantenim <span class="frac"><span>720</span><span>360</span></span>. La fracció de la durada, <span class="frac"><span>x</span><span>12</span></span>, va a l’esquerra.</p><div class="box formula"><div class="formula-line"><span class="formula-html"><span class="frac"><span>x</span><span>12</span></span> <span class="formula-op">=</span> <span class="sr">Fracció invertida </span><span class="frac frac-inverted"><span>6</span><span>9</span></span> <span class="formula-op">·</span> <span class="sr">Fracció invertida </span><span class="frac frac-inverted"><span>5</span><span>8</span></span> <span class="formula-op">·</span> <span class="frac"><span>720</span><span>360</span></span></span></div><div class="formula-line"><span class="formula-html"><span class="frac"><span>x</span><span>12</span></span> <span class="formula-op">=</span> <span class="frac"><span>5</span><span>6</span></span></span></div><div class="formula-line"><span class="formula-html"><i>x</i> <span class="formula-op">=</span> <strong>10 dies</strong></span></div></div></div>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> <i>z</i> és directament proporcional a <i>x</i> i a <i>y</i>. Si <i>z</i> = 120 quan <i>x</i> = 4 i <i>y</i> = 5, calcula <i>z</i> quan <i>x</i> = 6 i <i>y</i> = 8.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">288.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> <i>z</i> és directament proporcional a <i>x</i> i inversament proporcional a <i>y</i>. Si <i>z</i> = 60 quan <i>x</i> = 9 i <i>y</i> = 3, calcula <i>z</i> quan <i>x</i> = 12 i <i>y</i> = 8.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">30.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>3.</strong> Quatre màquines fabriquen 960 peces en 6 hores. Quantes peces faran cinc màquines iguals en 8 hores?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">1.600 peces.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Deu operaris cullen les olives d’una finca en 40 dies treballant 8 hores al dia. Quant trigaran quatre operaris que treballen 5 hores al dia, amb la mateixa productivitat per hora?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">160 dies.</p></details></section>
+<section class="exercise"><p><strong>5.</strong> Dotze persones consumeixen 48 kg d’aliments en 8 dies. Quants dies duraran 75 kg per a 15 persones, amb el mateix consum diari per persona?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">10 dies.</p></details></section>
+</div><footer><b>2c</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#2b"><small>Anterior ‹</small>Regla de tres inversa</a><a href="#2d"><small>Següent ›</small>Repartiment directament proporcional</a></nav><article class="page" id="2d" tabindex="-1"><header>2. Proporcionalitat</header><div class="content"><h1>Repartiment directament proporcional</h1><p>En un repartiment directe, qui té el doble de pes rep el doble. Primer sumem els pesos. Després dividim cada pes per aquesta suma per trobar quina fracció del total li correspon. Finalment, multipliquem cada fracció per la quantitat que volem repartir.</p><div class="box formula"><div class="formula-line"><span class="formula-html partition-formula"><span>Part <span class="formula-op">=</span></span><span class="frac"><span>pes de la part</span><span>suma dels pesos</span></span><span><span class="formula-op">·</span> Total</span><span class="partition-label"><span aria-hidden="true">↑</span> Fracció del total</span></span></div></div><div class="box example"><h2>Exemple 1 <span>Els beneficis de tres socis</span></h2><p>Tres socis van aportar 2, 3 i 6 milions d’euros. Reparteixen 75.900 € de benefici de manera directament proporcional a les aportacions.</p><p><strong>1. Sumem els pesos.</strong> Podem fer els càlculs en milions. La suma és 2 + 3 + 6 = 11.</p><p><strong>2. Trobem la fracció del total que correspon a cadascú.</strong> Dividim cada pes per 11. Les fraccions <span class="frac"><span>2</span><span>11</span></span>, <span class="frac"><span>3</span><span>11</span></span> i <span class="frac"><span>6</span><span>11</span></span> sumen 1.</p><p><strong>3. Multipliquem cada fracció pel total.</strong></p><div class="table-wrap"><table><thead><tr><th scope="col">Soci</th><th scope="col">Pes</th><th scope="col">Fracció del total</th><th scope="col">Import</th></tr></thead><tbody><tr><td>Primer</td><td>2</td><td><span class="frac"><span>2</span><span>11</span></span></td><td><span class="frac"><span>2</span><span>11</span></span> · 75.900 € = <strong>13.800 €</strong></td></tr><tr><td>Segon</td><td>3</td><td><span class="frac"><span>3</span><span>11</span></span></td><td><span class="frac"><span>3</span><span>11</span></span> · 75.900 € = <strong>20.700 €</strong></td></tr><tr><td>Tercer</td><td>6</td><td><span class="frac"><span>6</span><span>11</span></span></td><td><span class="frac"><span>6</span><span>11</span></span> · 75.900 € = <strong>41.400 €</strong></td></tr></tbody></table></div><p><strong>Comprovació.</strong> El tercer soci va aportar el doble que el segon i rep el doble. Els tres imports sumen 75.900 €.</p></div>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Reparteix 840 en parts directament proporcionals a 2, 3 i 7.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">140, 210 i 490.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Reparteix 360 en parts directament proporcionals a 0,5, 1 i 1,5.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">60, 120 i 180.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>3.</strong> Tres socis han aportat 15.000 €, 12.000 € i 18.000 €. Reparteix-hi un benefici de 18.000 € en proporció a les aportacions.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">6.000 €, 4.800 € i 7.200 €, respectivament.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Tres mànegues aboquen 240, 360 i 480 L/min durant el mateix temps. Quants litres aporta cadascuna si entre totes omplen una piscina de 42.000 L? Arrodoneix a dues xifres decimals.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">9.333,33 L, 14.000 L i 18.666,67 L, respectivament.</p></details></section>
+<section class="exercise"><p><strong>5.</strong> Reparteix 1.440 € entre tres persones en proporció a les hores que han treballat: 6, 9 i 15.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">288 €, 432 € i 720 €, respectivament.</p></details></section>
+</div><footer><b>2d</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#2c"><small>Anterior ‹</small>Regla de tres composta</a><a href="#2e"><small>Següent ›</small>Repartiment inversament proporcional</a></nav><article class="page" id="2e" tabindex="-1"><header>2. Proporcionalitat</header><div class="content"><h1>Repartiment inversament proporcional</h1><p>En un repartiment invers, qui té el doble de valor rep la meitat. Si els valors són positius, prenem l’invers de cadascun i fem un repartiment directe amb aquests nous pesos. Per trobar quina fracció del total correspon a cadascú, dividim el seu pes per la suma dels pesos.</p><div class="box formula"><div class="formula-line"><span class="formula-html">Pes de cada part <span class="formula-op">=</span> <span class="frac"><span>1</span><span>valor inicial</span></span></span></div></div><div class="box formula"><div class="formula-line"><span class="formula-html partition-formula"><span>Part <span class="formula-op">=</span></span><span class="frac"><span>pes de la part</span><span>suma dels pesos</span></span><span><span class="formula-op">·</span> Total</span><span class="partition-label"><span aria-hidden="true">↑</span> Fracció del total</span></span></div></div><div class="box example"><h2>Exemple 1 <span>Premis segons el nombre d’errades</span></h2><p>Tres concursants han comès 2, 3 i 5 errades. Es reparteixen 5.000 € de manera inversament proporcional al nombre d’errades. Quant rep cadascú?</p><p><strong>1. Calculem els pesos amb els inversos.</strong> Els pesos són <span class="frac"><span>1</span><span>2</span></span>, <span class="frac"><span>1</span><span>3</span></span> i <span class="frac"><span>1</span><span>5</span></span>.</p><p><strong>2. Sumem els pesos.</strong> Passem les tres fraccions a denominador 30.</p><p class="equation"><span class="frac"><span>1</span><span>2</span></span> <span class="formula-op">+</span> <span class="frac"><span>1</span><span>3</span></span> <span class="formula-op">+</span> <span class="frac"><span>1</span><span>5</span></span> <span class="formula-op">=</span> <span class="frac"><span>15</span><span>30</span></span> <span class="formula-op">+</span> <span class="frac"><span>10</span><span>30</span></span> <span class="formula-op">+</span> <span class="frac"><span>6</span><span>30</span></span> <span class="formula-op">=</span> <span class="frac"><span>31</span><span>30</span></span>.</p><p><strong>3. Dividim cada pes per la suma.</strong> Així obtenim la fracció del premi de cadascú. En dividir per <span class="frac"><span>31</span><span>30</span></span>, multipliquem pel seu invers, <span class="frac"><span>30</span><span>31</span></span>.</p><div class="table-wrap"><table><thead><tr><th scope="col">Concursant</th><th scope="col">Fracció del premi</th><th scope="col">Import aproximat</th></tr></thead><tbody><tr><td>Primer</td><td><span class="frac"><span>1</span><span>2</span></span> : <span class="frac"><span>31</span><span>30</span></span> = <span class="frac"><span>1</span><span>2</span></span> · <span class="frac"><span>30</span><span>31</span></span> = <span class="frac"><span>15</span><span>31</span></span></td><td><span class="frac"><span>15</span><span>31</span></span> · 5.000 € ≈ <strong>2.419,35 €</strong></td></tr><tr><td>Segon</td><td><span class="frac"><span>1</span><span>3</span></span> : <span class="frac"><span>31</span><span>30</span></span> = <span class="frac"><span>1</span><span>3</span></span> · <span class="frac"><span>30</span><span>31</span></span> = <span class="frac"><span>10</span><span>31</span></span></td><td><span class="frac"><span>10</span><span>31</span></span> · 5.000 € ≈ <strong>1.612,90 €</strong></td></tr><tr><td>Tercer</td><td><span class="frac"><span>1</span><span>5</span></span> : <span class="frac"><span>31</span><span>30</span></span> = <span class="frac"><span>1</span><span>5</span></span> · <span class="frac"><span>30</span><span>31</span></span> = <span class="frac"><span>6</span><span>31</span></span></td><td><span class="frac"><span>6</span><span>31</span></span> · 5.000 € ≈ <strong>967,74 €</strong></td></tr></tbody></table></div><p><strong>Comprovació.</strong> Qui ha comès menys errades rep més diners, i <span class="frac"><span>15</span><span>31</span></span> + <span class="frac"><span>10</span><span>31</span></span> + <span class="frac"><span>6</span><span>31</span></span> = 1. Els imports arrodonits sumen 4.999,99 €. Per repartir exactament 5.000 €, podem donar el cèntim que falta al primer concursant, que és qui ha perdut més amb l’arrodoniment.</p></div>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Reparteix 960 en parts inversament proporcionals a 2, 3 i 6.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">480, 320 i 160.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Reparteix 450 en parts inversament proporcionals a 3, 4 i 6.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">200, 150 i 100.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>3.</strong> Reparteix 840 punts inversament a 2, 3 i 6 errors.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">420, 280 i 140 punts, respectivament.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Reparteix 1.380 € en proporció inversa a uns temps de 4, 5 i 10 minuts.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">600 €, 480 € i 240 €, respectivament.</p></details></section>
+<section class="exercise"><p><strong>5.</strong> Reparteix 1.050 € inversament a 2, 4 i 8 penalitzacions.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">600 €, 300 € i 150 €, respectivament.</p></details></section>
+<section class="exercise"><p><strong>6.</strong> Una fàbrica reparteix un incentiu entre tres equips en proporció inversa als dies que han tardat a acabar una mateixa feina: 2, 3 i 6 dies. Quin percentatge de l’incentiu rep cada equip?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 6</span></summary><p class="answer">50 %, 33,33… % i 16,66… %, respectivament.</p></details></section>
+</div><footer><b>2e</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#2d"><small>Anterior ‹</small>Repartiment directament proporcional</a><a href="#2f"><small>Següent ›</small>Resum de repartiments proporcionals</a></nav><article class="page" id="2f" tabindex="-1"><header>2. Proporcionalitat</header><div class="content"><h1>Resum de repartiments proporcionals</h1><p>La diferència és com triem els pesos. Un cop tenim els pesos, el càlcul de les parts és el mateix en tots dos casos.</p><div class="table-wrap"><table><thead><tr><th scope="col">Tipus de repartiment</th><th scope="col">Quin pes fem servir?</th><th scope="col">Exemple amb valors 2, 3 i 6</th></tr></thead><tbody><tr><td>Directament proporcional</td><td>El valor de cadascú.</td><td>Pesos 2, 3 i 6.</td></tr><tr><td>Inversament proporcional</td><td>L’invers de cada valor positiu.</td><td>Pesos <span class="frac"><span>1</span><span>2</span></span>, <span class="frac"><span>1</span><span>3</span></span> i <span class="frac"><span>1</span><span>6</span></span>.</td></tr></tbody></table></div><ol><li>Suma tots els pesos.</li><li>Divideix cada pes per la suma per obtenir la fracció del total.</li><li>Multiplica aquesta fracció pel total que reparteixes.</li></ol><div class="box formula"><div class="formula-line"><span class="formula-html partition-formula"><span>Part <span class="formula-op">=</span></span><span class="frac"><span>pes de la part</span><span>suma dels pesos</span></span><span><span class="formula-op">·</span> Total</span><span class="partition-label"><span aria-hidden="true">↑</span> Fracció del total</span></span></div></div><div class="table-wrap"><table><thead><tr><th scope="col">Amb un total de 660 €</th><th scope="col">Suma dels pesos</th><th scope="col">Fraccions del total</th><th scope="col">Parts</th></tr></thead><tbody><tr><td>Repartiment directe</td><td>11</td><td><span class="frac"><span>2</span><span>11</span></span>, <span class="frac"><span>3</span><span>11</span></span> i <span class="frac"><span>6</span><span>11</span></span></td><td>120 €, 180 € i 360 €.</td></tr><tr><td>Repartiment invers</td><td>1</td><td><span class="frac"><span>1</span><span>2</span></span>, <span class="frac"><span>1</span><span>3</span></span> i <span class="frac"><span>1</span><span>6</span></span></td><td>330 €, 220 € i 110 €.</td></tr></tbody></table></div><aside class="box note">Comprova que les fraccions sumen 1 i que les parts sumen el total.</aside>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Reparteix 720 directament en proporció a 2, 3 i 4.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">160, 240 i 320.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Reparteix 780 inversament en proporció a 2, 3 i 4.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">360, 240 i 180.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>3.</strong> Tres biblioteques es reparteixen 450 llibres en proporció al nombre de clubs de lectura que tenen: 2, 3 i 5. Quants llibres rep cadascuna?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">90, 135 i 225 llibres.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> En un torneig es reparteixen 660 punts entre tres equips en proporció inversa al nombre de faltes que han comès: 2, 3 i 6. Quants punts rep cadascun?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">330, 220 i 110 punts.</p></details></section>
+</div><footer><b>2f</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#2e"><small>Anterior ‹</small>Repartiment inversament proporcional</a><a href="#bloc-3"><small>Següent ›</small>Altres problemes</a></nav><article class="page" id="bloc-3" tabindex="-1"><header>Introducció al bloc 3</header><div class="content"><h1>Altres problemes</h1><p>En aquests problemes, el càlcul depèn de què s’acumula. En una barreja de productes, sumem els costos de cada component. En un moviment, calculem la distància que recorre cada mòbil. En un dipòsit, tenim en compte l’aigua que entra i l’aigua que surt. Amb interès compost, els interessos s’afegeixen al saldo i canvien la base sobre la qual es calcula l’interès següent.</p><p>Escriu les dades amb unitats compatibles i pensa què ha de complir la resposta. Per exemple, si barreges dos cafès de 8 i 12 €/kg, el preu de la barreja ha de quedar entre 8 i 12 €/kg i més a prop del preu del cafè que n’aporta més quilos.</p><h2>Apartats del bloc</h2><ul><li><a href="#3a">Barreges</a></li><li><a href="#3b">Moviments</a></li><li><a href="#3c">Altres problemes aritmètics</a></li><li><a href="#3d">Interès compost</a></li></ul>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Calcula (3 · 12 + 2 · 7) ÷ (3 + 2).</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">10.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Calcula 180 ÷ (40 + 50) i 180 ÷ (50 − 40).</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">2 i 18, respectivament.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>3.</strong> Un grup de 3 alumnes ha fet 12 punts per persona, i un altre de 2 alumnes n’ha fet 7 per persona. Quina és la mitjana dels cinc alumnes?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">10 punts.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Dos ciclistes separats 90 km surten alhora l’un cap a l’altre a 20 km/h i 25 km/h. Quan es troben?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">2 h després de sortir.</p></details></section>
+</div><footer><b>3</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#2f"><small>Anterior ‹</small>Resum de repartiments proporcionals</a><a href="#3a"><small>Següent ›</small>Interès compost</a></nav><article class="page" id="3a" tabindex="-1"><header>3. Altres problemes</header><div class="content"><h1>Interès compost</h1><p>Amb interès compost, els interessos de cada període s’afegeixen al saldo. Al període següent, l’interès es calcula sobre aquest saldo acumulat. Per això, és un cas d’<a href="#1g">encadenaments percentuals</a>.</p><p>Si el percentatge és constant i no hi ha altres moviments, apliquem el mateix índex de variació tantes vegades com períodes hagin passat. El percentatge i el nombre de períodes han d’estar expressats amb la mateixa unitat de temps. Per exemple, si l’interès és trimestral, dos anys són vuit trimestres.</p><div class="box formula"><div class="formula-line"><span class="formula-html">Capital final <span class="formula-op">=</span> capital inicial <span class="formula-op">·</span> (1 <span class="formula-op">+</span> <span class="frac-slash"><sup>%</sup><span>/</span><sub>100</sub></span>)<sup>n</sup></span></div>
+<p>L’expressió entre parèntesis és l’<strong>índex de variació d’un període</strong>. Elevar-lo a <i>n</i> vol dir multiplicar el capital inicial per aquest mateix índex <i>n</i> vegades.</p>
+<div class="formula-line">Si <i>I</i> és aquest índex, al cap de quatre períodes el factor acumulat és<br>
+<span class="formula-html"><i>I</i><sup>4</sup> = <i>I</i> · <i>I</i> · <i>I</i> · <i>I</i></span></div>
+</div><p>En aquesta fórmula, <i>n</i> compta anys si l’interès és anual, mesos si és mensual i trimestres si és trimestral. El símbol <strong>%</strong> és el percentatge d’interès de cada període. La diferència entre el capital final i l’inicial és l’interès total guanyat.</p><div class="box example"><h2>Exemple 1 <span>Quatre anys d’interès compost</span></h2><p>Dipositem 2.400 € amb un interès compost del 3,5 % anual. Quin saldo tindrem al cap de quatre anys? L’índex anual és 1 + 0,035 = 1,035. El primer any el saldo passa a 2.484 €. El segon any ja es calcula el 3,5 % sobre aquests 2.484 €.</p><p class="equation">Capital final <span class="formula-op">=</span> 2.400 <span class="formula-op">·</span> 1,035 · 1,035 · 1,035 · 1,035 <span class="formula-op">=</span> 2.400 · 1,035<sup>4</sup> <span class="formula-op">≈</span> <strong>2.754,06 €</strong>. L’interès guanyat és de <strong>354,06 €</strong>.</p></div><aside class="box note">Per trobar el capital inicial, divideix el saldo final per l’índex elevat al nombre de períodes. Per trobar el tipus d’interès, pots calcular primer l’índex d’un sol període amb una arrel. Per exemple, amb dos períodes, l’índex d’un període és l’arrel quadrada del quocient entre el capital final i l’inicial.</aside>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Calcula 1.200 · 1,05<sup>3</sup>.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">1.389,15.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Troba <i>x</i> si <i>x</i> · 1,04<sup>2</sup> = 2.704.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer"><i>x</i> = 2.500.</p></details></section>
+<section class="exercise"><p><strong>3.</strong> Calcula <i>i</i> si (1 + <i>i</i>)<sup>2</sup> = 1,1236 i <i>i</i> &gt; 0. Expressa el resultat en percentatge.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">6 %.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>4.</strong> Es dipositen 5.000 € en un compte que afegeix un 0,9 % d’interès cada trimestre al saldo acumulat. Quin saldo hi haurà al cap de dos anys i mig si no s’hi fa cap altre moviment? Arrodoneix als cèntims.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">5.468,67 €.</p></details></section>
+<section class="exercise"><p><strong>5.</strong> Després de dos anys a un interès compost del 4 % anual, el saldo és de 2.163,20 €. Quin era el capital inicial?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">2.000 €.</p></details></section>
+<section class="exercise"><p><strong>6.</strong> Un capital de 2.000 € es converteix en 2.205 € al cap de dos anys, amb interès compost anual constant. Quin ha estat el percentatge d’interès anual?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 6</span></summary><p class="answer">5 % anual.</p></details></section>
+<section class="exercise"><p><strong>7.</strong> Una cooperativa inverteix 8.000 € en un fons que reinverteix els rendiments i creix un 2,5 % anual. Quin guany acumula al cap de tres anys? Arrodoneix als cèntims.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 7</span></summary><p class="answer">615,13 €.</p></details></section>
+<h2 class="practice">Problemes amb canvi d’unitat de temps</h2>
+<section class="exercise"><p><strong>8.</strong> Dipositem 1.500 € a un interès compost del 0,4 % mensual. Quin saldo tindrem al cap d’un any i mig?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 8</span></summary><p class="answer">Un any i mig són 12 + 6 = 18 mesos. L’índex mensual és 1 + 0,4 / 100 = 1,004.</p><p class="answer">Capital final: 1.500 · 1,004<sup>18</sup> ≈ <strong>1.611,75 €</strong>.</p></details></section>
+<section class="exercise"><p><strong>9.</strong> Un compte amb 2.400 € dona un interès compost de l’1,5 % semestral. Quant hi haurà al cap de 18 mesos?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 9</span></summary><p class="answer">Cada semestre dura 6 mesos. Per tant, 18 ÷ 6 = 3 semestres. L’índex semestral és 1,015.</p><p class="answer">Capital final: 2.400 · 1,015<sup>3</sup> ≈ <strong>2.509,63 €</strong>.</p></details></section>
+<section class="exercise"><p><strong>10.</strong> Invertim 3.000 € a un interès compost del 2 % trimestral. Quants euros d’interès haurem guanyat al cap de 12 mesos?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 10</span></summary><p class="answer">Un trimestre dura 3 mesos. En 12 mesos passen 12 ÷ 3 = 4 trimestres. L’índex trimestral és 1,02.</p><p class="answer">El capital final és 3.000 · 1,02<sup>4</sup> ≈ 3.247,30 €. Restant el capital inicial, el guany és de <strong>247,30 €</strong>.</p></details></section>
+<section class="exercise"><p><strong>11.</strong> Després de 36 mesos, un compte amb interès compost del 4 % anual té un saldo de 2.812,16 €. Quin capital s’hi havia ingressat al principi?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 11</span></summary><p class="answer">Com que el tipus és anual, convertim 36 mesos en 36 ÷ 12 = 3 anys. L’índex anual és 1,04.</p><p class="answer">Per desfer la capitalització, dividim: 2.812,16 ÷ 1,04<sup>3</sup> = <strong>2.500 €</strong>.</p></details></section>
+</div><footer><b>3a</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#bloc-3"><small>Anterior ‹</small>Altres problemes</a><a href="#3b"><small>Següent ›</small>Problemes per trams</a></nav><article class="page" id="3b" tabindex="-1"><header>3. Altres problemes</header>
+<div class="content"><h1>Problemes per trams</h1>
+<p>Quan una tarifa canvia a partir d’una quantitat, marca els límits dels trams i reparteix-hi les unitats. Si la tarifa és progressiva, cada preu s’aplica a les unitats del seu tram. El cost total és la suma dels imports.</p>
+<div class="box example"><h2>Exemple resolt <span>Consum d’aigua</span></h2>
+<p>La quota fixa és de 5 €. Els primers 10 m³ costen 0,80 €/m³ i la resta costa 1,50 €/m³. Quant es paga per 16 m³?</p>
+<ol><li>Primer tram: 10 m³ a 0,80 €/m³ fan <strong>8 €</strong>.</li>
+<li>Segon tram: sobren 16 − 10 = 6 m³. A 1,50 €/m³ fan <strong>9 €</strong>.</li>
+<li>Afegim la quota fixa. La factura és 5 + 8 + 9 = <strong>22 €</strong>.</li></ol></div>
+<div class="box"><p><strong>Llegeix la condició del descompte.</strong> «A partir de la 21a unitat» aplica el descompte només a les unitats a partir de la 21a. «Si en compres més de 20, s’aplica a tota la comanda» canvia el preu de totes les unitats.</p></div>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>1.</strong> Un aparcament cobra 0,04 € per minut durant la primera hora i 0,02 € per cada minut addicional. Quant costa aparcar-hi 95 minuts?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">Primera hora: 60 × 0,04 = 2,40 €.</p><p class="answer">Minuts addicionals: 95 − 60 = 35. Costen 35 × 0,02 = 0,70 €.</p><p class="answer">Total: 2,40 + 0,70 = <strong>3,10 €</strong>.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Les primeres 20 entrades d’un concert costen 30 € cadascuna. De la 21a a la 50a tenen un 20 % de descompte i a partir de la 51a tenen un 40 % de descompte. Quant costen 68 entrades?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">Primer tram: 20 × 30 = 600 €.</p><p class="answer">Segon tram: hi ha 30 entrades a 30 × 0,80 = 24 €. Costen 720 €.</p><p class="answer">Tercer tram: queden 18 entrades a 30 × 0,60 = 18 €. Costen 324 €.</p><p class="answer">Total: 600 + 720 + 324 = <strong>1.644 €</strong>.</p></details></section>
+<section class="exercise"><p><strong>3.</strong> Una factura té una quota fixa de 12 €. Els primers 100 kWh costen 0,16 €/kWh i els següents, 0,24 €/kWh. Si la factura puja a 40 €, quants kWh s’han consumit?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">La quota i els primers 100 kWh sumen 12 + 100 × 0,16 = 28 €. Com que la factura supera aquest import, s’ha entrat al segon tram.</p><p class="answer">Al segon tram s’han pagat 40 − 28 = 12 €. Això correspon a 12 ÷ 0,24 = 50 kWh.</p><p class="answer">Consum total: 100 + 50 = <strong>150 kWh</strong>.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Una copisteria ofereix dues tarifes. Amb l’A, les primeres 50 còpies costen 0,10 € cadascuna i les següents 0,06 €. Amb la B, totes costen 0,08 € cadascuna. Quant es paga amb cada tarifa per 80 còpies? A partir de quantes còpies surt més barata l’A?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">Per a 80 còpies, A costa 5 + 30 × 0,06 = <strong>6,80 €</strong> i B costa 80 × 0,08 = <strong>6,40 €</strong>.</p><p class="answer">Fins a 50 còpies la B és més barata si en fem almenys una. Per sobre de 50, escrivim 5 + 0,06 × (<i>n</i> − 50) = 0,08 × <i>n</i> per trobar el punt d’igualtat.</p><p class="answer">Simplificant, 2 = 0,02 × <i>n</i>. Amb <strong>100 còpies</strong> empaten a 8 €. A partir de <strong>101 còpies</strong> surt més barata l’A.</p></details></section>
+</div><footer><b>3b</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#3a"><small>Anterior ‹</small>Interès compost</a><a href="#3c"><small>Següent ›</small>Barreges</a></nav><article class="page" id="3c" tabindex="-1"><header>3. Altres problemes</header><div class="content"><h1>Barreges</h1><p>En una barreja, calculem l’aportació de cada component multiplicant-ne la quantitat pel valor unitari o per la concentració. Sumem les aportacions i dividim per la quantitat total. És una <strong>mitjana ponderada</strong>: el component més abundant té més pes en el resultat.</p><div class="box formula"><div class="formula-line"><span class="formula-html">Valor unitari de la barreja <span class="formula-op">=</span> <span class="frac"><span>suma de les aportacions</span><span>quantitat total</span></span></span></div></div><div class="box example"><h2>Exemple 1 <span>Dos tipus de cafè</span></h2><p>Barregem 50 kg de cafè de 8,80 €/kg amb 30 kg de cafè de 6,40 €/kg. Quin preu per quilo té la barreja?</p><div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Quantitat</th><th scope="col">Preu per kg</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>Cafè superior</td><td>50 kg</td><td>8,80 €</td><td>440 €</td></tr><tr><td>Segon cafè</td><td>30 kg</td><td>6,40 €</td><td>192 €</td></tr><tr><td>Barreja</td><td>80 kg</td><td>—</td><td>632 €</td></tr></tbody></table></div><p class="equation">Preu de la barreja <span class="formula-op">=</span> <span class="frac"><span>632 €</span><span>80 kg</span></span> <span class="formula-op">=</span> <strong>7,90 €/kg</strong>.</p></div><div class="box example"><h2>Exemple 2 <span>Un aliatge d’or</span></h2><p>Fonem un lingot de 2 kg amb un 85 % d’or i un d’1,5 kg amb un 90 %. El primer aporta 1,70 kg d’or i el segon 1,35 kg. El percentatge final és <span class="frac"><span>3,05</span><span>3,5</span></span> · 100 % ≈ <strong>87,14 %</strong>.</p></div>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Calcula la mitjana ponderada de 8 i 14 amb pesos 3 i 2, respectivament.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">10,4.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> La mitjana ponderada de 20 % i <i>x</i>, amb pesos 3 i 2, és 32 %. Calcula <i>x</i>.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer">50 %.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>3.</strong> Barregem 12 kg de cafè de 12,40 €/kg amb 8 kg de cafè de 7,40 €/kg. Quin preu té un quilo de barreja?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer">10,40 €/kg.</p></details></section>
+<section class="exercise"><p><strong>4.</strong> Fonem un lingot de 3.500 g amb un 80 % d’or i un de 1.500 g amb un 95 % d’or. Quin percentatge d’or té l’aliatge resultant?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">84,5 %.</p></details></section>
+<section class="exercise"><p><strong>5.</strong> Barregem 8 L d’oli de qualitat amb 12 L d’oli de 2,80 €/L. En resulten 20 L a 4 €/L. Quin preu per litre tenia l’oli de qualitat?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">5,80 €/L.</p></details></section>
+</div><footer><b>3c</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#3b"><small>Anterior ‹</small>Problemes per trams</a><a href="#3d"><small>Següent ›</small>Moviments</a></nav><article class="page" id="3d" tabindex="-1"><header>3. Altres problemes</header><div class="content"><h1>Moviments</h1><p>Si la velocitat és constant, la distància recorreguda és el producte de la velocitat pel temps. Expressa totes les dades en unitats compatibles. Si es mouen l’un cap a l’altre, les velocitats se sumen. En una persecució en el mateix sentit, restem la velocitat del més lent de la del més ràpid. Si un mòbil surt més tard, calcula la separació quan tots dos es comencen a moure alhora.</p><div class="box formula"><div class="formula-line"><span class="formula-html">Distància <span class="formula-op">=</span> velocitat <span class="formula-op">·</span> temps</span></div><div class="formula-line"><span class="formula-html">Temps fins a la trobada <span class="formula-op">=</span> <span class="frac"><span>separació inicial</span><span>velocitat d’acostament</span></span></span></div></div><div class="box example"><h2>Exemple 1 <span>Un ciclista n’atrapa un altre</span></h2><p>El ciclista que va a 38 km/h és 22 km darrere del que va a 14 km/h. Si <i>t</i> és el temps en hores, 38 · <i>t</i> = 22 + 14 · <i>t</i>. Per tant, 24 · <i>t</i> = 22 i <i>t</i> = <span class="frac"><span>22</span><span>24</span></span> h = <strong>55 min</strong>.</p></div><div class="box example"><h2>Exemple 2 <span>Dos vehicles es troben</span></h2><p>Dos vehicles separats 180 km surten alhora l’un cap a l’altre a 70 i 50 km/h. Junts escurcen la separació 120 km cada hora. Triguen 180 : 120 = <strong>1 h 30 min</strong>.</p></div>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Amb <i>d</i> = <i>v</i> · <i>t</i>, calcula <i>d</i> si <i>v</i> = 72 i <i>t</i> = 2,5.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">180.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Resol 540 = (110 + 70) · <i>t</i>.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer"><i>t</i> = 3.</p></details></section>
+<section class="exercise"><p><strong>3.</strong> Resol 84 = (96 − 72) · <i>t</i>.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer"><i>t</i> = 3,5.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>4.</strong> Un cotxe a 120 km/h segueix un camió a 90 km/h que té 75 km d’avantatge. Quant triga el cotxe a atrapar-lo?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">2 h 30 min.</p></details></section>
+<section class="exercise"><p><strong>5.</strong> Un cotxe i un camió estan separats 504 km. Surten alhora l’un cap a l’altre a 120 km/h i 90 km/h. Quant triguen a trobar-se?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">2 h 24 min.</p></details></section>
+<section class="exercise"><p><strong>6.</strong> Un camió surt a 90 km/h. Cinc minuts més tard surt del mateix punt una moto a 120 km/h i el persegueix. Quant triga la moto a atrapar el camió des que surt?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 6</span></summary><p class="answer">15 min.</p></details></section>
+<section class="exercise"><p><strong>7.</strong> Dues corredores entrenen en una pista circular de 400 m. Surten del mateix punt alhora i en sentits contraris, una a 5 m/s i l’altra a 3 m/s. Quan es troben per primer cop?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 7</span></summary><p class="answer">50 s després de sortir.</p></details></section>
+</div><footer><b>3d</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#3c"><small>Anterior ‹</small>Barreges</a><a href="#3e"><small>Següent ›</small>Altres problemes aritmètics</a></nav><article class="page" id="3e" tabindex="-1"><header>3. Altres problemes</header><div class="content"><h1>Altres problemes aritmètics</h1><p>Al principi, anota què busques i amb quina unitat ho expressaràs. Tria la relació que connecta les dades amb la incògnita. Pots combinar percentatges, ritmes i equacions en un mateix problema.</p><div class="box example"><h2>Exemple 1 <span>Cabals d’entrada i sortida</span></h2><p>Dues aixetes aboquen 17 i 14 L/min en una pica buida de 1.200 L. El desguàs n’extreu 13 L/min. Si tots tres cabals són constants, cada minut hi queden 17 + 14 − 13 = 18 L. El temps és <span class="frac"><span>1.200</span><span>18</span></span> min = <strong>1 h 6 min 40 s</strong>.</p></div><div class="box example"><h2>Exemple 2 <span>Cost fix i cost per persona</span></h2><p>Una sortida té un cost fix de 180 € i costa 12 € més per cada alumne. Si el cost total ha estat de 540 €, podem escriure 180 + 12 · <i>x</i> = 540. Això dona 12 · <i>x</i> = 360. Hi han participat <strong>30 alumnes</strong>.</p></div>
+<h2 class="practice">Exercicis numèrics</h2>
+<section class="exercise"><p><strong>1.</strong> Calcula 1.440 ÷ (26 + 22 − 8).</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 1</span></summary><p class="answer">36.</p></details></section>
+<section class="exercise"><p><strong>2.</strong> Resol 180 + 12 · <i>x</i> = 540.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 2</span></summary><p class="answer"><i>x</i> = 30.</p></details></section>
+<section class="exercise"><p><strong>3.</strong> Resol 225 ÷ <i>x</i> + 6 = 15, amb <i>x</i> &gt; 0.</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 3</span></summary><p class="answer"><i>x</i> = 25.</p></details></section>
+<h2 class="practice">Problemes amb enunciat</h2>
+<section class="exercise"><p><strong>4.</strong> Un dipòsit buit de 900 L s’omple amb una entrada de 28 L/min i una sortida de 8 L/min, totes dues constants. Quant triga a omplir-se?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 4</span></summary><p class="answer">45 min.</p></details></section>
+<section class="exercise"><p><strong>5.</strong> En un taller, una impressora fa 45 pàgines per minut i una altra en fa 30. Si funcionen alhora durant 12 minuts, quantes pàgines imprimeixen entre totes dues?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 5</span></summary><p class="answer">900 pàgines.</p></details></section>
+<section class="exercise"><p><strong>6.</strong> En una sortida, el bus costa 240 € i l’entrada al museu, 7 € per alumne. El cost mitjà per alumne, incloent-hi el bus i l’entrada, ha estat de 15 €. Quants alumnes hi han anat?</p><details><summary><span class="show">Mostra</span><span class="hide">Amaga</span> la solució<span class="sr"> de l’exercici 6</span></summary><p class="answer">30 alumnes.</p></details></section>
+</div><footer><b>3e</b> Problemes aritmètics</footer></article><nav class="bottom" aria-label="Canvia d’apartat"><a href="#3d"><small>Anterior ‹</small>Moviments</a><span></span></nav></div></main></div>
+
+<div id="boardScroll" hidden><section id="rouletteView" aria-label="Pissarra del mode Ruleta" hidden></section></div>
+<section id="problemPicker" aria-label="Tria un problema" hidden>
+<div class="picker-heading"><strong>Insereix un problema</strong><button id="closeProblemPicker" type="button" aria-label="Tanca">×</button></div>
+<p id="emptyProblems" hidden>Aquest apartat no té exercicis per inserir.</p>
+<div id="problemChoices"></div>
+</section>
+<div class="projection-controls" role="group" aria-label="Controls de projecció">
+<button id="hand" type="button" class="icon-button" title="Mà: arrossega la pissarra" aria-label="Mà: arrossega la pissarra" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7l-3-4.3a1.6 1.6 0 0 1 2.5-2Z"/></svg></button>
+<button id="pen" type="button" class="icon-button" title="Llapis" aria-label="Llapis" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4Zm10-10 4 4"/></svg></button>
+<button id="highlighter" type="button" class="icon-button" title="Subratllador" aria-label="Subratllador" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 13 10-10 4 4-10 10H7zm0 0-3 4v3h4l3-3M3 22h12"/></svg></button>
+<button id="eraser" type="button" class="icon-button" title="Goma" aria-label="Goma" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 14 9-10a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-8 9H8l-4-4a1.5 1.5 0 0 1 0-2Zm4-5 8 8m-5 3h10"/></svg></button>
+<button id="projectionMode" type="button" aria-controls="rouletteView" aria-pressed="false">Mode Ruleta</button>
+<button id="smallerText" type="button" aria-label="Disminueix la lletra" title="Disminueix la lletra">A−</button>
+<button id="largerText" type="button" aria-label="Augmenta la lletra" title="Augmenta la lletra">A+</button>
+<button id="fullscreen" type="button" class="icon-button" title="Pantalla completa" aria-label="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+
+
+
+<div id="inkOptions" hidden>
+<div id="inkSizes" role="group" aria-label="Gruix de la punta">
+<button type="button" data-tip="0" title="Punta fina" aria-label="Punta fina"><span></span></button>
+<button type="button" data-tip="1" title="Punta mitjana" aria-label="Punta mitjana"><span></span></button>
+<button type="button" data-tip="2" title="Punta gruixuda" aria-label="Punta gruixuda"><span></span></button>
+</div>
+<div id="inkColors" role="group" aria-label="Colors ràpids">
+<button type="button" data-color="0" title="Negre" aria-label="Negre"></button>
+<button type="button" data-color="1" title="Vermell" aria-label="Vermell"></button>
+<button type="button" data-color="2" title="Blau" aria-label="Blau"></button>
+<button type="button" data-color="3" title="Verd" aria-label="Verd"></button>
+<button type="button" data-color="4" title="Groc" aria-label="Groc"></button>
+<input id="customInkColor" type="color" aria-label="Tria qualsevol color" title="Tria qualsevol color">
+</div>
+<button id="clearAnnotations" type="button" title="Esborra totes les anotacions" aria-label="Esborra totes les anotacions" hidden>Esborra-ho tot</button>
+</div>
+</div><div class="wheel-overlay" id="wheelOverlay" hidden aria-hidden="true"><div class="wheel-disc"><canvas id="wheelCanvas" width="720" height="720"></canvas><span id="wheelWinner" hidden></span></div></div>
+<div class="roulette-dock" id="rouletteDock" hidden><button id="rouletteButton" type="button" aria-expanded="false" aria-controls="wheelTurn wheelOverlay wheelSetup" title="Obre la ruleta de 4t B (mode 6)" aria-label="Obre la ruleta de 4t B (mode 6)"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="15" fill="#fff5d2" stroke="#174b47" stroke-width="2"/><path d="M20 22V8a14 14 0 0 1 12 21z" fill="#e8ae4f"/><path d="M20 22l12 7a14 14 0 0 1-24 0z" fill="#dc795a"/><path d="M20 22l-12 7a14 14 0 0 1 12-21z" fill="#5daad0"/><circle cx="20" cy="22" r="3" fill="#174b47"/><path d="M16 3h8l-4 9z" fill="#174b47"/></svg></button><div class="wheel-turn" id="wheelSetup" hidden>
+<form id="wheelForm"><label for="wheelNames"><strong>Ruleta de 4t B · Mode 6</strong><br>Enganxa el llistat, un nom per línia.</label>
+<textarea id="wheelNames" rows="5" required></textarea>
+<div class="controls"><button class="primary">Desa i gira</button><button id="wheelCancel" type="button">Tanca</button></div></form>
+</div>
+<div class="wheel-turn" id="wheelTurn" hidden>
+<output id="wheelStudent" aria-live="polite"></output>
+<div class="controls"><button class="icon-button" type="button" data-feedback="good" title="Bé" aria-label="Bé">✓</button><button class="icon-button" type="button" data-feedback="bad" title="Malament" aria-label="Malament">✗</button><button class="icon-button" type="button" data-feedback="pass" title="Passar" aria-label="Passar">⏭</button><button class="icon-button" type="button" data-feedback="delete" title="Esborrar" aria-label="Esborrar">⌫</button></div>
+</div>
+</div>
+<canvas id="ink" aria-hidden="true"></canvas>
+<script>
+const articles = [...document.querySelectorAll('.page')];
+const indexLinks = [...document.querySelectorAll('.sidebar nav a')];
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const layout = document.querySelector('.layout');
+const narrowScreen = window.matchMedia('(max-width: 720px)');
+const menu = document.querySelector('#menu');
+
+function setMenu(open) {
+  layout.classList.toggle('index-hidden', !open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.textContent = open ? 'Amaga l’índex' : 'Mostra l’índex';
+}
+
+function setArrow(link, article) {
+  link.href = article ? '#' + article.id : '#';
+  link.setAttribute('aria-disabled', String(!article));
+}
+
+function showPage(moveFocus = false) {
+  const match = articles.findIndex(article => '#' + article.id === location.hash);
+  const current = Math.max(0, match);
+  articles.forEach((article, i) => {
+    article.hidden = i !== current;
+    article.nextElementSibling.hidden = i !== current;
+    if (i === current) indexLinks[i].setAttribute('aria-current', 'page');
+    else indexLinks[i].removeAttribute('aria-current');
+  });
+  setArrow(previous, articles[current - 1]);
+  setArrow(next, articles[current + 1]);
+  document.querySelector('#position').textContent = (current + 1) + ' / ' + articles.length;
+  if (narrowScreen.matches) setMenu(false);
+  if (moveFocus) {
+    articles[current].focus({preventScroll:true});
+    window.scrollTo(0, 0);
+  }
+}
+setMenu(!narrowScreen.matches);
+menu.addEventListener('click', () => setMenu(layout.classList.contains('index-hidden')));
+indexLinks.forEach(link => link.addEventListener('click', () => {
+  if (link.hash === location.hash) showPage(true);
+}));
+window.addEventListener('hashchange', () => showPage(true));
+showPage(Boolean(location.hash));
+const $ = id => document.getElementById(id);
+let previousScroll = {x:0,y:0};
+const board = $('rouletteView');
+const boardScroll = $('boardScroll');
+const projectionControls = document.querySelector('.projection-controls');
+new ResizeObserver(() => {
+  document.body.style.setProperty('--projection-controls-height',projectionControls.offsetHeight + 'px');
+}).observe(projectionControls);
+let boardZoom = 100;
+const boardScale = () => boardZoom / 100;
+const picker = $('problemPicker');
+let sourceProblems = [];
+let placement = null;
+let press = null;
+function growBoard() {
+  if (board.hidden) return;
+  const bounds = board.getBoundingClientRect();
+  const scale = boardScale();
+  const left = bounds.left > -innerWidth * .65 ? Math.ceil(innerWidth / scale) : 0;
+  const top = bounds.top > -innerHeight * .65 ? Math.ceil(innerHeight / scale) : 0;
+  const right = bounds.right < innerWidth * 1.65 ? Math.ceil(innerWidth / scale) : 0;
+  const bottom = bounds.bottom < innerHeight * 1.65 ? Math.ceil(innerHeight / scale) : 0;
+  if (!(left || right || top || bottom)) return;
+  board.style.width = (board.offsetWidth + left + right) + 'px';
+  board.style.minHeight = (board.offsetHeight + top + bottom) + 'px';
+  if (!left && !top) return;
+  for (const problem of board.children) {
+    problem.style.left = (parseFloat(problem.style.left) + left) + 'px';
+    problem.style.top = (parseFloat(problem.style.top) + top) + 'px';
+  }
+  for (const stroke of strokes) {
+    for (const point of stroke.points) {
+      point.x += left;
+      point.y += top;
+    }
+  }
+  if (placement) {
+    placement.x += left;
+    placement.y += top;
+  }
+  // Keep the current view still as room is added above or to its left.
+  boardScroll.scrollBy(left * scale,top * scale);
+  renderInk();
+}
+function closePicker() {
+  picker.hidden = true;
+  placement = null;
+}
+function insertProblem(exercise) {
+  if (!placement) return;
+  const copy = exercise.cloneNode(true);
+  copy.querySelectorAll('details').forEach(node => node.remove());
+  copy.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+  copy.removeAttribute('id');
+  copy.style.top = placement.y + 'px';
+  const x = Math.min(placement.x, Math.max(12, board.clientWidth - 180));
+  copy.style.left = Math.max(0,x) + 'px';
+  copy.style.maxWidth = Math.floor(innerWidth * .84 / boardScale()) + 'px';
+  board.append(copy);
+  if (placement.y + copy.offsetHeight + 80 > board.offsetHeight) {
+    board.style.minHeight = (placement.y + copy.offsetHeight + innerHeight) + 'px';
+  }
+  closePicker();
+}
+function openPicker(clientX, clientY) {
+  const bounds = board.getBoundingClientRect();
+  placement = {x:(clientX - bounds.left) / boardScale(),y:(clientY - bounds.top) / boardScale()};
+  const choices = $('problemChoices');
+  choices.replaceChildren();
+  $('emptyProblems').hidden = Boolean(sourceProblems.length);
+  sourceProblems.forEach((exercise,index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = exercise.querySelector(':scope > p')?.textContent.trim() || 'Problema ' + (index + 1);
+    button.onclick = () => insertProblem(exercise);
+    choices.append(button);
+  });
+  picker.hidden = false;
+  picker.style.left = Math.max(8,Math.min(clientX,innerWidth - picker.offsetWidth - 8)) + 'px';
+  picker.style.top = Math.max(8,Math.min(clientY,innerHeight - picker.offsetHeight - 8)) + 'px';
+  picker.querySelector('#closeProblemPicker').focus({preventScroll:true});
+}
+function toggleProjection() {
+  if (board.hidden) {
+    previousScroll = {x:window.scrollX,y:window.scrollY};
+    sourceProblems = [...articles.find(article => !article.hidden).querySelectorAll('.exercise')];
+    board.replaceChildren();
+    board.style.width = Math.ceil(innerWidth * 3 / boardScale()) + 'px';
+    board.style.minHeight = Math.ceil(innerHeight * 3 / boardScale()) + 'px';
+    layout.hidden = true;
+    board.hidden = false;
+    boardScroll.hidden = false;
+    $('hand').hidden = false;
+    $('rouletteDock').hidden = false;
+    $('projectionMode').textContent = 'Surt del mode Ruleta';
+    $('projectionMode').setAttribute('aria-pressed','true');
+    boardScroll.scrollTo(innerWidth,innerHeight);
+    growBoard();
+  } else {
+    cancelPress();
+    closePicker();
+    setWheelOpen(false);
+    $('rouletteDock').hidden = true;
+    board.hidden = true;
+    boardScroll.hidden = true;
+    $('hand').hidden = true;
+    if (mode === 'hand') setMode('hand');
+    layout.hidden = false;
+    $('projectionMode').textContent = 'Mode Ruleta';
+    $('projectionMode').setAttribute('aria-pressed','false');
+    window.scrollTo(previousScroll.x,previousScroll.y);
+  }
+  updateSizeButtons();
+  clearInk();
+}
+function onBoard(event) {
+  return !board.hidden && (board.contains(event.target) || event.target === $('ink'));
+}
+function cancelPress() {
+  if (press) clearTimeout(press.timer);
+  press = null;
+}
+$('projectionMode').onclick = toggleProjection;
+$('closeProblemPicker').onclick = closePicker;
+function openPickerFromHold(x,y,id) {
+  cancelPress();
+  if (pending?.id === id) {
+    const index = strokes.indexOf(pending.stroke);
+    if (index !== -1) strokes.splice(index,1);
+    pending = null;
+    cancelStraighten();
+    renderInk();
+  }
+  openPicker(x,y);
+}
+document.addEventListener('contextmenu',event => {
+  if (!onBoard(event)) return;
+  event.preventDefault();
+  if (!picker.hidden) return;
+  if (press) openPickerFromHold(press.x,press.y,press.id);
+  else openPicker(event.clientX,event.clientY);
+});
+document.addEventListener('pointerdown',event => {
+  if (!picker.hidden && !picker.contains(event.target)) closePicker();
+  if (!event.isPrimary || event.button !== 0 || !onBoard(event)) return;
+  cancelPress();
+  const {clientX:x,clientY:y,pointerId:id} = event;
+  press = {x,y,id,timer:setTimeout(() => openPickerFromHold(x,y,id),550)};
+},true);
+document.addEventListener('pointermove',event => {
+  if (press?.id === event.pointerId && Math.hypot(event.clientX - press.x,event.clientY - press.y) > 5) cancelPress();
+},true);
+for (const type of ['pointerup','pointercancel']) {
+  document.addEventListener(type,event => {
+    if (press?.id === event.pointerId) cancelPress();
+  },true);
+}
+boardScroll.addEventListener('scroll',growBoard,{passive:true});
+window.addEventListener('resize',growBoard);
+document.addEventListener('keydown',event => {
+  if (event.key === 'Escape' && !picker.hidden) {
+    closePicker();
+    event.stopImmediatePropagation();
+  }
+});
+$('fullscreen').onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    alert('Obre el fitxer directament al navegador per activar la pantalla completa.');
+  }
+};
+document.addEventListener('fullscreenchange', () => {
+  const active = Boolean(document.fullscreenElement);
+  const label = active ? 'Surt de pantalla completa' : 'Pantalla completa';
+  $('fullscreen').setAttribute('aria-pressed', String(active));
+  $('fullscreen').setAttribute('aria-label',label);
+  $('fullscreen').title = label;
+});
+const ink = $('ink');
+const brush = ink.getContext('2d');
+const strokes = [];
+let textSize = 100;
+function updateSizeButtons() {
+  const value = board.hidden ? textSize : boardZoom;
+  $('smallerText').disabled = value === 80;
+  $('largerText').disabled = value === 160;
+  for (const [id,action] of [['smallerText','Disminueix'],['largerText','Augmenta']]) {
+    const label = action + (board.hidden ? ' la lletra' : ' el zoom de la pissarra');
+    $(id).title = label;
+    $(id).setAttribute('aria-label',label);
+  }
+}
+function zoomBoard(value,x,y,targetX=x,targetY=y) {
+  const prior = boardScale();
+  const before = board.getBoundingClientRect();
+  boardZoom = Math.max(80,Math.min(160,value));
+  board.style.zoom = boardScale();
+  const after = board.getBoundingClientRect();
+  const ratio = boardScale() / prior;
+  boardScroll.scrollBy(after.left + (x - before.left) * ratio - targetX,
+    after.top + (y - before.top) * ratio - targetY);
+  closePicker();
+  growBoard();
+  renderInk();
+  updateSizeButtons();
+}
+function changeTextSize(step) {
+  if (board.hidden) {
+    textSize = Math.max(80,Math.min(160,textSize + step));
+    document.body.style.setProperty('--projection-scale',textSize / 100);
+    clearInk();
+  } else {
+    zoomBoard(boardZoom + step,0,0);
+  }
+  updateSizeButtons();
+}
+$('smallerText').onclick = () => changeTextSize(-10);
+$('largerText').onclick = () => changeTextSize(10);
+let mode = null;
+let pending = null;
+let pan = null;
+let pinch = null;
+let singleTouch = null;
+let straightenTimer;
+const widths = {pen:[2,4,7],highlighter:[12,19,28],eraser:[36,54,76]};
+const colorsByTool = {
+  pen:['#17221f','#ba253b','#184db5','#176b43','#bc8800'],
+  highlighter:['#666b71','#f64e62','#4b9cff','#47c66b','#ffd51d']
+};
+const tip = {pen:1,highlighter:1,eraser:1};
+const color = {pen:0,highlighter:4};
+const customColors = {pen:'#683bac',highlighter:'#e58afb'};
+const customColorInput = $('customInkColor');
+customColorInput.oninput = () => {
+  if (mode !== 'pen' && mode !== 'highlighter') return;
+  customColors[mode] = customColorInput.value;
+  color[mode] = 'custom';
+  updateInkOptions();
+};
+$('clearAnnotations').onclick = () => clearInk();
+const tipButtons = [...$('inkSizes').querySelectorAll('button')];
+const colorButtons = [...$('inkColors').querySelectorAll('button')];
+function updateInkOptions() {
+  $('inkOptions').hidden = !mode || mode === 'hand';
+  if (!mode || mode === 'hand') return;
+  tipButtons.forEach((button,index) => button.setAttribute('aria-pressed',String(tip[mode] === index)));
+  $('inkColors').hidden = mode === 'eraser';
+  $('clearAnnotations').hidden = mode !== 'eraser';
+  if (mode === 'eraser') return;
+  customColorInput.value = customColors[mode];
+  customColorInput.classList.toggle('active',color[mode] === 'custom');
+  colorButtons.forEach((button,index) => {
+    button.style.setProperty('--swatch',colorsByTool[mode][index]);
+    button.setAttribute('aria-pressed',String(color[mode] === index));
+  });
+}
+tipButtons.forEach((button,index) => { button.onclick = () => { if (mode) tip[mode] = index; updateInkOptions(); }; });
+colorButtons.forEach((button,index) => { button.onclick = () => { if (mode && mode !== 'eraser') color[mode] = index; updateInkOptions(); }; });
+function cancelStraighten() {
+  clearTimeout(straightenTimer);
+}
+function scheduleStraighten(point) {
+  cancelStraighten();
+  const active = pending;
+  active.anchor = point;
+  straightenTimer = setTimeout(() => {
+    if (pending !== active || active.stroke.erase || active.stroke.points.length < 2) return;
+    const points = active.stroke.points;
+    const first = points[0];
+    const last = points.at(-1);
+    if (Math.hypot(last.x - first.x,last.y - first.y) < 16) return;
+    active.straight = true;
+    active.stroke.points = [first,last];
+    renderInk();
+  },530);
+}
+function setMode(next) {
+  mode = mode === next ? null : next;
+  pending = null;
+  cancelStraighten();
+  const drawing = Boolean(mode);
+  document.body.classList.toggle('inking',drawing);
+  document.body.classList.toggle('hand-mode', mode === 'hand');
+  document.body.classList.remove('dragging');
+  pan = null;
+  $('hand').setAttribute('aria-pressed',String(mode === 'hand'));
+  layout.inert = drawing;
+  $('rouletteView').inert = drawing;
+  $('pen').setAttribute('aria-pressed',String(mode === 'pen'));
+  $('eraser').setAttribute('aria-pressed',String(mode === 'eraser'));
+  $('highlighter').setAttribute('aria-pressed',String(mode === 'highlighter'));
+  updateInkOptions();
+}
+$('hand').onclick = () => setMode('hand');
+$('pen').onclick = () => setMode('pen');
+$('eraser').onclick = () => setMode('eraser');
+$('highlighter').onclick = () => setMode('highlighter');
+function clearInk() {
+  cancelStraighten();
+  pending = null;
+  strokes.length = 0;
+  renderInk();
+}
+function renderInk() {
+  const scale = window.devicePixelRatio || 1;
+  const width = Math.round(innerWidth * scale);
+  const height = Math.round(innerHeight * scale);
+  if (ink.width !== width || ink.height !== height) {
+    ink.width = width;
+    ink.height = height;
+  }
+  brush.setTransform(scale,0,0,scale,0,0);
+  brush.clearRect(0,0,innerWidth,innerHeight);
+  const bounds = board.hidden ? null : board.getBoundingClientRect();
+  const zoom = bounds ? boardScale() : 1;
+  const viewX = x => bounds ? bounds.left + x * zoom : x - scrollX;
+  const viewY = y => bounds ? bounds.top + y * zoom : y - scrollY;
+  brush.lineCap = brush.lineJoin = 'round';
+  for (const {erase,color,points,width,alpha} of strokes) {
+    brush.globalCompositeOperation = erase ? 'destination-out' : 'source-over';
+    brush.strokeStyle = color;
+    brush.lineWidth = width * zoom;
+    brush.globalAlpha = alpha;
+    brush.beginPath();
+    const [first,...rest] = points;
+    brush.moveTo(viewX(first.x),viewY(first.y));
+    brush.lineTo(viewX(first.x) + .01,viewY(first.y));
+    for (let i = 0; i < rest.length - 1; i++) {
+      const current = rest[i];
+      const next = rest[i + 1];
+      brush.quadraticCurveTo(viewX(current.x),viewY(current.y),
+        viewX((current.x + next.x) / 2),viewY((current.y + next.y) / 2));
+    }
+    const last = rest.at(-1);
+    if (last) brush.lineTo(viewX(last.x),viewY(last.y));
+    brush.stroke();
+  }
+  brush.globalCompositeOperation = 'source-over';
+  brush.globalAlpha = 1;
+}
+function inkPoint(event) {
+  if (board.hidden) return {x:event.pageX,y:event.pageY};
+  const bounds = board.getBoundingClientRect();
+  return {x:(event.clientX - bounds.left) / boardScale(),y:(event.clientY - bounds.top) / boardScale()};
+}
+ink.addEventListener('pointerdown', event => {
+  if (!mode || pinch || !event.isPrimary || event.button !== 0) return;
+  event.preventDefault();
+  ink.setPointerCapture(event.pointerId);
+  if (mode === 'hand') {
+    pan = {id:event.pointerId,x:event.clientX,y:event.clientY};
+    document.body.classList.add('dragging');
+    return;
+  }
+  const first = inkPoint(event);
+  const erase = mode === 'eraser';
+  const selectedColor = color[mode] === 'custom' ? customColors[mode] : colorsByTool[mode]?.[color[mode]];
+  const stroke = {erase,color:erase ? '#000' : selectedColor,
+    points:[first],width:widths[mode][tip[mode]],alpha:mode === 'highlighter' ? .34 : 1};
+  pending = {id:event.pointerId,stroke};
+  strokes.push(stroke);
+  renderInk();
+});
+ink.addEventListener('pointermove', event => {
+  if (pinch) return;
+  if (pan?.id === event.pointerId) {
+    boardScroll.scrollBy(pan.x - event.clientX,pan.y - event.clientY);
+    pan.x = event.clientX;
+    pan.y = event.clientY;
+    return;
+  }
+  if (pending?.id !== event.pointerId) return;
+  const point = inkPoint(event);
+  if (pending.straight) pending.stroke.points[1] = point;
+  else {
+    const samples = event.getCoalescedEvents?.() ?? [];
+    for (const sample of samples) pending.stroke.points.push(inkPoint(sample));
+    pending.stroke.points.push(point);
+    if (!pending.anchor || Math.hypot(point.x - pending.anchor.x,point.y - pending.anchor.y) > 5) {
+      scheduleStraighten(point);
+    }
+  }
+  renderInk();
+});
+for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+  ink.addEventListener(type, event => { if (pending?.id === event.pointerId) { cancelStraighten(); pending = null; }
+    if (pan?.id === event.pointerId) { pan = null; document.body.classList.remove('dragging'); } });
+}
+function touchPair(touches) {
+  const [a,b] = touches;
+  return {distance:Math.hypot(a.clientX - b.clientX,a.clientY - b.clientY),
+    x:(a.clientX + b.clientX)/2,y:(a.clientY + b.clientY)/2};
+}
+document.addEventListener('touchstart',event => {
+  if (!onBoard(event)) return;
+  if (event.touches.length === 1 && !mode) {
+    const touch = event.touches[0];
+    singleTouch = {x:touch.clientX,y:touch.clientY};
+    return;
+  }
+  if (event.touches.length !== 2) return;
+  if (event.cancelable) event.preventDefault();
+  singleTouch = null;
+  cancelPress();
+  cancelStraighten();
+  if (pending) {
+    const index = strokes.indexOf(pending.stroke);
+    if (index >= 0) strokes.splice(index,1);
+    pending = null;
+  }
+  pan = null;
+  document.body.classList.remove('dragging');
+  const pair = touchPair(event.touches);
+  if (!pair.distance) return;
+  pinch = {...pair,zoom:boardZoom,scaling:false};
+  renderInk();
+},{passive:false});
+document.addEventListener('touchmove',event => {
+  if (board.hidden) return;
+  if (pinch && event.touches.length === 2) {
+    if (event.cancelable) event.preventDefault();
+    const pair = touchPair(event.touches);
+    const ratio = pair.distance / pinch.distance;
+    if (Math.abs(ratio - 1) >= .04) pinch.scaling = true;
+    if (pinch.scaling) {
+      zoomBoard(pinch.zoom * ratio,pinch.x,pinch.y,pair.x,pair.y);
+    } else {
+      boardScroll.scrollBy(pinch.x - pair.x,pinch.y - pair.y);
+    }
+    pinch.x = pair.x;
+    pinch.y = pair.y;
+  } else if (singleTouch && event.touches.length === 1 && !mode) {
+    if (event.cancelable) event.preventDefault();
+    const touch = event.touches[0];
+    boardScroll.scrollBy(singleTouch.x - touch.clientX,singleTouch.y - touch.clientY);
+    singleTouch = {x:touch.clientX,y:touch.clientY};
+  }
+},{passive:false});
+for (const type of ['touchend','touchcancel']) document.addEventListener(type,event => {
+  if (event.touches.length < 2) pinch = null;
+  if (!event.touches.length) singleTouch = null;
+});
+boardScroll.addEventListener('scroll',renderInk,{passive:true});
+ink.addEventListener('wheel',event => {
+  if (board.hidden) return;
+  event.preventDefault();
+  const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+  boardScroll.scrollBy(event.deltaX * multiplier,event.deltaY * multiplier);
+},{passive:false});
+window.addEventListener('scroll',renderInk,{passive:true});
+window.addEventListener('resize',renderInk);
+window.addEventListener('hashchange',clearInk);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && mode) setMode(mode);
+});
+renderInk();
+
+// Probabilitats del mode 6 de La sort matemàtica.
+const wheelKey = 'guio-ruleta-4tB';
+const defaultRoster = ["Jana B. D.","Sole B. V.","Julen C. R.","Dana C. S.","Emma E. B.","Gerard G. J.","Noa G. D.","Daina I. M.","Alexander M. C.","Jordi M. V.","Tekla M.","Jana M. R.","Jhoan P. S.","Audrey P. R.","Luisa P. C.","Nora S. A.","Martina S. L.","Yael S. V.","Andrea S. C.","Emma S. G.","Carlota S. B.","Mehdi T."];
+const initialWeights = new Map(Object.entries({"Jhoan P. S.":13,"Sole B. V.":13,"Emma E. B.":13,"Alexander M. C.":5,"Luisa P. C.":5}));
+let roster = defaultRoster;
+try {
+  const saved = JSON.parse(localStorage.getItem(wheelKey) || '[]');
+  const original = JSON.parse(localStorage.getItem('la-sort-matematica-v1-lists') || '{}');
+  roster = saved.length ? saved : (original['4t ESO B'] || original['4t B'] || original['4tB'] || original['4t ESO'] || defaultRoster);
+} catch {}
+roster = Array.isArray(roster) ? [...new Set(roster.filter(name => typeof name === 'string' && name.trim()).map(name => name.trim()))] : [];
+const wheelPerson = name => ({name, weight:initialWeights.get(name) ?? 20, visual:1});
+let people = (roster.length ? roster : defaultRoster).map(wheelPerson);
+let picked = null;
+let spinning = false;
+let wheelOpen = false;
+let spinVersion = 0;
+const feedbackButtons = [...$('wheelTurn').querySelectorAll('[data-feedback]')];
+function setWheelOpen(open) {
+  wheelOpen = open;
+  const button = $('rouletteButton');
+  const label = open ? 'Tanca la ruleta de 4t B' : 'Obre la ruleta de 4t B (mode 6)';
+  button.setAttribute('aria-expanded', String(open));
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  if (open) return;
+  spinVersion++;
+  spinning = false;
+  picked = null;
+  for (const id of ['wheelOverlay','wheelTurn','wheelSetup']) $(id).hidden = true;
+}
+let rotation = 0;
+const tau = 2 * Math.PI;
+const colors = ['#195c50','#e7be64','#76a894','#dc784f','#bed2b2','#8eb6b1'];
+const wheelCtx = $('wheelCanvas').getContext('2d');
+let tickAudio;
+let lastTick = -1;
+function enableWheelSound() {
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    tickAudio ??= new Audio();
+    if (tickAudio.state === 'suspended') tickAudio.resume().catch(() => {});
+  } catch {}
+}
+function wheelTick() {
+  if (tickAudio?.state !== 'running') return;
+  const now = tickAudio.currentTime;
+  if (now - lastTick < .055) return;
+  lastTick = now;
+  const oscillator = tickAudio.createOscillator();
+  const gain = tickAudio.createGain();
+  oscillator.type = 'triangle';
+  oscillator.frequency.setValueAtTime(740, now);
+  oscillator.frequency.exponentialRampToValueAtTime(250, now + .035);
+  gain.gain.setValueAtTime(.11, now);
+  gain.gain.exponentialRampToValueAtTime(.001, now + .045);
+  oscillator.connect(gain);
+  gain.connect(tickAudio.destination);
+  oscillator.start(now);
+  oscillator.stop(now + .05);
+}
+function wheelDot(angle, distance, radius, fill) {
+  wheelCtx.beginPath();
+  wheelCtx.arc(360 + distance * Math.cos(angle), 360 + distance * Math.sin(angle), radius, 0, tau);
+  wheelCtx.fillStyle = fill;
+  wheelCtx.fill();
+}
+function drawWheel() {
+  const total = people.reduce((sum, person) => sum + person.visual, 0);
+  wheelCtx.clearRect(0, 0, 720, 720);
+  let angle = rotation;
+  const pegs = [];
+  people.forEach((person, index) => {
+    const span = tau * person.visual / total;
+    pegs.push(angle);
+    wheelCtx.beginPath();
+    wheelCtx.moveTo(360,360);
+    wheelCtx.arc(360,360,326,angle,angle + span);
+    wheelCtx.closePath();
+    wheelCtx.fillStyle = colors[index % colors.length];
+    wheelCtx.fill();
+    wheelCtx.save();
+    wheelCtx.translate(360,360);
+    wheelCtx.rotate(angle + span / 2);
+    wheelCtx.font = 'bold 22px system-ui';
+    wheelCtx.textAlign = 'right';
+    wheelCtx.textBaseline = 'middle';
+    wheelCtx.fillStyle = index % colors.length === 0 ? 'white' : '#132d29';
+    wheelCtx.fillText(person.name,304,0,248);
+    wheelCtx.restore();
+    angle += span;
+  });
+  pegs.forEach(peg => {
+    wheelDot(peg,321,8,'#234741');
+    wheelDot(peg,321,5,'#f7f2d9');
+  });
+  for (let i = 0; i < 36; i++) {
+    const lit = (i + Math.floor(rotation * 5)) % 6 < 3;
+    wheelDot(i * tau / 36,344,8,'#725936');
+    wheelDot(i * tau / 36,344,lit ? 6 : 4,lit ? '#ffdf75' : '#bc9b65');
+  }
+}
+function spinWheel() {
+  if (!wheelOpen || spinning) return;
+  if (!people.length) {
+    $('wheelStudent').textContent = 'No queden noms a la ruleta.';
+    $('wheelTurn').hidden = false;
+    feedbackButtons.forEach(button => { button.disabled = true; });
+    return;
+  }
+  const version = ++spinVersion;
+  enableWheelSound();
+  if ($('wheelTurn').hidden) {
+    $('wheelStudent').textContent = 'Girant…';
+    $('wheelTurn').hidden = false;
+  }
+  spinning = true;
+  picked = null;
+  feedbackButtons.forEach(button => { button.disabled = true; });
+  $('wheelOverlay').hidden = false;
+  $('wheelWinner').hidden = true;
+  const sum = people.reduce((total, person) => total + person.weight, 0);
+  let ticket = Math.random() * sum;
+  const winner = people.find(person => (ticket -= person.weight) < 0) ?? people.at(-1);
+  const total = people.reduce((weight, person) => weight + person.visual, 0);
+  const before = people.slice(0, people.indexOf(winner)).reduce((weight, person) => weight + person.visual, 0);
+  const target = -Math.PI / 2 - tau * (before + winner.visual / 2) / total;
+  const start = rotation;
+  const distance = tau * 5 + ((target - start) % tau + tau) % tau;
+  let share = 0;
+  const pegOffsets = people.map(person => {
+    const offset = tau * share / total;
+    share += person.visual;
+    return offset;
+  });
+  const begun = performance.now();
+  const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 2200;
+  function frame(now) {
+    if (version !== spinVersion) return;
+    const progress = Math.min(1, (now - begun) / duration);
+    const previous = rotation;
+    rotation = start + distance * (1 - (1 - progress) ** 3);
+    const crossed = pegOffsets.some(offset =>
+      Math.floor((previous + offset + Math.PI / 2) / tau) !== Math.floor((rotation + offset + Math.PI / 2) / tau)
+    );
+    if (crossed && duration > 1) wheelTick();
+    drawWheel();
+    if (progress < 1) return requestAnimationFrame(frame);
+    rotation %= tau;
+    $('wheelWinner').textContent = winner.name;
+    $('wheelWinner').hidden = false;
+    setTimeout(() => {
+      if (version !== spinVersion) return;
+      $('wheelOverlay').hidden = true;
+      $('wheelStudent').textContent = 'Ha de contestar: ' + winner.name;
+      $('wheelTurn').hidden = false;
+      feedbackButtons.forEach(button => { button.disabled = false; });
+      picked = winner;
+      spinning = false;
+    }, 1050);
+  }
+  requestAnimationFrame(frame);
+}
+$('rouletteButton').onclick = () => {
+  setWheelOpen(!wheelOpen);
+  if (!wheelOpen) return;
+  if (people.length || roster.length) spinWheel();
+  else {
+    $('wheelNames').value = roster.join('\n');
+    $('wheelSetup').hidden = false;
+    $('wheelNames').focus();
+  }
+};
+$('wheelCancel').onclick = () => setWheelOpen(false);
+$('wheelForm').onsubmit = event => {
+  event.preventDefault();
+  const names = [...new Set($('wheelNames').value.split(/\r?\n/).map(name => name.trim()).filter(Boolean))];
+  if (!names.length) return;
+  roster = names;
+  try { localStorage.setItem(wheelKey, JSON.stringify(names)); } catch {}
+  people = names.map(wheelPerson);
+  $('wheelSetup').hidden = true;
+  spinWheel();
+};
+$('wheelTurn').onclick = event => {
+  const action = event.target.closest('[data-feedback]')?.dataset.feedback;
+  if (!picked || !action) return;
+  if (action === 'delete') people = people.filter(person => person !== picked);
+  if (action === 'good' || action === 'bad') {
+    const factor = action === 'good' ? .25 : 1.5;
+    for (const key of ['weight','visual']) {
+      const total = people.reduce((sum, person) => sum + person[key], 0);
+      const previous = picked[key] / total;
+      const next = Math.min(.995, previous * factor);
+      if (people.length > 1) {
+        for (const person of people) {
+          person[key] = person === picked ? next : person[key] / total * (1 - next) / (1 - previous);
+        }
+      }
+    }
+  }
+  picked = null;
+  spinWheel();
+};
+
+</script></body></html>
