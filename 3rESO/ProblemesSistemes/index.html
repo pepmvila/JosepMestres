@@ -225,6 +225,19 @@ const NOM_JOC = 'Problemes de sistemes · 3r ESO';
 const VIDES = 5;
 const BLOQUEIG_MS = 10 * 60 * 1000;
 const PUNTS_PLANTEJAT = 50, PUNTS_RESOLT = 100;
+// El grup s’envia al full dins del camp «nivell» del connector. Desactivat fins a confirmar
+// que l’Apps Script accepta valors que no siguin facil/mitja/dificil.
+const ENVIA_GRUP = false;
+// Neteja les puntuacions pendents d’enviar que portaven el grup al camp «nivell».
+if (!ENVIA_GRUP) try {
+  for (let i = localStorage.length - 1; i >= 0; i--) {
+    const k = localStorage.key(i);
+    if (!k || !k.startsWith('puntuacions:cua:' + 'problemes-sistemes-3eso' + ':')) continue;
+    const cua = JSON.parse(localStorage.getItem(k) || '{}') || {};
+    for (const id in cua) delete cua[id].nivell;
+    localStorage.setItem(k, JSON.stringify(cua));
+  }
+} catch (e) {}
 // Llista de 3r ESO D per marcar companys (nom i inicial del primer cognom: la pàgina és pública).
 // Si es deixa buida, l’alumnat escriu els noms a mà.
 const ALUMNES_GRUP = [
@@ -735,7 +748,7 @@ const registreLocal = {};
 function desa(punts) {
   if (!st) return;
   st.punts = Math.max(st.punts, punts);
-  if (window.Puntuacions && jugador) Puntuacions.desa(st.p.id, st.punts, st.partida, textGrup().slice(0, 200));
+  if (window.Puntuacions && jugador) Puntuacions.desa(st.p.id, st.punts, st.partida, ENVIA_GRUP ? textGrup().slice(0, 200) : undefined);
   else registreLocal[st.p.id] = Math.max(registreLocal[st.p.id] || 0, st.punts);
 }
 const desaAra = () => { if (window.Puntuacions && jugador) Puntuacions.desaAra(); };
