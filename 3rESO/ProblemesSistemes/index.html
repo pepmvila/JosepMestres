@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problemes de sistemes · 3r ESO</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#101d35;--panel:#fff;--border:#dbe2ec;--ink:#142039;--muted:#52617a;--accent:#2055cb;--cyan:#65e3e0;--gold:#986014;--bad:#a52a3a;--good:#167743;--soft:#f7f9fd;--blau-clar:#edf3ff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:9px 15px;min-height:44px}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{cursor:default;opacity:.6}
+button.primary{background:var(--accent);border-color:var(--accent);color:white;font-weight:700}
+:focus-visible{outline:3px solid #e3a748;outline-offset:2px}
+[hidden]{display:none!important}
+main{max-width:1100px;margin:auto;padding:clamp(14px,3vw,32px)}
+body.keypad-open main{padding-bottom:min(470px,76dvh)}
+@media(min-width:1000px){body.keypad-open main{max-width:1500px;padding-right:410px}}
+.top{color:white;display:flex;align-items:center;gap:16px;margin:0 0 22px}
+.top h1{font-size:clamp(1.85rem,5vw,2.9rem);letter-spacing:-.035em;margin:2px 0;line-height:1.1}
+.eyebrow{color:var(--cyan);letter-spacing:.09em;margin:0;font-weight:700;font-size:.8rem}
+.top .muted{color:#c5d4ed;margin:4px 0 0}
+.mark{display:grid;place-items:center;background:var(--cyan);color:var(--bg);width:48px;height:48px;flex:none;border-radius:14px;transform:rotate(-5deg);font-size:26px;font-weight:850}
+.profile-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.profile-bar .dreta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nota{background:#203350;color:white;border:1px solid #3b5274;border-radius:14px;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nota strong{font-size:1.5rem;color:var(--cyan)}
+.nota small{color:#c5d4ed;line-height:1.35}
+#btn-grup{background:#203350;color:white;border-color:#3b5274;text-align:left;line-height:1.25}
+#btn-grup small{display:block;color:#c5d4ed;font-size:.78rem}
+.guia{margin:0 0 16px;color:#c5d4ed;font-size:.92rem}
+.guia summary{cursor:pointer;color:white;font-weight:700}
+.guia ol{margin:10px 0 0;padding-left:22px}.guia li{margin:4px 0}
+/* Llista de problemes */
+.full{background:white;border-radius:22px;padding:clamp(12px,3vw,26px);box-shadow:0 6px 0 #ffffff16}
+.full h2{margin:0 0 4px;font-size:1.25rem}
+.full>p{margin:0 0 14px;color:var(--muted)}
+.prob{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:start;width:100%;text-align:left;background:white;border:2px solid transparent;border-bottom:1px solid var(--border);border-radius:14px;padding:14px 12px;margin:0;min-height:0;font-size:1.02rem;line-height:1.5}
+.prob:hover:not(:disabled){border-color:var(--accent);background:var(--blau-clar)}
+.prob .num{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--blau-clar);color:var(--accent);font-weight:850}
+.prob .estat{font-size:.85rem;font-weight:700;border-radius:999px;padding:3px 11px;white-space:nowrap;border:1px solid var(--border);background:var(--soft);color:var(--muted)}
+.prob.plantejat .estat{color:var(--gold);border-color:#ead49d;background:#fff4db}
+.prob.resolt{background:#f3fcf7}
+.prob.resolt .num{background:#c9eedb;color:#075234}
+.prob.resolt .estat{color:var(--good);border-color:#9be3c1;background:#effbf5}
+.prob.bloquejat{opacity:.72;cursor:not-allowed}
+.prob.bloquejat .estat{color:var(--bad);border-color:#f0b7bf;background:#fdecee}
+.prob .aclar{display:block;color:var(--muted);font-size:.88rem;font-style:italic;margin-top:4px}
+@media(max-width:620px){.prob{grid-template-columns:auto 1fr}.prob .estat{grid-column:2;justify-self:start}}
+/* Problema */
+.game-hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.game-hud>div{background:#203350;color:white;border:1px solid #3b5274;border-radius:14px;padding:10px 14px}
+.game-hud small{display:block;color:#c5d4ed}
+.game-hud strong{font-size:clamp(1rem,3vw,1.45rem)}
+#hud-vides{color:#ff9ca7;letter-spacing:3px;white-space:nowrap}
+#hud-vides .buit{color:#7f91ad}
+.panel{background:white;border-radius:22px;padding:clamp(14px,3vw,28px);box-shadow:0 6px 0 #ffffff16}
+.bar{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#comptador{margin-left:auto;color:var(--accent);background:#e9effb;border-radius:18px;padding:4px 12px;font-weight:700}
+.passos{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:0;list-style:none}
+.passos li{font-size:13px;padding:3px 10px;border-radius:20px;background:var(--soft);color:var(--muted);border:1px solid var(--border)}
+.passos li.actiu{background:var(--accent);color:white;border-color:var(--accent)}
+.passos li.fet{color:var(--good);border-color:#9be3c1;background:#effbf5}
+.enunciat{font-size:clamp(1.05rem,2.6vw,1.22rem);line-height:1.55;margin:0 0 16px;padding:14px 18px;background:var(--blau-clar);border-radius:14px;border-left:5px solid var(--accent)}
+.enunciat .aclar{display:block;color:var(--muted);font-size:.9rem;font-style:italic;margin-top:6px}
+.bloc{border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:var(--soft)}
+.bloc h3{margin:0 0 8px;font-size:1rem;color:var(--accent)}
+.bloc .ajuda{color:var(--muted);font-size:.92rem;margin:-2px 0 10px}
+.opcions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.opcio{display:grid;gap:4px;text-align:left;background:white;border-width:2px;padding:10px 14px;line-height:1.35}
+.opcio[aria-pressed="true"]{border-color:var(--accent);background:#e7efff;box-shadow:inset 0 0 0 1px var(--accent)}
+.var{font-family:KaTeX_Math,Georgia,serif;font-style:italic;font-weight:700;color:var(--accent);font-size:1.15em}
+.tria-fixa{display:grid;gap:4px;background:white;border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.eqs{display:grid;gap:10px}
+.field{display:flex;align-items:center;gap:10px}
+.field label{min-width:9.5em;font-size:14px;font-weight:700;color:#30415b}
+.eq-input{flex:1;min-width:0;font:20px/1.3 ui-monospace,Menlo,Consolas,monospace;padding:9px 12px;border:2px solid #b6c3d6;border-radius:10px;background:white;color:var(--ink)}
+.eq-input:focus-visible{outline:3px solid #e08c00;outline-offset:2px}
+.eq-input:read-only{background:#eef2f8;color:#30415b}
+.preview{background:white;border:1px dashed #b6c3d6;border-radius:12px;padding:12px;min-height:76px;font-size:22px;overflow-x:auto;text-align:center;margin-top:10px}
+.preview .err{display:block;font-size:.85rem;color:var(--bad);margin-top:6px}
+.sol-fields{display:flex;gap:14px;flex-wrap:wrap}
+.sol-fields .field label{min-width:0;font-size:22px}
+.sol-fields .eq-input{width:180px;flex:none}
+.accions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px;flex-wrap:wrap}
+.missatge{margin:10px 0 0;padding:10px 14px;border-radius:12px;font-size:.98rem}
+.missatge.ok{background:#effbf5;color:#14532d;border:1px solid #9be3c1}
+.missatge.ko{background:#fdecee;color:#7a1d2b;border:1px solid #f0b7bf}
+.missatge.info{background:#fff4db;color:#60410a;border:1px solid #ead49d}
+.final{text-align:center;padding:10px 6px}
+.final .gran{font-size:46px;line-height:1}
+.final h3{margin:8px 0 6px;font-size:1.35rem}
+.final p{margin:0 auto 12px;max-width:62ch}
+/* Diàlegs */
+dialog.dlg{border:0;border-radius:20px;padding:0;width:min(560px,calc(100% - 24px));color:var(--ink);box-shadow:0 20px 80px #000a}
+dialog.dlg::backdrop{background:#080c15cc}
+.dlg .cap{background:var(--accent);color:white;padding:16px 20px}
+.dlg .cap h2{margin:0;font-size:1.2rem}
+.dlg .cos{padding:16px 20px}
+.dlg .cos p{margin:0 0 12px}
+.dlg .botons{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:14px}
+.companys{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;max-height:42dvh;overflow:auto;margin:6px 0 10px}
+.companys label{display:flex;gap:8px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:6px 10px;cursor:pointer}
+.companys label:has(input:checked){border-color:var(--accent);background:#e7efff}
+.xips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.xip{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:white;border-radius:999px;padding:4px 6px 4px 12px;font-weight:600;font-size:.92rem}
+.xip button{min-height:0;padding:0 7px;border:0;border-radius:999px;background:#ffffff33;color:white;line-height:1.5}
+.afegeix{display:flex;gap:8px}
+.afegeix input{flex:1;min-width:0;font:inherit;padding:8px 12px;border:2px solid #b6c3d6;border-radius:10px}
+.avis-error{background:#fdecee;color:#7a1d2b;border:1px solid #f0b7bf;border-radius:14px;padding:12px 16px;margin:0 0 14px}
+/* Teclat flotant */
+#keypad{position:fixed;z-index:30;right:max(12px,calc((100vw - 1100px)/2));bottom:max(12px,env(safe-area-inset-bottom));width:min(360px,calc(100vw - 24px));max-height:80dvh;overflow:auto;background:#203350;color:white;border:1px solid #7586a1;border-radius:18px;box-shadow:0 14px 44px #0008;padding:12px;touch-action:none}
+#keypad .kbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;cursor:move;user-select:none}
+#keypad .kbar button{background:transparent;border:1px solid #657b9e;color:white;border-radius:8px;padding:2px 9px;min-height:0}
+#keypad-field{font-weight:500;color:var(--cyan);font-size:13px;margin-left:6px}
+#keypad-display{overflow:auto;white-space:nowrap;min-height:48px;background:#f2f7ff;color:var(--ink);padding:8px 10px;border-radius:10px;margin-bottom:6px;font-size:20px;text-align:center}
+#keypad-caret{overflow:auto;white-space:pre;color:#dce9ff;font:14px ui-monospace,monospace;min-height:1.4rem;margin-bottom:8px}
+#keypad-caret b{display:inline-block;width:0;border-left:2px solid #65e3e0;height:1em;vertical-align:-.15em}
+.keypad-arrows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #4a5f80}
+.keypad-arrows button{min-height:40px;border:0;border-radius:10px;background:#dbe9ff;color:#142039;font-size:18px;font-weight:700}
+.keypad-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.keypad-grid button{min-height:44px;border:0;border-radius:10px;background:#f2f7ff;color:#142039;font-size:19px;font-weight:700;padding:2px}
+.keypad-grid button:active,.keypad-arrows button:active{transform:translateY(1px)}
+.keypad-grid .kv{font-family:KaTeX_Math,Georgia,serif;font-style:italic;font-size:22px;background:#dcfaf8}
+.keypad-grid .ko{background:#ffe9c2}.keypad-grid .kc{background:#ffd9dd}.keypad-grid .ka{background:#dbe9ff;font-size:16px}
+.keypad-grid .kenter{grid-column:span 5;background:var(--cyan);font-size:17px}
+.kf{display:inline-grid;line-height:.95;font-size:13px}.kf span:first-child{border-bottom:2px solid currentColor}
+.ksq{font-size:16px}.ksq sup{font-size:11px}
+@media(max-width:600px){.field{flex-wrap:wrap}.field label{min-width:0}.game-hud{grid-template-columns:1fr 1fr}.game-hud>div:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="mark" aria-hidden="true">{</div><div><p class="eyebrow">LABORATORI DE MATEMÀTIQUES · 3r ESO D</p><h1>Problemes de sistemes</h1><p class="muted">Tria un problema, digues què són la <i>x</i> i la <i>y</i>, planteja el sistema i resol-lo.</p></div></header>
+
+<p id="carregant" style="color:#c5d4ed">Carregant el joc…</p>
+<p class="avis-error" id="connector-error" hidden>No s’ha pogut carregar el connector de puntuacions. Pots practicar, però no es desarà res.</p>
+
+<section id="home" hidden aria-label="Llista de problemes">
+  <div class="profile-bar">
+    <div id="pt-jugador"></div>
+    <div class="dreta">
+      <button type="button" id="btn-grup"><small>Ho fem en grup amb…</small><span id="grup-text">Individual</span></button>
+      <div class="nota" id="nota"></div>
+    </div>
+  </div>
+  <details class="guia">
+    <summary>Com es juga?</summary>
+    <ol>
+      <li><b>Tria un problema</b> de la llista tocant-lo.</li>
+      <li><b>Què són x i y?</b> Escull una de les opcions. N’hi ha de més còmodes i de més estranyes: totes es poden fer servir, però algunes et compliquen la feina.</li>
+      <li><b>Plantejament.</b> Escriu les dues equacions amb el teclat i toca «Comprova el plantejament». Si el sistema és correcte (o equivalent al bo), guanyes 50 punts.</li>
+      <li><b>Solució.</b> Resol el sistema i escriu quant valen <i>x</i> i <i>y</i>. Si encertes, el problema queda resolt (100 punts).</li>
+    </ol>
+    <p>Cada problema té <b>5 vides</b>. Perds una vida cada vegada que comproves un plantejament o una solució que no són correctes. Si les perds totes, o si surts del problema abans d’acabar-lo, el problema queda <b>bloquejat durant 10 minuts</b>.</p>
+  </details>
+  <div class="full">
+    <h2>Problemes de sistemes d’equacions</h2>
+    <p>Toca un problema per resoldre’l.</p>
+    <div id="llista"></div>
+  </div>
+</section>
+
+<section id="play" hidden>
+  <div class="game-hud">
+    <div><small>Problema</small><strong id="hud-num"></strong></div>
+    <div><small>Vides</small><strong id="hud-vides"></strong></div>
+    <div><small>Punts d’aquest problema</small><strong id="hud-punts"></strong></div>
+  </div>
+  <div class="panel">
+    <div class="bar"><button id="btn-enrere" type="button">← Tots els problemes</button><span id="comptador"></span></div>
+    <ol class="passos" id="passos"><li data-pas="vars">1 · Què són x i y</li><li data-pas="plant">2 · Plantejament</li><li data-pas="sol">3 · Solució</li></ol>
+    <div class="enunciat" id="enunciat"></div>
+    <div id="blocs"></div>
+  </div>
+</section>
+</main>
+
+<dialog class="dlg" id="dlg-sortir">
+  <div class="cap"><h2>Vols sortir d’aquest problema?</h2></div>
+  <div class="cos">
+    <p>Si surts ara, aquest problema quedarà <b>bloquejat durant 10 minuts</b>. Els punts que ja has aconseguit es conserven.</p>
+    <div class="botons"><button type="button" id="sortir-no">Em quedo</button><button type="button" class="primary" id="sortir-si">Surt i bloqueja’l</button></div>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="dlg-grup">
+  <div class="cap"><h2>Amb qui ho feu?</h2></div>
+  <div class="cos">
+    <p>Marca els companys o companyes amb qui treballes avui. Si ho fas sol o sola, no en marquis cap.</p>
+    <div class="companys" id="grup-llista"></div>
+    <div class="xips" id="grup-xips"></div>
+    <div class="afegeix"><input id="grup-nou" type="text" maxlength="40" placeholder="Algú que no surt a la llista? Escriu-ne el nom" autocomplete="off"><button type="button" id="grup-afegeix">Afegeix</button></div>
+    <div class="botons"><button type="button" id="grup-sol">Ho faig sol/a</button><button type="button" class="primary" id="grup-ok">D’acord</button></div>
+  </div>
+</dialog>
+
+<aside id="keypad" aria-label="Teclat per escriure equacions" hidden>
+  <div class="kbar" id="keypad-bar"><strong>Teclat <span id="keypad-field"></span></strong><button id="keypad-close" type="button" aria-label="Amaga el teclat">✕</button></div>
+  <div id="keypad-display" aria-hidden="true"></div>
+  <div id="keypad-caret" aria-hidden="true"></div>
+  <div class="keypad-arrows"><button type="button" data-key="left" aria-label="Mou el cursor a l’esquerra">←</button><button type="button" data-key="right" aria-label="Mou el cursor a la dreta">→</button><button type="button" data-key="up" aria-label="Surt del parèntesi" title="Surt del parèntesi (o del numerador)">↑</button><button type="button" data-key="down" aria-label="Entra al parèntesi següent" title="Entra al parèntesi següent (o al denominador)">↓</button></div>
+  <div class="keypad-grid">
+    <button type="button" data-key="x" class="kv">x</button><button type="button" data-key="y" class="kv">y</button><button type="button" data-key="(" aria-label="Obre el parèntesi">(</button><button type="button" data-key=")" aria-label="Tanca el parèntesi">)</button><button type="button" data-key="delete" class="kc" aria-label="Esborra">⌫</button>
+    <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="frac" aria-label="Fracció"><span class="kf"><span>▢</span><span>▢</span></span></button><button type="button" data-key="clear" class="kc" aria-label="Esborra-ho tot">C</button>
+    <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="·" class="ko" aria-label="Per (multiplicació)">•</button><button type="button" data-key="=" class="ko">=</button>
+    <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="+" class="ko">+</button><button type="button" data-key="−" class="ko" aria-label="Menys">−</button>
+    <button type="button" data-key="0">0</button><button type="button" data-key="," aria-label="Coma decimal">,</button><button type="button" data-key="²" class="ko ksq" aria-label="Al quadrat">▢<sup>2</sup></button><button type="button" data-key="%" class="ko" aria-label="Per cent">%</button><button type="button" data-key="switch" class="ka" aria-label="Canvia de casella" title="Canvia de casella">⇅</button>
+    <button type="button" data-key="enter" class="kenter" id="keypad-enter">Comprova ✓</button>
+  </div>
+</aside>
+
+<script src="https://pepmvila.github.io/jocs-comu/puntuacions.js"></script>
+<script>
+'use strict';
+/* =========================================================
+   Configuració
+   ========================================================= */
+const JOC_ID = 'problemes-sistemes-3eso';
+const NOM_JOC = 'Problemes de sistemes · 3r ESO';
+const VIDES = 5;
+const BLOQUEIG_MS = 10 * 60 * 1000;
+const PUNTS_PLANTEJAT = 50, PUNTS_RESOLT = 100;
+// Llista de 3r ESO D per marcar companys (nom i inicial del primer cognom: la pàgina és pública).
+// Si es deixa buida, l’alumnat escriu els noms a mà.
+const ALUMNES_GRUP = [
+  'Abril M.', 'Ada T.', 'África F.', 'Aina L.', 'Álex M.', 'Arnau P.',
+  'Aroa R.', 'Chadna M.', 'Denis B.', 'Elna G.', 'Gerard A.', 'Irina G.',
+  'Irune H.', 'Joan G.', 'Julen M.', 'Leo D.', 'Maite T.', 'Marcel C.',
+  'Marta V.', 'Micaela S.', 'Miquel Isaac M.', 'Naia B.', 'Noa R.', 'Uxía G.'
+];
+
+/* =========================================================
+   Problemes
+   u, v = incògnites «canòniques» de cada problema.
+   arrels: TOTES les solucions reals del sistema canònic (també les que no tenen sentit).
+   valida(u, v): quines arrels són solucions del problema.
+   opcions: què poden ser x i y; f(u, v) → [x, y].
+   ========================================================= */
+const TOTES = () => true;
+const POSITIVES = (u, v) => u > 0 && v > 0;
+const PROBLEMES = [
+ {titol: 'La Visa', text: 'He rebut el rebut de la Visa i m’han carregat 96 €. Vaig comprar uns pantalons i una camisa. No recordo quan valia cada cosa, però si recordo que els pantalons valien el doble que la camisa. Pots ajudar-me a saber quan valia cada cosa?',
+  arrels: [[32, 64]], valida: TOTES,
+  opcions: [
+   ['el preu de la camisa (€)', 'el preu dels pantalons (€)', (u, v) => [u, v]],
+   ['el preu dels pantalons (€)', 'el preu de la camisa (€)', (u, v) => [v, u]],
+   ['el preu de la camisa (en cèntims)', 'el preu dels pantalons (en cèntims)', (u, v) => [100 * u, 100 * v]],
+   ['el preu de la camisa (€)', 'el preu dels pantalons i la camisa junts (€)', (u, v) => [u, u + v]],
+   ['el preu dels pantalons (€)', 'quant més valen els pantalons que la camisa (€)', (u, v) => [v, v - u]],
+   ['la meitat del preu dels pantalons (€)', 'el preu de la camisa (€)', (u, v) => [v / 2, u]],
+   ['el preu de la camisa (€)', 'el preu dels pantalons (en cèntims)', (u, v) => [u, 100 * v]],
+   ['el preu de dues camises (€)', 'el preu dels pantalons (€)', (u, v) => [2 * u, v]]],
+  final: 'La camisa valia 32 € i els pantalons, 64 €. Entre tots dos fan 96 €, i 64 és el doble de 32.'},
+ {titol: 'El garatge', text: 'En un garatge hi ha 132 vehicles. Si hi ha 494 rodes en total (sense comptar amb les de recanvi). Quantes motos i quants de cotxes hi ha?',
+  arrels: [[17, 115]], valida: TOTES,
+  opcions: [
+   ['el nombre de motos', 'el nombre de cotxes', (u, v) => [u, v]],
+   ['el nombre de cotxes', 'el nombre de motos', (u, v) => [v, u]],
+   ['les rodes de totes les motos', 'les rodes de tots els cotxes', (u, v) => [2 * u, 4 * v]],
+   ['el nombre de cotxes', 'les rodes de totes les motos', (u, v) => [v, 2 * u]],
+   ['el nombre de motos', 'quants cotxes més que motos hi ha', (u, v) => [u, v - u]],
+   ['les rodes de tots els cotxes', 'les rodes de totes les motos', (u, v) => [4 * v, 2 * u]],
+   ['el nombre de motos', 'les rodes de tots els cotxes', (u, v) => [u, 4 * v]],
+   ['el nombre de cotxes', 'el nombre total de vehicles', (u, v) => [v, u + v]]],
+  final: 'Hi ha 17 motos i 115 cotxes. Són 17 + 115 = 132 vehicles i 17 · 2 + 115 · 4 = 34 + 460 = 494 rodes.'},
+ {titol: 'Jerseis i camisetes', text: 'He comprat a un majorista, ja que tinc una botiga, 64 jerseis i 122 camisetes, n’he pagat 5076 €. He de posar-hi uns preus, però no recordo quan valia cada peça, però sí recordo que el preu d’un jersei era 2’5 vegades més car que la camiseta. Quan val un jersei i quan val una camiseta?',
+  arrels: [[18, 45]], valida: TOTES,
+  opcions: [
+   ['el preu d’una camiseta (€)', 'el preu d’un jersei (€)', (u, v) => [u, v]],
+   ['el preu d’un jersei (€)', 'el preu d’una camiseta (€)', (u, v) => [v, u]],
+   ['el que costen les 122 camisetes (€)', 'el que costen els 64 jerseis (€)', (u, v) => [122 * u, 64 * v]],
+   ['el que costen els 64 jerseis (€)', 'el que costen les 122 camisetes (€)', (u, v) => [64 * v, 122 * u]],
+   ['el preu d’una camiseta (en cèntims)', 'el preu d’un jersei (en cèntims)', (u, v) => [100 * u, 100 * v]],
+   ['el preu d’una camiseta (€)', 'quant més car és un jersei que una camiseta (€)', (u, v) => [u, v - u]],
+   ['el preu d’un jersei (€)', 'el preu d’un jersei i una camiseta junts (€)', (u, v) => [v, u + v]],
+   ['el preu d’una camiseta (€)', 'el preu de dos jerseis (€)', (u, v) => [u, 2 * v]]],
+  final: 'Una camiseta val 18 € i un jersei, 45 € (2,5 vegades més). Comprovació: 64 · 45 + 122 · 18 = 2.880 + 2.196 = 5.076 €.'},
+ {titol: 'Dos nombres', text: 'Troba dos nombres que sumats donin 102 i restats 26.',
+  arrels: [[64, 38]], valida: TOTES,
+  opcions: [
+   ['el nombre gran', 'el nombre petit', (u, v) => [u, v]],
+   ['el nombre petit', 'el nombre gran', (u, v) => [v, u]],
+   ['el doble del nombre gran', 'el nombre petit', (u, v) => [2 * u, v]],
+   ['el nombre gran', 'el triple del nombre petit', (u, v) => [u, 3 * v]],
+   ['el nombre gran', 'la meitat del nombre petit', (u, v) => [u, v / 2]],
+   ['la suma dels dos nombres', 'el nombre gran', (u, v) => [u + v, u]],
+   ['el nombre petit', 'la diferència entre els dos nombres', (u, v) => [v, u - v]],
+   ['el nombre gran menys 10', 'el nombre petit', (u, v) => [u - 10, v]]],
+  final: 'Els nombres són 64 i 38: 64 + 38 = 102 i 64 − 38 = 26.'},
+ {titol: 'Peres i plàtans', text: 'He comprat 3 Kg. de peres i 2 Kg. de plàtans que valen 6’7 €. Un altre dia compro 3 Kg. de plàtans i 5 Kg. de peres i me costen 10’80 €. Quan val un Kg. de peres i un Kg. de plàtans?',
+  arrels: [[1.5, 1.1]], valida: TOTES,
+  opcions: [
+   ['el preu d’1 kg de peres (€)', 'el preu d’1 kg de plàtans (€)', (u, v) => [u, v]],
+   ['el preu d’1 kg de plàtans (€)', 'el preu d’1 kg de peres (€)', (u, v) => [v, u]],
+   ['el preu d’1 kg de peres (en cèntims)', 'el preu d’1 kg de plàtans (en cèntims)', (u, v) => [100 * u, 100 * v]],
+   ['el preu de 3 kg de peres (€)', 'el preu de 2 kg de plàtans (€)', (u, v) => [3 * u, 2 * v]],
+   ['el preu d’1 kg de plàtans (en cèntims)', 'el preu d’1 kg de peres (en cèntims)', (u, v) => [100 * v, 100 * u]],
+   ['el preu d’1 kg de peres (€)', 'quant més car és 1 kg de peres que 1 kg de plàtans (€)', (u, v) => [u, u - v]],
+   ['el preu d’1 kg de peres i 1 kg de plàtans junts (€)', 'el preu d’1 kg de plàtans (€)', (u, v) => [u + v, v]],
+   ['el preu de mig kg de peres (€)', 'el preu de mig kg de plàtans (€)', (u, v) => [u / 2, v / 2]]],
+  final: 'El kg de peres val 1,50 € i el de plàtans, 1,10 €. Comprovació: 3 · 1,50 + 2 · 1,10 = 6,70 € i 5 · 1,50 + 3 · 1,10 = 10,80 €.'},
+ {titol: 'El meló', text: 'Hem comprat un kg de meló que costa 4 €. Per pagar-ho hem fet servir monedes de 20 cèntims i de 50. Si en total hem pagat amb 11 monedes, calcula quantes de cada classe hem pagat?',
+  arrels: [[5, 6]], valida: TOTES,
+  opcions: [
+   ['les monedes de 20 cèntims', 'les monedes de 50 cèntims', (u, v) => [u, v]],
+   ['les monedes de 50 cèntims', 'les monedes de 20 cèntims', (u, v) => [v, u]],
+   ['els diners en monedes de 20 cèntims (€)', 'els diners en monedes de 50 cèntims (€)', (u, v) => [0.2 * u, 0.5 * v]],
+   ['els diners en monedes de 20 cèntims (en cèntims)', 'els diners en monedes de 50 cèntims (en cèntims)', (u, v) => [20 * u, 50 * v]],
+   ['les monedes de 20 cèntims', 'els diners en monedes de 50 cèntims (en cèntims)', (u, v) => [u, 50 * v]],
+   ['les monedes de 50 cèntims', 'quantes monedes de 50 més que de 20 hi ha', (u, v) => [v, v - u]],
+   ['el nombre total de monedes', 'les monedes de 20 cèntims', (u, v) => [u + v, u]],
+   ['les monedes de 50 cèntims', 'els diners en monedes de 20 cèntims (€)', (u, v) => [v, 0.2 * u]]],
+  final: 'Hem pagat amb 5 monedes de 20 cèntims (1 €) i 6 monedes de 50 cèntims (3 €): 11 monedes i 4 € en total.'},
+ {titol: 'El terreny', text: 'Calcula les dimensions d’un terreny amb forma rectangular si sabem que la base és tres vegades més gran que l’altura i el perímetre total mesura 64 metres.',
+  arrels: [[8, 24]], valida: TOTES,
+  opcions: [
+   ['l’altura (m)', 'la base (m)', (u, v) => [u, v]],
+   ['la base (m)', 'l’altura (m)', (u, v) => [v, u]],
+   ['l’altura (cm)', 'la base (cm)', (u, v) => [100 * u, 100 * v]],
+   ['la base més l’altura (m)', 'l’altura (m)', (u, v) => [u + v, u]],
+   ['l’altura (m)', 'quant més llarga és la base que l’altura (m)', (u, v) => [u, v - u]],
+   ['la base (m)', 'el doble de l’altura (m)', (u, v) => [v, 2 * u]],
+   ['l’altura (m)', 'la base (dm)', (u, v) => [u, 10 * v]],
+   ['la meitat de la base (m)', 'l’altura (m)', (u, v) => [v / 2, u]]],
+  final: 'El terreny fa 24 m de base i 8 m d’altura. Perímetre: 2 · 24 + 2 · 8 = 64 m.'},
+ {titol: 'En Bernat i el seu pare', text: 'Les edats d’en Bernat i el seu pare sumen 49 anys. D’aquí 10 anys l’edat del pare serà el doble de la d’en Bernat. Calcula quants anys tenen ara.',
+  arrels: [[13, 36]], valida: TOTES,
+  opcions: [
+   ['l’edat d’en Bernat ara', 'l’edat del pare ara', (u, v) => [u, v]],
+   ['l’edat del pare ara', 'l’edat d’en Bernat ara', (u, v) => [v, u]],
+   ['l’edat d’en Bernat d’aquí 10 anys', 'l’edat del pare d’aquí 10 anys', (u, v) => [u + 10, v + 10]],
+   ['l’edat del pare d’aquí 10 anys', 'l’edat d’en Bernat ara', (u, v) => [v + 10, u]],
+   ['l’edat d’en Bernat ara', 'quants anys més que en Bernat té el pare', (u, v) => [u, v - u]],
+   ['l’edat d’en Bernat (en mesos)', 'l’edat del pare (en mesos)', (u, v) => [12 * u, 12 * v]],
+   ['l’edat del pare ara', 'l’edat d’en Bernat d’aquí 10 anys', (u, v) => [v, u + 10]],
+   ['l’edat que tenia en Bernat fa 10 anys', 'l’edat que tenia el pare fa 10 anys', (u, v) => [u - 10, v - 10]]],
+  final: 'En Bernat té 13 anys i el seu pare, 36. Sumen 49, i d’aquí 10 anys en tindran 23 i 46: el pare tindrà el doble.'},
+ {titol: 'Les llanternes', text: 'Un fabricant de llanternes obté un benefici de 0’4 € per cada llanterna que surt de la fàbrica per vendre, però té una pèrdua de 0’8 € per cada llanterna defectuosa que ha de retirar. En una dia ha fabricat 3000 llanternes i ha obtingut uns beneficis nets de 564 €. Quantes llanternes aptes per a la venda i quantes llanternes defectuoses ha fabricat?',
+  arrels: [[2470, 530]], valida: TOTES,
+  opcions: [
+   ['les llanternes aptes', 'les llanternes defectuoses', (u, v) => [u, v]],
+   ['les llanternes defectuoses', 'les llanternes aptes', (u, v) => [v, u]],
+   ['el benefici de les llanternes aptes (€)', 'la pèrdua de les llanternes defectuoses (€)', (u, v) => [0.4 * u, 0.8 * v]],
+   ['les llanternes aptes', 'la pèrdua de les llanternes defectuoses (€)', (u, v) => [u, 0.8 * v]],
+   ['les llanternes defectuoses', 'el benefici de les llanternes aptes (€)', (u, v) => [v, 0.4 * u]],
+   ['les llanternes aptes', 'quantes llanternes aptes més que defectuoses hi ha', (u, v) => [u, u - v]],
+   ['el total de llanternes fabricades', 'les llanternes defectuoses', (u, v) => [u + v, v]],
+   ['els centenars de llanternes aptes', 'els centenars de llanternes defectuoses', (u, v) => [u / 100, v / 100]]],
+  final: 'Ha fabricat 2.470 llanternes aptes i 530 de defectuoses. Benefici: 2.470 · 0,4 − 530 · 0,8 = 988 − 424 = 564 €.'},
+ {titol: 'Les ampolles d’oli', text: 'Una empresa que embotella oli ha omplert 4600 litres en 1400 ampolles de dos i cinc litres. Quantes ampolles de cada classe ha necessitat?',
+  arrels: [[800, 600]], valida: TOTES,
+  opcions: [
+   ['les ampolles de 2 litres', 'les ampolles de 5 litres', (u, v) => [u, v]],
+   ['les ampolles de 5 litres', 'les ampolles de 2 litres', (u, v) => [v, u]],
+   ['els litres que hi ha en ampolles de 2 L', 'els litres que hi ha en ampolles de 5 L', (u, v) => [2 * u, 5 * v]],
+   ['els litres que hi ha en ampolles de 5 L', 'els litres que hi ha en ampolles de 2 L', (u, v) => [5 * v, 2 * u]],
+   ['les ampolles de 2 litres', 'els litres que hi ha en ampolles de 5 L', (u, v) => [u, 5 * v]],
+   ['les ampolles de 5 litres', 'quantes ampolles de 2 L més que de 5 L hi ha', (u, v) => [v, u - v]],
+   ['el total d’ampolles', 'les ampolles de 5 litres', (u, v) => [u + v, v]],
+   ['els centenars d’ampolles de 2 L', 'els centenars d’ampolles de 5 L', (u, v) => [u / 100, v / 100]]],
+  final: 'Ha necessitat 800 ampolles de 2 litres i 600 de 5 litres: 1.400 ampolles i 1.600 + 3.000 = 4.600 litres.'},
+ {titol: 'L’examen tipus test', text: 'Un examen tipus test de 40 preguntes s’avalua de la següent manera: 0’75 punts per cada resposta correcta i −0’25 per cada resposta errònia. Si un alumne ha tret 18 punts, quantes respostes errònies i respostes correctes ha obtingut?',
+  aclariment: 'L’alumne ha contestat totes les preguntes.',
+  arrels: [[28, 12]], valida: TOTES,
+  opcions: [
+   ['les respostes correctes', 'les respostes errònies', (u, v) => [u, v]],
+   ['les respostes errònies', 'les respostes correctes', (u, v) => [v, u]],
+   ['els punts guanyats amb les correctes', 'els punts perduts amb les errònies', (u, v) => [0.75 * u, 0.25 * v]],
+   ['les respostes correctes', 'els punts perduts amb les errònies', (u, v) => [u, 0.25 * v]],
+   ['les respostes errònies', 'els punts guanyats amb les correctes', (u, v) => [v, 0.75 * u]],
+   ['les respostes correctes', 'quantes correctes més que errònies hi ha', (u, v) => [u, u - v]],
+   ['el total de preguntes', 'les respostes errònies', (u, v) => [u + v, v]],
+   ['el percentatge de respostes correctes (%)', 'el percentatge de respostes errònies (%)', (u, v) => [2.5 * u, 2.5 * v]]],
+  final: 'L’alumne ha encertat 28 preguntes i n’ha fallat 12. Puntuació: 28 · 0,75 − 12 · 0,25 = 21 − 3 = 18 punts.'},
+ {titol: 'Les galledes', text: 'Una empresa ha de fabricar un nombre de galledes en un cert nombre de dies. Si fabriquen cada dia 300 galledes, en faltaran 500 i si en fabriquen 320 cada dia, en sobraran 100. Quants dies tenen per fabricar les galledes i quantes n’han de fabricar en total?',
+  arrels: [[30, 9500]], valida: TOTES,
+  opcions: [
+   ['els dies que tenen', 'les galledes que han de fabricar', (u, v) => [u, v]],
+   ['les galledes que han de fabricar', 'els dies que tenen', (u, v) => [v, u]],
+   ['els dies que tenen', 'els centenars de galledes que han de fabricar', (u, v) => [u, v / 100]],
+   ['els centenars de galledes que han de fabricar', 'els dies que tenen', (u, v) => [v / 100, u]],
+   ['els dies que tenen', 'els milers de galledes que han de fabricar', (u, v) => [u, v / 1000]],
+   ['els dies que tenen', 'les galledes que falten per arribar a 10.000', (u, v) => [u, 10000 - v]],
+   ['el doble dels dies que tenen', 'les galledes que han de fabricar', (u, v) => [2 * u, v]],
+   ['les galledes que han de fabricar menys 100', 'els dies que tenen', (u, v) => [v - 100, u]]],
+  final: 'Tenen 30 dies i han de fabricar 9.500 galledes. A 300 per dia en farien 9.000 (en falten 500) i a 320 per dia, 9.600 (en sobren 100).'},
+ {titol: 'La barreja de vins', text: 'Un fabricant de vi ha barrejat dues classes de vi, un de 2’5 €/litre i l’altra de 4 €/litre. Ha obtingut 20 hl d’un vi que costa 3’1 €/l. Quants litres de cada classe de vi ha barrejat?',
+  arrels: [[1200, 800]], valida: TOTES,
+  opcions: [
+   ['els litres del vi de 2,5 €/l', 'els litres del vi de 4 €/l', (u, v) => [u, v]],
+   ['els litres del vi de 4 €/l', 'els litres del vi de 2,5 €/l', (u, v) => [v, u]],
+   ['els hectolitres del vi de 2,5 €/l', 'els hectolitres del vi de 4 €/l', (u, v) => [u / 100, v / 100]],
+   ['els hectolitres del vi de 4 €/l', 'els hectolitres del vi de 2,5 €/l', (u, v) => [v / 100, u / 100]],
+   ['el que costa tot el vi de 2,5 €/l (€)', 'el que costa tot el vi de 4 €/l (€)', (u, v) => [2.5 * u, 4 * v]],
+   ['els litres del vi de 2,5 €/l', 'quants litres més hi ha del vi barat que del car', (u, v) => [u, u - v]],
+   ['els litres del vi de 4 €/l', 'els litres totals de la barreja', (u, v) => [v, u + v]],
+   ['els litres del vi de 2,5 €/l', 'els hectolitres del vi de 4 €/l', (u, v) => [u, v / 100]]],
+  final: 'Ha barrejat 1.200 litres del vi de 2,5 €/l i 800 litres del de 4 €/l. Són 2.000 litres (20 hl) que valen 3.000 + 3.200 = 6.200 €, és a dir, 3,1 €/l.'},
+ {titol: 'El petroli', text: 'Una empresa de refinatge compra petroli a dos països diferents que anomenem A i B. Comprant 500 barrils al país A i 1.500 al país B el preu mig del barril de cru és de 17 Dòlars. Comprant 1.000 barrils al país A i 1.000 barrils al país B el preu mig del barril de cru és de 18 Dòlars. Quant costa el barril del país A i quant el barril del país B?',
+  arrels: [[20, 16]], valida: TOTES,
+  opcions: [
+   ['el preu d’un barril del país A ($)', 'el preu d’un barril del país B ($)', (u, v) => [u, v]],
+   ['el preu d’un barril del país B ($)', 'el preu d’un barril del país A ($)', (u, v) => [v, u]],
+   ['el que costen 500 barrils del país A ($)', 'el que costen 1.500 barrils del país B ($)', (u, v) => [500 * u, 1500 * v]],
+   ['el preu d’un barril del país A (en cèntims)', 'el preu d’un barril del país B (en cèntims)', (u, v) => [100 * u, 100 * v]],
+   ['el preu d’un barril del país A ($)', 'quant més car és el barril d’A que el de B ($)', (u, v) => [u, u - v]],
+   ['el preu d’un barril del país B ($)', 'el preu d’un barril d’A i un de B junts ($)', (u, v) => [v, u + v]],
+   ['el que costen 1.000 barrils del país A ($)', 'el que costen 1.000 barrils del país B ($)', (u, v) => [1000 * u, 1000 * v]],
+   ['el preu d’un barril del país B ($)', 'el preu d’un barril del país A (en cèntims)', (u, v) => [v, 100 * u]]],
+  final: 'El barril del país A costa 20 $ i el del país B, 16 $. Comprovació: (500 · 20 + 1.500 · 16) : 2.000 = 34.000 : 2.000 = 17 $ i (1.000 · 20 + 1.000 · 16) : 2.000 = 18 $.'},
+ {titol: 'L’abric i la camisa', text: 'La Neus ha comprat un abric amb un descompte del 10% i una camisa amb un descompte del 20%. Si ha pagat 56’2 € i originalment valia tot plegat 65 €. Quin era el preu de cada peça de roba?',
+  arrels: [[42, 23]], valida: TOTES,
+  opcions: [
+   ['el preu original de l’abric (€)', 'el preu original de la camisa (€)', (u, v) => [u, v]],
+   ['el preu original de la camisa (€)', 'el preu original de l’abric (€)', (u, v) => [v, u]],
+   ['el que ha pagat per l’abric (€)', 'el que ha pagat per la camisa (€)', (u, v) => [0.9 * u, 0.8 * v]],
+   ['el descompte de l’abric (€)', 'el descompte de la camisa (€)', (u, v) => [0.1 * u, 0.2 * v]],
+   ['el preu original de l’abric (€)', 'el que ha pagat per la camisa (€)', (u, v) => [u, 0.8 * v]],
+   ['el que ha pagat per l’abric (€)', 'el preu original de la camisa (€)', (u, v) => [0.9 * u, v]],
+   ['el preu original de l’abric (en cèntims)', 'el preu original de la camisa (en cèntims)', (u, v) => [100 * u, 100 * v]],
+   ['el preu original de la camisa (€)', 'quant més valia l’abric que la camisa (€)', (u, v) => [v, u - v]]],
+  final: 'L’abric valia 42 € i la camisa, 23 € (65 € en total). Amb els descomptes, la Neus ha pagat 37,80 € + 18,40 € = 56,20 €.'},
+ {titol: 'El trapezi', text: 'La base gran d’un trapezi mesura 4 cm més que la petita. Si l’altura mesura 6 cm i l’àrea 72 cm². Quant mesuren les bases?',
+  arrels: [[10, 14]], valida: TOTES,
+  opcions: [
+   ['la base petita (cm)', 'la base gran (cm)', (u, v) => [u, v]],
+   ['la base gran (cm)', 'la base petita (cm)', (u, v) => [v, u]],
+   ['la base petita (mm)', 'la base gran (mm)', (u, v) => [10 * u, 10 * v]],
+   ['la suma de les dues bases (cm)', 'la base petita (cm)', (u, v) => [u + v, u]],
+   ['la base petita (cm)', 'la diferència entre les dues bases (cm)', (u, v) => [u, v - u]],
+   ['la base gran (cm)', 'la mitjana de les dues bases (cm)', (u, v) => [v, (u + v) / 2]],
+   ['la meitat de la base petita (cm)', 'la meitat de la base gran (cm)', (u, v) => [u / 2, v / 2]],
+   ['la base gran (cm)', 'la base petita (mm)', (u, v) => [v, 10 * u]]],
+  final: 'La base petita mesura 10 cm i la gran, 14 cm. Àrea: (14 + 10) · 6 : 2 = 72 cm².'},
+ {titol: 'Els dos trens', text: 'Un tren que circula a 80 Km/h porta una avantatge de 200 Km a un altre que va a 120 Km/h. Quan trigarà el segon a atrapar al primer i quina distància haurà recorregut?',
+  arrels: [[5, 600]], valida: TOTES,
+  opcions: [
+   ['el temps que triga a atrapar-lo (h)', 'la distància que recorre el segon tren (km)', (u, v) => [u, v]],
+   ['la distància que recorre el segon tren (km)', 'el temps que triga a atrapar-lo (h)', (u, v) => [v, u]],
+   ['el temps que triga a atrapar-lo (min)', 'la distància que recorre el segon tren (km)', (u, v) => [60 * u, v]],
+   ['el temps que triga a atrapar-lo (h)', 'la distància que recorre el primer tren (km)', (u, v) => [u, v - 200]],
+   ['la distància que recorre el primer tren (km)', 'el temps que triga a atrapar-lo (h)', (u, v) => [v - 200, u]],
+   ['el temps que triga a atrapar-lo (h)', 'la distància que recorre el segon tren (m)', (u, v) => [u, 1000 * v]],
+   ['el temps que triga a atrapar-lo (min)', 'la distància que recorre el primer tren (km)', (u, v) => [60 * u, v - 200]],
+   ['la distància que recorre el segon tren (km)', 'el temps que triga a atrapar-lo (min)', (u, v) => [v, 60 * u]]],
+  final: 'El segon tren atrapa el primer al cap de 5 hores. Haurà recorregut 120 · 5 = 600 km (el primer, 80 · 5 = 400 km, més els 200 km d’avantatge).'},
+ {titol: 'Les dues xifres', text: 'La suma de les dues xifres d’un nombre val 11. Si invertim les xifres resulta un altre nombre igual al triple de l’anterior més 5. De quin nombre es tracta?',
+  arrels: [[2, 9]], valida: TOTES,
+  opcions: [
+   ['la xifra de les desenes', 'la xifra de les unitats', (u, v) => [u, v]],
+   ['la xifra de les unitats', 'la xifra de les desenes', (u, v) => [v, u]],
+   ['el que val la xifra de les desenes dins el nombre (ex.: en 47 val 40)', 'la xifra de les unitats', (u, v) => [10 * u, v]],
+   ['la xifra de les desenes', 'el nombre inicial', (u, v) => [u, 10 * u + v]],
+   ['el nombre inicial', 'el nombre amb les xifres invertides', (u, v) => [10 * u + v, 10 * v + u]],
+   ['la xifra de les unitats', 'el nombre amb les xifres invertides', (u, v) => [v, 10 * v + u]],
+   ['la xifra de les desenes', 'quant més gran és la xifra de les unitats que la de les desenes', (u, v) => [u, v - u]],
+   ['el nombre amb les xifres invertides', 'la xifra de les desenes', (u, v) => [10 * v + u, u]]],
+  final: 'El nombre és 29: 2 + 9 = 11 i, si girem les xifres, surt 92 = 3 · 29 + 5.'},
+ {titol: 'Diferència de quadrats', text: 'Calcula dos nombres la diferència dels quals és 6 i la diferència dels seus quadrats és 120.',
+  arrels: [[13, 7]], valida: TOTES,
+  opcions: [
+   ['el nombre gran', 'el nombre petit', (u, v) => [u, v]],
+   ['el nombre petit', 'el nombre gran', (u, v) => [v, u]],
+   ['el nombre gran', 'la suma dels dos nombres', (u, v) => [u, u + v]],
+   ['la suma dels dos nombres', 'la diferència dels dos nombres', (u, v) => [u + v, u - v]],
+   ['el nombre petit', 'la suma dels dos nombres', (u, v) => [v, u + v]],
+   ['el nombre gran', 'el doble del nombre petit', (u, v) => [u, 2 * v]],
+   ['el nombre petit', 'el nombre gran menys 6', (u, v) => [v, u - 6]],
+   ['la meitat del nombre gran', 'la meitat del nombre petit', (u, v) => [u / 2, v / 2]]],
+  final: 'Els nombres són 13 i 7: 13 − 7 = 6 i 13² − 7² = 169 − 49 = 120.'},
+ {titol: 'Els interessos', text: 'Uns diners en un banc durant un any han produït uns interessos de 400 €. S’hagués obtingut els mateixos interessos si hi haguéssim posat 5000 € més amb un rèdit anual disminuït un 4%. Quin és el capital posat i quin % de rèdit ens han donat?',
+  aclariment: 'El rèdit nou és 4 punts més baix: per exemple, si fos del 10 %, passaria al 6 %.',
+  arrels: [[5000, 8], [-10000, -4]], valida: POSITIVES,
+  opcions: [
+   ['el capital (€)', 'el rèdit (%)', (u, v) => [u, v]],
+   ['el rèdit (%)', 'el capital (€)', (u, v) => [v, u]],
+   ['el capital (€)', 'el rèdit en tant per u (ex.: 5 % → 0,05)', (u, v) => [u, v / 100]],
+   ['el capital (en milers d’€)', 'el rèdit (%)', (u, v) => [u / 1000, v]],
+   ['el capital nou, amb els 5000 € de més (€)', 'el rèdit nou (%)', (u, v) => [u + 5000, v - 4]],
+   ['el capital (€)', 'el rèdit nou, el 4 % més baix (%)', (u, v) => [u, v - 4]],
+   ['el rèdit en tant per u (ex.: 5 % → 0,05)', 'el capital (€)', (u, v) => [v / 100, u]],
+   ['el capital nou, amb els 5000 € de més (€)', 'el rèdit (%)', (u, v) => [u + 5000, v]]],
+  final: 'El capital era de 5.000 € al 8 %: 5.000 · 0,08 = 400 €. Amb 10.000 € al 4 % també surten 10.000 · 0,04 = 400 €.'},
+ {titol: 'La parcel·la i el jardí', text: 'En una parcel·la de forma rectangular que fa 56 metres de perímetre s’hi construeix un jardí, també rectangular, envoltat per un camí de 2 metres d’ample. Calcula les dimensions de la parcel·la sabent que el jardí té 96 m² de superfície.',
+  arrels: [[16, 12], [12, 16]], valida: TOTES,
+  opcions: [
+   ['la llargada de la parcel·la (m)', 'l’amplada de la parcel·la (m)', (u, v) => [u, v]],
+   ['un costat del jardí (m)', 'l’altre costat del jardí (m)', (u, v) => [u - 4, v - 4]],
+   ['un costat de la parcel·la (m)', 'l’altre costat del jardí (m)', (u, v) => [u, v - 4]],
+   ['la llargada de la parcel·la (dm)', 'l’amplada de la parcel·la (dm)', (u, v) => [10 * u, 10 * v]],
+   ['la suma de dos costats seguits de la parcel·la (m)', 'un costat de la parcel·la (m)', (u, v) => [u + v, u]],
+   ['un costat del jardí (m)', 'l’altre costat de la parcel·la (m)', (u, v) => [u - 4, v]],
+   ['un costat de la parcel·la (m)', 'quant més llarg és aquest costat que l’altre (m)', (u, v) => [u, u - v]],
+   ['la meitat de la llargada de la parcel·la (m)', 'la meitat de l’amplada de la parcel·la (m)', (u, v) => [u / 2, v / 2]]],
+  final: 'La parcel·la fa 16 m × 12 m (perímetre: 2 · 16 + 2 · 12 = 56 m). El jardí fa 12 m × 8 m = 96 m².'}
+].map((p, i) => ({...p, id: 'p' + String(i + 1).padStart(2, '0'), n: i + 1, opcions: p.opcions.map(([x, y, f], k) => ({k, x, y, f}))}));
+
+/* =========================================================
+   Utilitats
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const barreja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const tex = (s, display = false) => window.katex ? katex.renderToString(s, {throwOnError: false, strict: false, displayMode: display}) : esc(s);
+const llegeixLS = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const guardaLS = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+/* =========================================================
+   Lector d’expressions: + − · / ^ ² % parèntesis, x i y,
+   multiplicació implícita (2x, 3(x+1)), coma decimal.
+   ========================================================= */
+const BOX = '{\\color{#9aa7bb}\\square}';
+function tokenitza(s) {
+  const t = []; let i = 0;
+  s = String(s).replace(/[−–]/g, '-').replace(/[·×•]/g, '*').replace(/[:÷]/g, '/');
+  while (i < s.length) {
+    const ch = s[i];
+    if (/\s/.test(ch)) { i++; continue; }
+    if (/[0-9]/.test(ch) || (/[,.'’]/.test(ch) && /[0-9]/.test(s[i + 1] || ''))) {
+      let j = i; while (j < s.length && /[0-9]/.test(s[j])) j++;
+      let ent = s.slice(i, j), dec = '';
+      // punt com a separador de milers: 1.500, 10.000
+      while (s[j] === '.' && /^[0-9]{3}(?![0-9])/.test(s.slice(j + 1)) && ent.length && !dec) { ent += s.slice(j + 1, j + 4); j += 4; }
+      if (/[,.'’]/.test(s[j] || '') && /[0-9]/.test(s[j + 1] || '')) { j++; const k = j; while (j < s.length && /[0-9]/.test(s[j])) j++; dec = s.slice(k, j); }
+      if (/[,.'’]/.test(s[j] || '') && /[0-9]/.test(s[j + 1] || '')) throw Error('Hi ha un nombre amb dues comes.');
+      t.push({k: 'num', v: Number((ent || '0') + (dec ? '.' + dec : '')), ent: ent || '0', dec}); i = j; continue;
+    }
+    if (/[,.'’]/.test(ch)) throw Error('Després de la coma hi ha d’anar un nombre.');
+    if (/[xyXY]/.test(ch)) { t.push({k: 'var', v: ch.toLowerCase()}); i++; continue; }
+    if (ch === '□') { t.push({k: 'box'}); i++; continue; }
+    if (ch === '²') { t.push({k: 'sq'}); i++; continue; }
+    if ('+-*/()=^%'.includes(ch)) { t.push({k: ch}); i++; continue; }
+    throw Error(`No entenc el símbol «${ch}». Fes servir el teclat.`);
+  }
+  return t;
+}
+// Retorna una llista de membres (separats per =). Cada membre és un node.
+function analitza(src, tolerant) {
+  const toks = tokenitza(src); let p = 0;
+  const peek = () => toks[p], next = () => toks[p++];
+  function primari() {
+    const t = next();
+    if (!t) throw Error('L’expressió està incompleta.');
+    if (t.k === 'num') return {t: 'num', v: t.v, ent: t.ent, dec: t.dec};
+    if (t.k === 'var') return {t: 'var', v: t.v};
+    if (t.k === 'box') return {t: 'box'};
+    if (t.k === '(') {
+      if (peek() && peek().k === ')') throw Error('Hi ha un parèntesi buit.');
+      const e = expr(); const c = next();
+      if (!c || c.k !== ')') throw Error('Falta tancar un parèntesi.');
+      return {t: 'par', a: e};
+    }
+    if (t.k === ')') throw Error('Sobra un parèntesi de tancament.');
+    if (t.k === '=') throw Error('Falta alguna cosa abans del signe =.');
+    throw Error('Hi ha un signe en un lloc on no toca.');
+  }
+  function postfix() {
+    let a = primari();
+    while (peek() && (peek().k === '%' || peek().k === 'sq')) a = next().k === '%' ? {t: 'pct', a} : {t: 'pow', a, b: {t: 'num', v: 2, ent: '2', dec: ''}};
+    return a;
+  }
+  function factor() {
+    const t = peek();
+    if (t && (t.k === '-' || t.k === '+')) { next(); const a = factor(); return t.k === '-' ? {t: 'neg', a} : a; }
+    const a = postfix();
+    if (peek() && peek().k === '^') { next(); if (!peek()) throw Error('Falta l’exponent.'); return {t: 'pow', a, b: factor()}; }
+    return a;
+  }
+  function terme() {
+    let a = factor();
+    while (peek()) {
+      const t = peek();
+      if (t.k === '*') { next(); if (!peek()) throw Error('Falta alguna cosa després del signe per.'); a = {t: 'mul', a, b: factor(), exp: true}; continue; }
+      if (t.k === '/') { next(); if (!peek()) throw Error('Falta el denominador.'); a = {t: 'div', a, b: factor()}; continue; }
+      if (t.k === 'var' || t.k === '(' || t.k === 'box') { a = {t: 'mul', a, b: factor(), exp: false}; continue; }
+      if (t.k === 'num') throw Error('Falta un signe entre dos nombres (o el nombre ha d’anar davant de la lletra: 2x).');
+      break;
+    }
+    return a;
+  }
+  function expr() {
+    let a = terme();
+    while (peek() && (peek().k === '+' || peek().k === '-')) {
+      const op = next().k;
+      if (!peek() || peek().k === '=' || peek().k === ')') throw Error(`Falta alguna cosa després del signe ${op === '-' ? '−' : '+'}.`);
+      a = {t: op === '+' ? 'add' : 'sub', a, b: terme()};
+    }
+    return a;
+  }
+  if (!toks.length) throw Error('Escriu una equació.');
+  const membres = [];
+  if (tolerant && toks[0].k === '=') toks.unshift({k: 'box'});
+  membres.push(expr());
+  while (peek() && peek().k === '=') {
+    next();
+    if (!peek()) { if (tolerant) { membres.push({t: 'box'}); break; } throw Error('Falta el segon membre de l’equació.'); }
+    membres.push(expr());
+  }
+  if (peek()) throw Error(peek().k === ')' ? 'Sobra un parèntesi de tancament.' : 'Hi ha alguna cosa que no s’entén.');
+  return membres;
+}
+function avalua(n, x, y) {
+  switch (n.t) {
+    case 'num': return n.v;
+    case 'var': return n.v === 'x' ? x : y;
+    case 'par': return avalua(n.a, x, y);
+    case 'neg': return -avalua(n.a, x, y);
+    case 'add': return avalua(n.a, x, y) + avalua(n.b, x, y);
+    case 'sub': return avalua(n.a, x, y) - avalua(n.b, x, y);
+    case 'mul': return avalua(n.a, x, y) * avalua(n.b, x, y);
+    case 'div': return avalua(n.a, x, y) / avalua(n.b, x, y);
+    case 'pow': return Math.pow(avalua(n.a, x, y), avalua(n.b, x, y));
+    case 'pct': return avalua(n.a, x, y) / 100;
+    default: return NaN;
+  }
+}
+function variables(n, s = new Set()) {
+  if (n.t === 'var') s.add(n.v);
+  for (const k of ['a', 'b']) if (n[k]) variables(n[k], s);
+  return s;
+}
+const sensePar = n => n.t === 'par' ? n.a : n;
+const comencaAmbNombre = n => n.t === 'num' || ((n.t === 'pow' || n.t === 'pct' || n.t === 'mul' || n.t === 'div') && comencaAmbNombre(n.a));
+function aTex(n) {
+  switch (n.t) {
+    case 'num': return n.ent.replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace(/\./g, '{.}') + (n.dec ? '{,}' + n.dec : '');
+    case 'var': return n.v;
+    case 'box': return BOX;
+    case 'par': return '\\left(' + aTex(n.a) + '\\right)';
+    case 'neg': return '-' + aTex(n.a);
+    case 'add': return aTex(n.a) + ' + ' + aTex(n.b);
+    case 'sub': return aTex(n.a) + ' - ' + aTex(n.b);
+    case 'mul': return aTex(n.a) + (n.exp || comencaAmbNombre(n.b) || n.b.t === 'neg' ? ' \\cdot ' : '') + aTex(n.b);
+    case 'div': return '\\frac{' + aTex(sensePar(n.a)) + '}{' + aTex(sensePar(n.b)) + '}';
+    case 'pow': return (['num', 'var', 'par', 'box'].includes(n.a.t) ? aTex(n.a) : '{' + aTex(n.a) + '}') + '^{' + aTex(sensePar(n.b)) + '}';
+    case 'pct': return aTex(n.a) + '\\,\\%';
+    default: return '';
+  }
+}
+// Equació definitiva: {L, R, vars}
+function llegeixEquacio(src) {
+  const m = analitza(src, false);
+  if (m.length === 1) throw Error('Falta el signe =.');
+  if (m.length > 2) throw Error('Hi ha més d’un signe =.');
+  return {L: m[0], R: m[1], vars: variables({t: 'sub', a: m[0], b: m[1]})};
+}
+function llegeixNombre(src) {
+  const m = analitza(src, false);
+  if (m.length !== 1) throw Error('Escriu només un nombre.');
+  if (variables(m[0]).size) throw Error('Escriu un nombre, sense x ni y.');
+  const v = avalua(m[0], 0, 0);
+  if (!Number.isFinite(v)) throw Error('Aquest nombre no es pot calcular.');
+  return v;
+}
+// Vista prèvia tolerant mentre s’escriu
+function texTolerant(src, buit = BOX) {
+  let s = String(src || '');
+  if (!s.trim()) return buit;
+  s = s.replace(/\(\s*\)/g, '(□)');
+  if (/[+\-−*·/=(^]\s*$/.test(s)) s += '□';
+  const obert = (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length;
+  if (obert > 0) s += ')'.repeat(obert);
+  try { return analitza(s, true).map(aTex).join(' = '); }
+  catch (e) { return '\\text{' + s.replace(/[\\{}$&#^_%~]/g, '') + '}'; }
+}
+
+/* =========================================================
+   Comprovació d’equivalència
+   El sistema de l’alumne és equivalent si:
+   1) totes les solucions del sistema bo el compleixen,
+   2) no són solucions «dobles» (equacions independents en aquells punts),
+   3) no té cap altra solució real (cerca amb Newton des de molts punts).
+   ========================================================= */
+function comprovaEquivalencia(eqs, solucions) {
+  const F = (x, y) => eqs.map(e => avalua(e.L, x, y) - avalua(e.R, x, y));
+  const escala = eqs.map(e => Math.max(1, ...solucions.map(([x, y]) => Math.max(Math.abs(avalua(e.L, x, y)), Math.abs(avalua(e.R, x, y))))));
+  const G = (x, y) => F(x, y).map((v, i) => v / escala[i]);
+  const J = (x, y) => {
+    const hx = 1e-6 * Math.max(1, Math.abs(x)), hy = 1e-6 * Math.max(1, Math.abs(y));
+    const a = G(x + hx, y), b = G(x - hx, y), c = G(x, y + hy), d = G(x, y - hy);
+    return [[(a[0] - b[0]) / (2 * hx), (c[0] - d[0]) / (2 * hy)], [(a[1] - b[1]) / (2 * hx), (c[1] - d[1]) / (2 * hy)]];
+  };
+  for (const [x, y] of solucions) {
+    const g = G(x, y);
+    if (!g.every(v => Number.isFinite(v) && Math.abs(v) < 1e-7)) return false;
+    const [[a, b], [c, d]] = J(x, y), n1 = Math.hypot(a, b), n2 = Math.hypot(c, d);
+    if (!(n1 > 0 && n2 > 0) || Math.abs(a * d - b * c) < 1e-6 * n1 * n2) return false;
+  }
+  const Sx = 3 * Math.max(1, ...solucions.map(s => Math.abs(s[0]))), Sy = 3 * Math.max(1, ...solucions.map(s => Math.abs(s[1])));
+  const conegut = (x, y) => solucions.some(([a, b]) => Math.abs(x - a) <= 1e-5 * Math.max(1, Math.abs(a)) && Math.abs(y - b) <= 1e-5 * Math.max(1, Math.abs(b)));
+  const N = 10;
+  for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) {
+    let x = -Sx + 2 * Sx * i / N + 0.0137 * Sx, y = -Sy + 2 * Sy * j / N + 0.0219 * Sy;
+    let g = G(x, y), r = Math.hypot(...g);
+    if (!Number.isFinite(r)) continue;
+    for (let it = 0; it < 60 && r > 1e-12; it++) {
+      const [[a, b], [c, d]] = J(x, y), det = a * d - b * c;
+      if (!Number.isFinite(det) || Math.abs(det) < 1e-300) break;
+      const dx = (g[0] * d - b * g[1]) / det, dy = (a * g[1] - c * g[0]) / det;
+      let t = 1, ok = false;
+      while (t > 1e-4) {
+        const nx = x - t * dx, ny = y - t * dy, ng = G(nx, ny), nr = Math.hypot(...ng);
+        if (Number.isFinite(nr) && nr < r) { x = nx; y = ny; g = ng; r = nr; ok = true; break; }
+        t /= 2;
+      }
+      if (!ok) break;
+    }
+    if (r < 1e-10 && Number.isFinite(x) && Number.isFinite(y) && !conegut(x, y)) return false;
+  }
+  return true;
+}
+
+/* =========================================================
+   Estat
+   ========================================================= */
+let jugador = null, st = null, ultimaVista = 'home';
+const qui = () => (jugador && !jugador.convidat && jugador.correu) || 'convidat';
+const clauBloq = () => 'sist3d:bloq:' + qui();
+const clauEnCurs = () => 'sist3d:encurs:' + qui();
+const clauGrup = () => 'sist3d:grup:' + qui();
+function bloquejos() { try { return JSON.parse(llegeixLS(clauBloq()) || '{}') || {}; } catch (e) { return {}; } }
+function bloqueigRestant(pid) { const t = bloquejos()[pid]; return t && t > Date.now() ? t - Date.now() : 0; }
+function bloqueja(pid) { const b = bloquejos(); b[pid] = Date.now() + BLOQUEIG_MS; for (const k in b) if (b[k] < Date.now()) delete b[k]; guardaLS(clauBloq(), JSON.stringify(b)); }
+let grup = [];
+function carregaGrup() { try { grup = JSON.parse(llegeixLS(clauGrup()) || '[]') || []; } catch (e) { grup = []; } }
+const textGrup = () => grup.length ? 'Amb: ' + grup.join(', ') : 'Individual';
+const record = pid => window.Puntuacions && jugador ? Puntuacions.record(pid) : (registreLocal[pid] || 0);
+const registreLocal = {};
+function desa(punts) {
+  if (!st) return;
+  st.punts = Math.max(st.punts, punts);
+  if (window.Puntuacions && jugador) Puntuacions.desa(st.p.id, st.punts, st.partida, textGrup().slice(0, 200));
+  else registreLocal[st.p.id] = Math.max(registreLocal[st.p.id] || 0, st.punts);
+}
+const desaAra = () => { if (window.Puntuacions && jugador) Puntuacions.desaAra(); };
+
+/* =========================================================
+   Llista de problemes
+   ========================================================= */
+function mostra(id) {
+  for (const s of ['home', 'play']) $(s).hidden = s !== id;
+  ultimaVista = id;
+  if (id !== 'play') kpClose();
+  window.scrollTo({top: 0});
+}
+function pintaLlista() {
+  let resolts = 0, plantejats = 0;
+  $('llista').replaceChildren(...PROBLEMES.map(p => {
+    const r = record(p.id), bloq = bloqueigRestant(p.id);
+    if (r >= PUNTS_RESOLT) resolts++; else if (r >= PUNTS_PLANTEJAT) plantejats++;
+    const estat = bloq ? '🔒 Bloquejat ' + mmss(bloq) : r >= PUNTS_RESOLT ? '✓ Resolt' : r >= PUNTS_PLANTEJAT ? '½ Plantejat' : 'Pendent';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'prob' + (r >= PUNTS_RESOLT ? ' resolt' : r >= PUNTS_PLANTEJAT ? ' plantejat' : '') + (bloq ? ' bloquejat' : '');
+    b.dataset.pid = p.id;
+    b.setAttribute('aria-disabled', String(!!bloq));
+    b.innerHTML = `<span class="num">${p.n}</span><span>${esc(p.text)}${p.aclariment ? `<span class="aclar">Aclariment: ${esc(p.aclariment)}</span>` : ''}</span><span class="estat">${estat}</span>`;
+    return b;
+  }));
+  $('nota').innerHTML = `<strong>${resolts}</strong><small>resolts de ${PROBLEMES.length}<br>${plantejats} més amb el plantejament fet</small>`;
+  $('grup-text').textContent = textGrup();
+}
+$('llista').addEventListener('click', e => {
+  const b = e.target.closest('.prob'); if (!b) return;
+  const p = PROBLEMES.find(q => q.id === b.dataset.pid), bloq = bloqueigRestant(p.id);
+  if (bloq) { b.querySelector('.estat').animate([{transform: 'translateX(0)'}, {transform: 'translateX(-6px)'}, {transform: 'translateX(6px)'}, {transform: 'translateX(0)'}], {duration: 260}); return; }
+  entraProblema(p);
+});
+setInterval(() => {
+  if (!$('home').hidden) for (const b of $('llista').querySelectorAll('.prob.bloquejat')) {
+    const bloq = bloqueigRestant(b.dataset.pid);
+    if (!bloq) { pintaLlista(); break; }
+    b.querySelector('.estat').textContent = '🔒 Bloquejat ' + mmss(bloq);
+  }
+  if (st && st.fase === 'perdut' && $('compte-enrere')) $('compte-enrere').textContent = mmss(bloqueigRestant(st.p.id));
+}, 1000);
+
+/* =========================================================
+   Un problema
+   ========================================================= */
+function entraProblema(p) {
+  st = {p, partida: window.Puntuacions && jugador ? Puntuacions.novaPartida() : String(Date.now()), vides: VIDES, fase: 'vars', opcio: null, ordre: barreja(p.opcions), punts: 0, missatge: null, eq: ['', ''], sol: ['', ''], triada: null};
+  guardaLS(clauEnCurs(), p.id);
+  desa(0);
+  mostra('play');
+  pinta();
+}
+const enCurs = () => st && ['vars', 'plant', 'sol'].includes(st.fase);
+function surtProblema() {
+  if (enCurs()) { $('dlg-sortir').showModal(); return; }
+  tancaProblema();
+}
+function tancaProblema() {
+  if (enCurs()) { bloqueja(st.p.id); desa(st.punts); }
+  desaAra();
+  guardaLS(clauEnCurs(), null);
+  st = null;
+  pintaLlista();
+  mostra('home');
+}
+$('btn-enrere').addEventListener('click', surtProblema);
+$('sortir-no').addEventListener('click', () => $('dlg-sortir').close());
+$('sortir-si').addEventListener('click', () => { $('dlg-sortir').close(); tancaProblema(); });
+window.addEventListener('beforeunload', e => { if (enCurs()) { e.preventDefault(); e.returnValue = ''; } });
+
+function solucionsXY() { return st.p.arrels.map(([u, v]) => st.opcio.f(u, v)); }
+function solucionsValides() { return st.p.arrels.filter(([u, v]) => st.p.valida(u, v)).map(([u, v]) => st.opcio.f(u, v)); }
+
+function perdVida(text) {
+  st.vides--;
+  if (st.vides <= 0) {
+    st.vides = 0; st.fase = 'perdut';
+    bloqueja(st.p.id); desa(st.punts); desaAra();
+    guardaLS(clauEnCurs(), null);
+    st.missatge = null;
+  } else st.missatge = {tipus: 'ko', text: text + ' Has perdut una vida.'};
+  pinta();
+}
+
+function textVar(o) {
+  return `<span><span class="var">x</span> = ${esc(o.x)}</span><span><span class="var">y</span> = ${esc(o.y)}</span>`;
+}
+function texSistema(a, b) { return '\\begin{cases} ' + a + ' \\\\ ' + b + ' \\end{cases}'; }
+
+function pinta() {
+  const p = st.p;
+  $('hud-num').textContent = p.n + ' · ' + p.titol;
+  $('hud-vides').innerHTML = '♥'.repeat(st.vides) + `<span class="buit">${'♡'.repeat(VIDES - st.vides)}</span>`;
+  $('hud-vides').setAttribute('aria-label', st.vides + (st.vides === 1 ? ' vida' : ' vides'));
+  $('hud-punts').textContent = st.punts + ' / 100';
+  $('comptador').textContent = 'Problema ' + p.n + ' de ' + PROBLEMES.length;
+  $('enunciat').innerHTML = esc(p.text) + (p.aclariment ? `<span class="aclar">Aclariment: ${esc(p.aclariment)}</span>` : '');
+  const ordrePas = ['vars', 'plant', 'sol'], actual = st.fase === 'fet' ? 3 : st.fase === 'perdut' ? -1 : ordrePas.indexOf(st.fase);
+  for (const li of $('passos').children) {
+    const i = ordrePas.indexOf(li.dataset.pas);
+    li.className = i < actual || (st.fase === 'perdut' && i < (st.punts >= PUNTS_PLANTEJAT ? 1 : 0)) || (st.fase === 'perdut' && i === 0 && st.opcio) ? 'fet' : i === actual ? 'actiu' : '';
+  }
+  const blocs = [];
+  const msg = st.missatge ? `<p class="missatge ${st.missatge.tipus}" role="status">${st.missatge.text}</p>` : '';
+
+  if (st.fase === 'perdut') {
+    blocs.push(`<div class="bloc final"><div class="gran">🔒</div><h3>T’has quedat sense vides</h3><p>Aquest problema queda bloquejat durant <b id="compte-enrere">${mmss(bloqueigRestant(p.id))}</b>. Mentrestant, pots provar-ne un altre.${st.punts >= PUNTS_PLANTEJAT ? ' El plantejament que has fet es conserva.' : ''}</p><button type="button" class="primary" data-accio="llista">Tria un altre problema</button></div>`);
+    $('blocs').innerHTML = blocs.join(''); kpClose(); return;
+  }
+
+  // Pas 1: què són x i y
+  if (st.fase === 'vars') {
+    blocs.push(`<div class="bloc"><h3>1 · Què són la x i la y?</h3><p class="ajuda">Tria una opció. Totes es poden fer servir, però n’hi ha que et complicaran la feina.</p><div class="opcions">${st.ordre.map(o => `<button type="button" class="opcio" data-opcio="${o.k}" aria-pressed="${st.triada === o.k}">${textVar(o)}</button>`).join('')}</div><div class="accions"><button type="button" class="primary" data-accio="confirma-vars" ${st.triada === null ? 'disabled' : ''}>Fixa la tria i planteja el sistema →</button></div></div>`);
+  } else {
+    blocs.push(`<div class="bloc"><h3>1 · Què són la x i la y</h3><div class="tria-fixa">${textVar(st.opcio)}</div></div>`);
+  }
+
+  // Pas 2: plantejament
+  if (st.fase !== 'vars') {
+    const ro = st.fase !== 'plant' ? 'readonly' : '';
+    blocs.push(`<div class="bloc"><h3>2 · Plantejament</h3>${st.fase === 'plant' ? '<p class="ajuda">Escriu les dues equacions amb el teclat. Pots fer servir parèntesis, fraccions, decimals amb coma, ² i %.</p>' : ''}
+      <div class="eqs">
+        <div class="field"><label for="eq1">Primera equació</label><input id="eq1" class="eq-input" type="text" autocomplete="off" spellcheck="false" ${ro} value="${esc(st.eq[0])}"></div>
+        <div class="field"><label for="eq2">Segona equació</label><input id="eq2" class="eq-input" type="text" autocomplete="off" spellcheck="false" ${ro} value="${esc(st.eq[1])}"></div>
+      </div>
+      <div class="preview" id="preview" aria-live="polite"></div>
+      ${st.fase === 'plant' ? `${msg}<div class="accions"><button type="button" class="primary" data-accio="comprova-plant" id="btn-comprova-plant">Comprova el plantejament</button></div>` : '<p class="missatge ok">✓ Plantejament correcte.</p>'}</div>`);
+  }
+
+  // Pas 3: solució
+  if (st.fase === 'sol' || st.fase === 'fet') {
+    const ro = st.fase === 'fet' ? 'readonly' : '';
+    blocs.push(`<div class="bloc"><h3>3 · Solució</h3>${st.fase === 'sol' ? '<p class="ajuda">Resol el sistema (a la llibreta) i escriu quant valen la x i la y.</p>' : ''}
+      <div class="sol-fields">
+        <div class="field"><label for="solx" class="var">x =</label><input id="solx" class="eq-input" type="text" autocomplete="off" spellcheck="false" ${ro} value="${esc(st.sol[0])}"></div>
+        <div class="field"><label for="soly" class="var">y =</label><input id="soly" class="eq-input" type="text" autocomplete="off" spellcheck="false" ${ro} value="${esc(st.sol[1])}"></div>
+      </div>
+      ${st.fase === 'sol' ? `${msg}<div class="accions"><button type="button" class="primary" data-accio="comprova-sol">Comprova la solució</button></div>` : ''}</div>`);
+  }
+
+  if (st.fase === 'fet') {
+    blocs.push(`<div class="bloc final"><div class="gran">🎉</div><h3>Problema resolt!</h3><p>${esc(p.final)}</p><button type="button" class="primary" data-accio="llista">Tria un altre problema</button></div>`);
+  }
+  if (st.fase === 'vars' && msg) blocs.push(msg);
+  $('blocs').innerHTML = blocs.join('');
+  if (st.fase !== 'vars') pintaPrevia();
+  if (st.fase === 'plant' || st.fase === 'sol') {
+    const camp = st.fase === 'plant' ? (st.eq[0] && !st.eq[1] ? $('eq2') : $('eq1')) : (st.sol[0] && !st.sol[1] ? $('soly') : $('solx'));
+    if (!kpTarget || !document.body.contains(kpTarget)) { const t = $('keypad').hidden ? null : camp; if (t) kpOpen(t); }
+    else { const nou = $(kpTarget.id); if (nou && !nou.readOnly) kpOpen(nou); else kpOpen(camp); }
+  } else kpClose();
+  $('keypad-enter').textContent = st.fase === 'sol' ? 'Comprova la solució ✓' : 'Comprova el plantejament ✓';
+}
+
+function pintaPrevia() {
+  const pv = $('preview'); if (!pv) return;
+  const a = texTolerant($('eq1').value), b = texTolerant($('eq2').value);
+  let err = '';
+  if (st.fase === 'plant') for (const [i, id] of [[1, 'eq1'], [2, 'eq2']]) {
+    const v = $(id).value.trim(); if (!v) continue;
+    try { llegeixEquacio(v); } catch (e) { err = `Equació ${i}: ${e.message}`; break; }
+  }
+  pv.innerHTML = tex(texSistema(a, b), true) + (err ? `<span class="err">${esc(err)}</span>` : '');
+}
+
+$('blocs').addEventListener('click', e => {
+  const o = e.target.closest('[data-opcio]');
+  if (o && st && st.fase === 'vars') { st.triada = Number(o.dataset.opcio); st.missatge = null; pinta(); return; }
+  const a = e.target.closest('[data-accio]')?.dataset.accio;
+  if (a === 'confirma-vars' && st.triada !== null) { st.opcio = st.p.opcions[st.triada]; st.fase = 'plant'; st.missatge = null; pinta(); kpOpen($('eq1')); }
+  else if (a === 'comprova-plant') comprovaPlantejament();
+  else if (a === 'comprova-sol') comprovaSolucio();
+  else if (a === 'llista') tancaProblema();
+});
+$('blocs').addEventListener('focusin', e => { if (e.target.classList?.contains('eq-input') && !e.target.readOnly) kpOpen(e.target); });
+$('blocs').addEventListener('input', e => {
+  if (!st || !e.target.classList?.contains('eq-input')) return;
+  desaCamps(); kpTarget = e.target; kpUpdate();
+});
+['keyup', 'click', 'select'].forEach(ev => $('blocs').addEventListener(ev, e => { if (e.target.classList?.contains('eq-input') && kpTarget === e.target) kpUpdate(); }));
+$('blocs').addEventListener('keydown', e => { if (e.target.classList?.contains('eq-input') && e.key === 'Enter') { e.preventDefault(); envia(); } }, true);
+function desaCamps() {
+  if (!st) return;
+  if ($('eq1') && st.fase === 'plant') st.eq = [$('eq1').value, $('eq2').value];
+  if ($('solx') && st.fase === 'sol') st.sol = [$('solx').value, $('soly').value];
+}
+function envia() { if (!st) return; if (st.fase === 'plant') comprovaPlantejament(); else if (st.fase === 'sol') comprovaSolucio(); }
+
+function comprovaPlantejament() {
+  desaCamps();
+  const eqs = [];
+  for (const [i, s] of st.eq.entries()) {
+    if (!s.trim()) { st.missatge = {tipus: 'info', text: `Falta escriure la ${i ? 'segona' : 'primera'} equació.`}; pinta(); return; }
+    try { eqs.push(llegeixEquacio(s)); } catch (e) { st.missatge = {tipus: 'info', text: `La ${i ? 'segona' : 'primera'} equació no s’entén: ${esc(e.message)} (No perds cap vida.)`}; pinta(); return; }
+  }
+  if (eqs.some(e => !e.vars.size)) { st.missatge = {tipus: 'info', text: 'Cada equació ha de tenir alguna incògnita (x o y). No perds cap vida.'}; pinta(); return; }
+  if (eqs.every(e => e.vars.size === 1)) { st.missatge = {tipus: 'info', text: 'Això sembla directament la solució, no el plantejament. Escriu les equacions a partir de l’enunciat. No perds cap vida.'}; pinta(); return; }
+  if (comprovaEquivalencia(eqs, solucionsXY())) {
+    st.fase = 'sol'; st.missatge = {tipus: 'ok', text: '✓ Plantejament correcte! Ara resol el sistema.'};
+    desa(PUNTS_PLANTEJAT); desaAra();
+    pinta();
+    if ($('solx')) kpOpen($('solx'));
+  } else perdVida('Hi ha un error al sistema o a l’escriptura d’aquest.');
+}
+
+function comprovaSolucio() {
+  desaCamps();
+  const vals = [];
+  for (const [i, s] of st.sol.entries()) {
+    if (!s.trim()) { st.missatge = {tipus: 'info', text: `Falta el valor de la ${i ? 'y' : 'x'}.`}; pinta(); return; }
+    try { vals.push(llegeixNombre(s)); } catch (e) { st.missatge = {tipus: 'info', text: `El valor de la ${i ? 'y' : 'x'} no s’entén: ${esc(e.message)} (No perds cap vida.)`}; pinta(); return; }
+  }
+  const prop = (a, b) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
+  if (solucionsValides().some(([x, y]) => prop(vals[0], x) && prop(vals[1], y))) {
+    st.fase = 'fet'; st.missatge = null;
+    desa(PUNTS_RESOLT); desaAra();
+    guardaLS(clauEnCurs(), null);
+    pinta();
+  } else perdVida('La solució no és correcta.');
+}
+
+/* =========================================================
+   Grup de treball
+   ========================================================= */
+function pintaGrup() {
+  $('grup-llista').hidden = !ALUMNES_GRUP.length;
+  $('grup-llista').replaceChildren(...ALUMNES_GRUP.map(n => {
+    const l = document.createElement('label');
+    l.innerHTML = `<input type="checkbox" value="${esc(n)}" ${grup.includes(n) ? 'checked' : ''}> ${esc(n)}`;
+    return l;
+  }));
+  const extres = grup.filter(n => !ALUMNES_GRUP.includes(n));
+  $('grup-xips').replaceChildren(...extres.map(n => {
+    const x = document.createElement('span'); x.className = 'xip'; x.textContent = n;
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = '✕'; b.setAttribute('aria-label', 'Treu ' + n);
+    b.onclick = () => { grup = grup.filter(m => m !== n); pintaGrup(); };
+    x.append(b); return x;
+  }));
+}
+function obreGrup() { carregaGrup(); pintaGrup(); $('grup-nou').value = ''; $('dlg-grup').showModal(); }
+$('grup-llista').addEventListener('change', e => {
+  const n = e.target.value; if (!n) return;
+  grup = e.target.checked ? [...new Set([...grup, n])] : grup.filter(m => m !== n);
+});
+function afegeixNom() {
+  const n = $('grup-nou').value.trim().replace(/\s+/g, ' ').replace(/[;|]/g, '');
+  if (n && !grup.includes(n)) grup.push(n);
+  $('grup-nou').value = ''; pintaGrup(); $('grup-nou').focus();
+}
+$('grup-afegeix').addEventListener('click', afegeixNom);
+$('grup-nou').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); afegeixNom(); } });
+$('grup-sol').addEventListener('click', () => { grup = []; tancaGrup(); });
+$('grup-ok').addEventListener('click', () => { if ($('grup-nou').value.trim()) afegeixNom(); tancaGrup(); });
+function tancaGrup() { guardaLS(clauGrup(), JSON.stringify(grup)); $('dlg-grup').close(); $('grup-text').textContent = textGrup(); }
+$('btn-grup').addEventListener('click', obreGrup);
+
+/* =========================================================
+   Teclat flotant
+   ========================================================= */
+var kpTarget = null;
+function kpOpen(field) {
+  if (!field || field.readOnly) return;
+  kpTarget = field; $('keypad').hidden = false; document.body.classList.add('keypad-open'); kpUpdate();
+  requestAnimationFrame(() => {
+    const fb = field.getBoundingClientRect(), kb = $('keypad').getBoundingClientRect();
+    if (kb.left < fb.right && fb.bottom > kb.top - 10) window.scrollBy({top: fb.bottom - kb.top + 24, behavior: 'smooth'});
+  });
+}
+function kpClose() { $('keypad').hidden = true; document.body.classList.remove('keypad-open'); kpTarget = null; }
+function kpUpdate() {
+  if (!kpTarget) return;
+  const raw = kpTarget.value, cur = document.createElement('b');
+  $('keypad-caret').replaceChildren(raw.slice(0, kpTarget.selectionEnd), cur, raw.slice(kpTarget.selectionEnd));
+  $('keypad-field').textContent = kpTarget.labels?.[0]?.textContent || '';
+  $('keypad-display').innerHTML = tex(texTolerant(raw), true);
+  pintaPrevia();
+}
+function kpInsert(f, text, back = 0) {
+  const {selectionStart: s, selectionEnd: e} = f; f.setRangeText(text, s, e, 'end');
+  if (back) f.setSelectionRange(f.selectionEnd - back, f.selectionEnd - back);
+}
+function kpKey(key) {
+  const f = kpTarget; if (!f) return;
+  const {selectionStart: s, selectionEnd: e, value: v} = f;
+  if (key === 'enter') { envia(); return; }
+  if (key === 'left') f.setSelectionRange(Math.max(0, s === e ? s - 1 : s), Math.max(0, s === e ? s - 1 : s));
+  else if (key === 'right') f.setSelectionRange(Math.min(v.length, s === e ? e + 1 : e), Math.min(v.length, s === e ? e + 1 : e));
+  else if (key === 'up' || key === 'down') {
+    let pos;
+    if (key === 'up') { let n = 0; pos = v.length; for (let i = e; i < v.length; i++) { if (v[i] === '(') n++; if (v[i] === ')' && n-- === 0) { pos = i + 1; break; } } }
+    else { const o = v.indexOf('(', e); pos = o === -1 ? v.length : o + 1; }
+    f.setSelectionRange(pos, pos);
+  }
+  else if (key === 'delete') { if (s === e && s > 0 && v[s - 1] === '(' && v[s] === ')') f.setRangeText('', s - 1, s + 1, 'end'); else f.setRangeText('', s === e ? Math.max(0, s - 1) : s, e, 'end'); }
+  else if (key === 'clear') f.value = '';
+  else if (key === 'switch') {
+    const ids = f.id.startsWith('eq') ? ['eq1', 'eq2'] : ['solx', 'soly'];
+    const o = $(ids[f.id === ids[0] ? 1 : 0]);
+    if (o && !o.readOnly) { o.focus({preventScroll: true}); o.setSelectionRange(o.value.length, o.value.length); kpTarget = o; }
+  }
+  else if (key === 'frac') kpInsert(f, '()/()', 4);
+  else kpInsert(f, key);
+  desaCamps();
+  kpUpdate();
+}
+$('keypad').addEventListener('pointerdown', e => { if (e.target.closest('[data-key]')) e.preventDefault(); });
+$('keypad').addEventListener('click', e => { const k = e.target.closest('[data-key]')?.dataset.key; if (k) kpKey(k); });
+$('keypad-close').addEventListener('click', kpClose);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && kpTarget && !document.querySelector('dialog[open]')) kpClose(); });
+// Es pot arrossegar per la barra de dalt
+(() => {
+  let ini = null;
+  $('keypad-bar').addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    const r = $('keypad').getBoundingClientRect();
+    ini = {x: e.clientX - r.left, y: e.clientY - r.top};
+    $('keypad-bar').setPointerCapture(e.pointerId);
+  });
+  $('keypad-bar').addEventListener('pointermove', e => {
+    if (!ini) return;
+    const k = $('keypad'), w = k.offsetWidth, h = k.offsetHeight;
+    k.style.left = Math.min(innerWidth - w - 4, Math.max(4, e.clientX - ini.x)) + 'px';
+    k.style.top = Math.min(innerHeight - 40, Math.max(4, e.clientY - ini.y)) + 'px';
+    k.style.right = 'auto'; k.style.bottom = 'auto';
+  });
+  for (const ev of ['pointerup', 'pointercancel']) $('keypad-bar').addEventListener(ev, () => { ini = null; });
+})();
+if (matchMedia('(pointer: coarse)').matches) document.addEventListener('focusin', e => { if (e.target.classList?.contains('eq-input')) e.target.setAttribute('inputmode', 'none'); });
+
+/* =========================================================
+   Entrada amb el connector comú
+   ========================================================= */
+function alEntrar(j) {
+  jugador = j;
+  st = null;
+  $('carregant').hidden = true;
+  // Si l’alumne havia recarregat la pàgina enmig d’un problema, aquell problema queda bloquejat.
+  const pendent = llegeixLS(clauEnCurs());
+  if (pendent && PROBLEMES.some(p => p.id === pendent)) bloqueja(pendent);
+  guardaLS(clauEnCurs(), null);
+  carregaGrup();
+  pintaLlista();
+  mostra('home');
+  obreGrup();
+}
+if (window.Puntuacions) {
+  Puntuacions.inicia({
+    joc: JOC_ID, nomJoc: NOM_JOC,
+    categories: PROBLEMES.map(p => ({id: p.id, nom: 'P' + p.n + ' · ' + p.titol})),
+    lloc: '#pt-jugador', trofeus: true,
+    alEntrar,
+    alCanviarRecords() { if (!$('home').hidden) pintaLlista(); }
+  });
+} else {
+  $('connector-error').hidden = false;
+  alEntrar(null);
+}
+</script>
+</body>
+</html>
