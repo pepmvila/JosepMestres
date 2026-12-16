@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pràctica de Relacions · 4t ESO</title>
+<meta name="claude:search" content="Entrenador interactiu en català per decidir si dues magnituds tenen relació directa, inversa, proporcional o no proporcional, o cap relació. L'alumne resol situacions amb enunciats, taules i gràfiques seguint tres preguntes guiades o en mode repte, amb pistes després de cada error i puntuació. Semblant a una fitxa d'exercicis de proporcionalitat convertida en joc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#14181f);--card:light-dark(#ffffff,#1e242e);--ink:light-dark(#18222c,#eef1f4);--mute:light-dark(#5b6670,#a7b0ba);--line:light-dark(#e4dccb,#333c48);--sun:#ffd23f;--acc:#e4572e;--ok:#1b998b;--dp:#1b998b;--d:#e08a2c;--ip:#3a6ea5;--i:#8e5bb5;--n:#7a7f86}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;font-weight:700}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sun);color:#18222c;padding:22px 0 18px}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,6vw,50px)}
+header p{margin:4px 0 0;max-width:60ch}
+.score{display:flex;gap:10px;flex-wrap:wrap}
+.score div{background:#18222c;color:#fff;border-radius:14px;padding:6px 14px;text-align:center}
+.score b{display:block;font:600 24px Fredoka,sans-serif}
+.score span{font-size:13px;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.seg{display:inline-flex;background:#18222c;border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:#fff;min-height:40px;padding:6px 14px}
+.seg button[aria-pressed=true]{background:var(--sun);color:#18222c}
+</style>
+<header>
+ <div class="wrap">
+  <div>
+   <h1>Quina relació hi ha?</h1>
+   <p>Directa o inversa? Proporcional o no? O potser no hi ha relació? Respon tres preguntes i ho sabràs.</p>
+  </div>
+  <div class="score">
+   <div><b id="pts">0</b><span>punts</span></div>
+   <div><b id="ok">0</b><span>encerts</span></div>
+   <div><b id="rat">0</b><span>ratxa</span></div>
+  </div>
+ </div>
+ <div class="wrap bar">
+  <div class="seg" role="group" aria-label="Mode">
+   <button id="mGuiat" aria-pressed="true">Pas a pas</button>
+   <button id="mRepte" aria-pressed="false">Repte</button>
+  </div>
+  <div class="seg" role="group" aria-label="Tipus" id="filt">
+   <button data-f="tot" aria-pressed="true">Barreja</button>
+   <button data-f="taula" aria-pressed="false">Taules</button>
+   <button data-f="text" aria-pressed="false">Enunciats</button>
+   <button data-f="graf" aria-pressed="false">Gràfiques</button>
+  </div>
+ </div>
+</header>
+
+<style>
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;padding-top:22px;padding-bottom:40px}
+@media(max-width:900px){main.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
+#prob h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:8px}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:var(--mute);margin-bottom:6px}
+.enun{font-size:18px;margin:0 0 14px}
+.mag{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mag span{border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
+.mx{background:light-dark(#fff1c2,#3d3519)}.my{background:light-dark(#ffe0d6,#3f241d)}
+table.t{border-collapse:collapse;margin:8px 0 14px;font-size:17px}
+.t th,.t td{border:2px solid var(--line);padding:8px 14px;text-align:center}
+.t th{text-align:start;font-size:15px}
+.t tr.r td{font-weight:800}
+.scroll{overflow-x:auto}
+svg.g{width:100%;max-width:520px;height:auto;display:block;margin:6px 0 14px}
+.step{border-top:2px dashed var(--line);padding-top:16px;margin-top:6px}
+.q{font-size:19px;font-weight:800;margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{font-size:17px}
+.opts button.bad{border-color:var(--acc);color:var(--acc);text-decoration:line-through}
+.opts button.good{border-color:var(--ok);background:var(--ok);color:#fff}
+.hint{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:light-dark(#fff1ea,#3a2620);border-left:6px solid var(--acc)}
+.done{margin-top:10px;font-size:16px;color:var(--mute)}
+.done b{color:var(--ink)}
+.res{margin-top:16px;border-radius:16px;padding:16px 18px;color:#fff}
+.res h3{font-size:26px;margin-bottom:6px}
+.res p{margin:6px 0}
+.res button{margin-top:10px;background:#fff;color:#18222c;border:0}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.cats button{color:#fff;border:0;text-align:start;font-size:16px}
+.ghost{background:transparent;border-style:dashed;color:var(--mute);margin-top:10px}
+</style>
+<main class="wrap">
+ <section class="card" id="prob" aria-live="polite"></section>
+
+<style>
+aside h2{font-size:24px;margin-bottom:10px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.flow li{border-radius:14px;padding:10px 12px;background:light-dark(#f6f1e4,#262d38)}
+.flow b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:17px}
+.flow small{display:block;color:var(--mute);font-size:14px}
+.tr{margin:14px 0 0;padding-left:18px;font-size:15px}
+.tr li{margin-bottom:6px}
+.stats{display:grid;gap:8px;margin-top:6px}
+.st{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px}
+.st i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.st i em{display:block;height:100%}
+.st span:last-child{text-align:end;color:var(--mute)}
+aside .card+.card{margin-top:16px}
+</style>
+ <aside>
+  <div class="card">
+   <h2>El mètode de les 3 preguntes</h2>
+   <ol class="flow">
+    <li><b>1. Depèn una de l'altra?</b>Si sé una, puc saber (o estimar) l'altra?<small>No → no hi ha relació.</small></li>
+    <li><b>2. Cap a on va?</b>Quan la primera augmenta, la segona…<small>augmenta → directa · disminueix → inversa</small></li>
+    <li><b>3. És proporcional?</b>Directa: divideix y : x. Inversa: multiplica x · y.<small>Surt sempre el mateix número → proporcional. Si no → no proporcional.</small></li>
+   </ol>
+   <ul class="tr">
+    <li><b>Que les dues pugin no vol dir que sigui proporcional.</b> El taxi puja amb els km, però hi ha una part fixa.</li>
+    <li><b>Prova del doble:</b> si x es fa el doble, y es fa el doble? → directa proporcional. Es fa la meitat? → inversa proporcional.</li>
+    <li>A una directa proporcional, si x = 0 aleshores y = 0: la gràfica és una recta que passa per l'origen.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h2>On m'equivoco?</h2>
+   <div class="stats" id="stats"></div>
+  </div>
+ </aside>
+</main>
+
+<script>
+{
+const CATS={
+ DP:{n:'Directa i proporcional',s:'Directa prop.',c:'var(--dp)'},
+ D:{n:'Directa, però NO proporcional',s:'Directa no prop.',c:'var(--d)'},
+ IP:{n:'Inversa i proporcional',s:'Inversa prop.',c:'var(--ip)'},
+ I:{n:'Inversa, però NO proporcional',s:'Inversa no prop.',c:'var(--i)'},
+ N:{n:'No hi ha relació',s:'Sense relació',c:'var(--n)'}
+};
+const IT=[
+ {t:'text',h:'Llaunes de refresc',e:'A la màquina de l\'institut cada llauna de refresc costa 1,20 €.',xl:'Nombre de llaunes',yl:'Preu total (€)',x:[1,2,3,5,10],y:[1.2,2.4,3.6,6,12],c:'DP',w:'Cada llauna afegeix sempre el mateix preu i 0 llaunes costen 0 €.'},
+ {t:'taula',h:'Pomes al mercat',e:'Preu que pagues segons els quilos de pomes.',xl:'Quilos',yl:'Preu (€)',x:[2,4,5,8],y:[3,6,7.5,12],c:'DP',w:'El preu per quilo és sempre 1,50 €.'},
+ {t:'text',h:'Dades del mòbil',e:'Mirant vídeos curts, cada minut gasta 15 MB de dades.',xl:'Minuts mirant vídeos',yl:'MB gastats',x:[1,4,10,20],y:[15,60,150,300],c:'DP',w:'Cada minut gasta el mateix: 15 MB.'},
+ {t:'graf',h:'Feina d\'estiu',e:'Treballes en un bar a 12 € l\'hora.',xl:'Hores treballades',yl:'Sou (€)',x:[1,2,3,4,5],y:[12,24,36,48,60],c:'DP',w:'Els punts estan en una recta que passa per (0, 0).'},
+ {t:'text',h:'Crepes',e:'La recepta diu que per cada 2 ous cal posar 250 ml de llet.',xl:'Ous',yl:'Llet (ml)',x:[2,4,6,8],y:[250,500,750,1000],c:'DP',w:'Si fas el doble de crepes, necessites el doble de tot.'},
+
+ {t:'text',h:'Autocar del viatge',e:'L\'autocar del viatge de final de curs costa 1.800 € i es reparteix a parts iguals entre els alumnes que hi van.',xl:'Alumnes',yl:'Paga cada alumne (€)',x:[20,30,40,60],y:[90,60,45,30],c:'IP',w:'El total (1.800 €) no canvia: com més alumnes, menys paga cadascú.'},
+ {t:'taula',h:'Anar a Lleida',e:'Temps que es tarda a fer 120 km segons la velocitat.',xl:'Velocitat (km/h)',yl:'Temps (h)',x:[60,80,100,120],y:[2,1.5,1.2,1],c:'IP',w:'Velocitat · temps = 120 km sempre.'},
+ {t:'text',h:'Pintar l\'aula',e:'Dos pintors tarden 6 hores a pintar l\'aula. Tots treballen al mateix ritme.',xl:'Pintors',yl:'Hores',x:[1,2,3,4,6],y:[12,6,4,3,2],c:'IP',w:'La feina total són 12 hores de pintor.'},
+ {t:'graf',h:'Entrades amb 24 €',e:'Tens 24 € per gastar en entrades, totes del mateix preu.',xl:'Preu de l\'entrada (€)',yl:'Entrades',x:[3,4,6,8,12],y:[8,6,4,3,2],c:'IP',w:'Preu · entrades = 24 € sempre.'},
+ {t:'taula',h:'Rectangles de 24 cm²',e:'Rectangles que tenen tots la mateixa àrea.',xl:'Amplada (cm)',yl:'Llargada (cm)',x:[2,3,4,6],y:[12,8,6,4],c:'IP',w:'Amplada · llargada = 24 sempre (l\'àrea).'},
+
+ {t:'text',h:'Taxi',e:'Un taxi cobra 2,50 € només de pujar-hi i 1,20 € per cada km.',xl:'Km',yl:'Preu (€)',x:[1,2,5,10],y:[3.7,4.9,8.5,14.5],c:'D',w:'Hi ha una part fixa (2,50 €): 10 km no costen el doble que 5 km.'},
+ {t:'taula',h:'Gimnàs',e:'El gimnàs cobra 30 € de matrícula i 20 € cada mes.',xl:'Mesos',yl:'Total pagat (€)',x:[1,2,3,6],y:[50,70,90,150],c:'D',w:'La matrícula fa que el total no sigui el doble quan els mesos es dupliquen.'},
+ {t:'graf',h:'Lloguer de bici',e:'Llogar una bici costa 3 € fixos més 2 € per hora.',xl:'Hores',yl:'Preu (€)',x:[1,2,3,4,5],y:[5,7,9,11,13],c:'D',w:'És una recta, però NO passa per (0, 0): comença a 3 €.'},
+ {t:'text',h:'Créixer',e:'Alçada mitjana d\'un nen o una nena segons l\'edat, dels 2 als 14 anys.',xl:'Edat (anys)',yl:'Alçada (cm)',x:[2,5,8,11,14],y:[86,108,128,145,163],c:'D',w:'Creix amb l\'edat, però als 4 anys no fas el doble que als 2.'},
+ {t:'taula',h:'Quadrats',e:'Àrea d\'un quadrat segons el costat.',xl:'Costat (cm)',yl:'Àrea (cm²)',x:[1,2,3,4],y:[1,4,9,16],c:'D',w:'Si el costat es duplica, l\'àrea es multiplica per 4, no per 2.'},
+
+ {t:'text',h:'Festa de final de curs',e:'El local costa 200 € i el menjar 10 € per persona. Tot es reparteix entre els assistents.',xl:'Persones',yl:'Preu per persona (€)',x:[10,20,40,50],y:[30,20,15,14],c:'I',w:'Baixa, però els 10 € de menjar els paga cadascú sempre: el producte no és constant.'},
+ {t:'graf',h:'El cafè es refreda',e:'Temperatura d\'un cafè acabat de fer, a mesura que passen els minuts.',xl:'Minuts',yl:'Temperatura (°C)',x:[0,5,10,20,30],y:[90,70,56,40,32],c:'I',w:'Baixa, però mai no arribarà a 0 °C: s\'atura a la temperatura de l\'habitació.'},
+ {t:'taula',h:'Bateria del mòbil',e:'Percentatge de bateria segons les hores que fa que el fas servir.',xl:'Hores d\'ús',yl:'Bateria (%)',x:[0,1,2,4,5],y:[100,85,70,40,25],c:'I',w:'Perd 15 punts cada hora (es resta), no es divideix.'},
+ {t:'text',h:'La llibreta',e:'Tens una llibreta de 80 fulls i en gastes 4 cada dia.',xl:'Dies',yl:'Fulls que queden',x:[1,5,10,20],y:[76,60,40,0],c:'I',w:'Cada dia en treus 4: és una resta, no un repartiment.'},
+
+ {t:'text',h:'Pis i anglès',e:'Hem preguntat a 5 alumnes en quin pis viuen i quina nota han tret a l\'examen d\'anglès.',xl:'Pis on vius',yl:'Nota d\'anglès',x:[1,2,3,4,5],y:[7,4,9,5,6],c:'N',w:'Viure més amunt no et fa treure més ni menys nota.'},
+ {t:'taula',h:'Sabates i mates',e:'Número de sabata i nota de mates d\'alguns alumnes.',xl:'Número de sabata',yl:'Nota de mates',x:[37,38,40,42],y:[6,8,5,7],c:'N',w:'El peu no té res a veure amb les mates: els valors van amunt i avall sense ordre.'},
+ {t:'graf',h:'Aniversari i son',e:'Dia del mes en què vas néixer i hores que dorms cada nit.',xl:'Dia de naixement',yl:'Hores de son',x:[3,9,14,22,28],y:[8,6.5,9,7,7.5],c:'N',w:'Els punts estan escampats: no hi ha cap tendència.'},
+ {t:'text',h:'Telèfon i camí',e:'Últim número del teu telèfon i minuts que tardes a arribar a l\'institut.',xl:'Últim número del telèfon',yl:'Minuts de camí',x:[2,4,5,7,9],y:[15,6,20,10,12],c:'N',w:'El número de telèfon no depèn de on vius.'}
+];
+
+const $=id=>document.getElementById(id);
+const fmt=v=>{const r=Math.round(v*100)/100;return r.toLocaleString('ca-ES',{maximumFractionDigits:2})};
+const dir=c=>c==='DP'||c==='D', prop=c=>c==='DP'||c==='IP';
+let S={mode:'guiat',f:'tot',q:[],it:null,step:1,tries:0,clean:true,pts:0,ok:0,rat:0,showT:false,st:{}};
+try{const s=JSON.parse(localStorage.getItem('relacions-v1')||'null');if(s){S.pts=s.pts||0;S.ok=s.ok||0;S.st=s.st||{}}}catch(e){}
+for(const k in CATS)S.st[k]=S.st[k]||{ok:0,tot:0};
+
+function save(){try{localStorage.setItem('relacions-v1',JSON.stringify({pts:S.pts,ok:S.ok,st:S.st}))}catch(e){}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function next(){
+ if(!S.q.length)S.q=shuffle(IT.filter(i=>S.f==='tot'||i.t===S.f));
+ S.it=S.q.pop();S.counted=false;S.fin=null;S.hint='';S.bad=[];S.step=1;S.tries=0;S.clean=true;S.showT=S.it.t==='taula';S.log=[];render();
+}
+function score(){$('pts').textContent=S.pts;$('ok').textContent=S.ok;$('rat').textContent=S.rat;
+ $('stats').innerHTML=Object.keys(CATS).map(k=>{const s=S.st[k],p=s.tot?Math.round(100*s.ok/s.tot):0;
+  return `<div class="st"><span>${CATS[k].s}</span><i><em style="width:${p}%;background:${CATS[k].c}"></em></i><span>${s.ok}/${s.tot}</span></div>`}).join('')}
+
+function table(it,row){
+ const r=row?`<tr class="r"><th>${row.l}</th>${row.v.map(v=>`<td>${v}</td>`).join('')}</tr>`:'';
+ return `<div class="scroll"><table class="t"><tr><th>${it.xl}</th>${it.x.map(v=>`<td>${fmt(v)}</td>`).join('')}</tr><tr><th>${it.yl}</th>${it.y.map(v=>`<td>${fmt(v)}</td>`).join('')}</tr>${r}</table></div>`;
+}
+function graf(it){
+ const W=520,H=300,L=58,B=46,T=16,R=18,mx=Math.max(...it.x)*1.1,my=Math.max(...it.y)*1.15;
+ const X=v=>L+(W-L-R)*v/mx,Y=v=>H-B-(H-B-T)*v/my;
+ let g=`<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gràfica de ${it.yl} segons ${it.xl}">`;
+ g+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="currentColor" stroke-width="2"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="currentColor" stroke-width="2"/>`;
+ it.x.forEach((v,i)=>{const px=X(v),py=Y(it.y[i]);
+  g+=`<line x1="${px}" y1="${H-B}" x2="${px}" y2="${py}" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="4 4"/><line x1="${L}" y1="${py}" x2="${px}" y2="${py}" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="4 4"/>`;
+  g+=`<text x="${px}" y="${H-B+18}" font-size="13" text-anchor="middle" fill="currentColor">${fmt(v)}</text><text x="${L-6}" y="${py+4}" font-size="13" text-anchor="end" fill="currentColor">${fmt(it.y[i])}</text>`;
+  g+=`<circle cx="${px}" cy="${py}" r="7" fill="#e4572e" stroke="#fff" stroke-width="2"/>`});
+ g+=`<text x="${(W+L)/2}" y="${H-6}" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">${it.xl}</text>`;
+ g+=`<text x="14" y="${(H-B)/2}" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor" transform="rotate(-90 14 ${(H-B)/2})">${it.yl}</text></svg>`;
+ return g;
+}
+function calc(it,op){return it.x.map((x,i)=>{const y=it.y[i];
+ if(op==='div')return x===0?'—':`${fmt(y)} : ${fmt(x)} = <b>${fmt(y/x)}</b>`;
+ return `${fmt(x)} · ${fmt(y)} = <b>${fmt(x*y)}</b>`})}
+function pair(it){const n=it.x.length-1;return `quan ${it.xl.toLowerCase()} passa de ${fmt(it.x[0])} a ${fmt(it.x[n])}, ${it.yl.toLowerCase()} passa de ${fmt(it.y[0])} a ${fmt(it.y[n])}`}
+
+const STEPS={
+ 1:{q:it=>`Si canvia «${it.xl}», canvia «${it.yl}» per alguna raó (hi ha una regla o una tendència)?`,o:[['si','Sí, depèn'],['no','No, no hi té res a veure']],
+   ok:it=>it.c==='N'?'no':'si',
+   h:it=>it.c==='N'?`Mira els valors: quan ${it.xl.toLowerCase()} augmenta, ${it.yl.toLowerCase()} puja i baixa sense ordre (${it.y.map(fmt).join(', ')}). Saber-ne una no t'ajuda gens a saber l'altra.`:`Pensa-ho així: si et dic «${it.xl.toLowerCase()}», pots dir (més o menys) quant val «${it.yl.toLowerCase()}»? Aquí sí: ${pair(it)}.`,
+   d:(it,a)=>a==='si'?'Hi ha relació.':'No hi ha relació.'},
+ 2:{q:it=>`Quan «${it.xl}» augmenta, «${it.yl}»…`,o:[['aug','augmenta ↗'],['dis','disminueix ↘']],
+   ok:it=>dir(it.c)?'aug':'dis',
+   h:it=>`Compara el primer i l'últim cas: ${pair(it)}. Puja o baixa?`,
+   d:(it,a)=>a==='aug'?'Les dues pugen juntes → <b>directa</b>.':'Una puja i l\'altra baixa → <b>inversa</b>.'},
+ 3:{q:it=>`Per saber si és proporcional, què comprovo?`,o:[['div','Divideixo  y : x'],['mul','Multiplico  x · y']],
+   ok:it=>dir(it.c)?'div':'mul',
+   h:it=>dir(it.c)?'Si les dues pugen juntes, el que es manté igual (si és proporcional) és el <b>quocient</b> y : x.':'Si una puja i l\'altra baixa, el que es manté igual (si és proporcional) és el <b>producte</b> x · y.',
+   d:(it,a)=>a==='div'?'Comprovo el quocient y : x.':'Comprovo el producte x · y.'},
+ 4:{q:it=>`Mira la fila de resultats. Surt sempre el mateix número?`,o:[['si','Sí, sempre igual'],['no','No, canvia']],
+   ok:it=>prop(it.c)?'si':'no',
+   h:it=>`Mira els números en negreta un per un: ${calc(it,dir(it.c)?'div':'mul').map(s=>s.replace(/.*<b>(.*)<\/b>/,'$1')).join(' · ')}. Són tots iguals?`,
+   d:(it,a)=>a==='si'?'Sempre igual → <b>proporcional</b>.':'Canvia → <b>no proporcional</b>.'}
+};
+
+function why(it){
+ const op=dir(it.c)?'div':'mul';
+ let s=`<p>${it.w}</p>`;
+ if(it.c!=='N'){const vals=calc(it,op).filter(v=>v!=='—');
+  s+=`<p>${dir(it.c)?'Quocients':'Productes'}: ${vals.join(' &nbsp;|&nbsp; ')}</p>`;
+  if(prop(it.c))s+=`<p>Constant de proporcionalitat: <b>${fmt(op==='div'?it.y[0]/it.x[0]:it.x[0]*it.y[0])}</b></p>`}
+ return s;
+}
+function result(good){
+ const it=S.it,c=CATS[it.c];
+ return `<div class="res" style="background:${c.c}"><h3>${good===false?'Era: ':''}${c.n}</h3>${why(it)}<button id="nx">Següent situació →</button></div>`;
+}
+
+function render(){
+ const it=S.it,p=$('prob');
+ const typ={text:'Enunciat',taula:'Taula',graf:'Gràfica'}[it.t];
+ let h=`<span class="tag">${typ} · ${S.mode==='guiat'?'Pas a pas':'Repte'}</span><h2>${it.h}</h2><p class="enun">${it.e}</p>
+ <div class="mag"><span class="mx">x = ${it.xl}</span><span class="my">y = ${it.yl}</span></div>`;
+ if(it.t==='graf')h+=graf(it);
+ const op=S.log.find(l=>l.s===3)?.a;
+ if(S.mode==='guiat'){
+  if(S.showT||S.step>=3||it.t!=='text')h+=(it.t==='graf'&&S.step<3)?'':table(it,S.step>=4&&op?{l:op==='div'?'y : x':'x · y',v:calc(it,op)}:null);
+  if(S.log.length)h+=`<div class="done">${S.log.map(l=>`✔ ${STEPS[l.s].d(it,l.a)}`).join('<br>')}</div>`;
+  if(S.step<=4&&!S.fin){
+   const st=STEPS[S.step];
+   if(S.step===3&&it.t==='text')h+=`<p class="done">Hem fet una taula amb alguns casos de l'enunciat.</p>`;
+   if(S.step===3&&it.t==='graf')h+=`<p class="done">Hem passat els punts de la gràfica a una taula.</p>`;
+   h+=`<div class="step"><p class="q">Pregunta ${S.step===4?'3 (b)':Math.min(S.step,3)}. ${st.q(it)}</p><div class="opts">${st.o.map(o=>`<button data-a="${o[0]}" class="${(S.bad||[]).includes(o[0])?'bad':''}">${o[1]}</button>`).join('')}</div>${S.hint?`<p class="hint">${S.hint}</p>`:''}</div>`;
+  } else h+=result(true);
+ } else {
+  if(it.t==='taula'||S.showT)h+=table(it);
+  if(!S.fin){
+   h+=`<div class="step"><p class="q">Quina relació hi ha entre x i y?</p><div class="cats">${Object.keys(CATS).map(k=>`<button data-c="${k}" style="background:${CATS[k].c}">${CATS[k].n}</button>`).join('')}</div>`;
+   if(it.t!=='taula'&&!S.showT)h+=`<button class="ghost" id="st">Pista: fes-ne una taula</button>`;
+   h+=`</div>`;
+  } else {
+   h+=S.fin==='ok'?result(true):`<p class="hint">Has triat «${CATS[S.pick].n}». Mirem-ho amb les 3 preguntes:</p>${result(false)}<button class="ghost" id="pp">Vull fer aquesta situació pas a pas</button>`;
+  }
+ }
+ p.innerHTML=h;score();
+}
+
+$('prob').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='nx'){next();return}
+ if(b.id==='st'){S.showT=true;render();return}
+ if(b.id==='pp'){S.mode='guiat';sync();S.step=1;S.log=[];S.fin=null;S.hint='';S.bad=[];S.tries=1;render();return}
+ const it=S.it;
+ if(b.dataset.a){
+  const st=STEPS[S.step],a=b.dataset.a;
+  if(a===st.ok(it)){
+   S.pts+=S.tries?4:10;S.log.push({s:S.step,a});S.hint='';S.bad=[];S.tries=0;
+   if(S.step===1&&a==='no')S.step=5;else S.step++;
+   if(S.step>4)finish(S.clean);
+  } else {S.tries++;S.clean=false;S.rat=0;S.bad=(S.bad||[]).concat(a);S.hint=st.h(it)}
+  render();return;
+ }
+ if(b.dataset.c){
+  S.pick=b.dataset.c;
+  if(S.pick===it.c){S.pts+=S.showT&&it.t!=='taula'?12:15;S.fin='ok';finish(true)}
+  else{S.fin='ko';finish(false)}
+  render();
+ }
+});
+function finish(good){
+ if(!S.counted){const s=S.st[S.it.c];s.tot++;if(good){s.ok++;S.ok++;S.rat++}else S.rat=0;S.counted=true}
+ if(S.mode==='guiat')S.fin=null;save();
+}
+function sync(){$('mGuiat').setAttribute('aria-pressed',S.mode==='guiat');$('mRepte').setAttribute('aria-pressed',S.mode==='repte')}
+$('mGuiat').onclick=()=>{S.mode='guiat';sync();next()};
+$('mRepte').onclick=()=>{S.mode='repte';sync();next()};
+$('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.f=b.dataset.f;S.q=[];
+ for(const x of $('filt').children)x.setAttribute('aria-pressed',x===b);next()});
+S.hint='';S.bad=[];
+next();
+}
+</script>
+</body>
+</html>
